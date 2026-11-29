@@ -1,0 +1,16 @@
+# Temporary Hilt retention register
+
+**Planning state only:** these are anticipated compatibility requirements, not newly created adapters. Nothing has been migrated. Update exact files/consumer counts during execution and link phase report evidence. Original source sites are in hilt-usage-inventory.md.
+
+| ID | Retention / boundary | Why needed and consumers | Introduce / cleanup | Removal condition and verification |
+| --- | --- | --- | --- | --- |
+| R01 | App/test-owned Hilt adapter for converted common modules | Current root and test graphs still use dispatcher/application-scope bindings | Phase 2 / Phase 5 | Explicit app/test components include modules; fake dispatchers selected without duplicate real bindings; both flavors and tests compile |
+| R02 | Old/new application Context qualifier bridge | Hilt default qualified binding coexists with pure modules during data migration; database/store/network/monitors/notifier/sync consumers | Phase 3 / Phase 5 | All consumers use project qualifier and explicit root bound context; grep and instance/context tests |
+| R03 | Individually replaceable Hilt module adapters for converted data/storage/network/analytics/notification bindings | Remaining Hilt app/worker/feature consumers need bindings; fake test modules must replace appropriate adapters | Phase 3 / Phase 5 | App/test explicit module composition installed and fake-only selection proven; no real/fake duplicate bindings |
+| R04 | App-side Hilt factory transport for migrated feature VMs | Hilt remains authoritative singleton dependency owner while feature annotations/calls become pure Dagger-backed factories | Phase 4 / Phase 5 | App graph/composition provides all feature factory contracts; owners/keys/saved state tested; no parallel singleton graph |
+| R05 | Hilt root Application/Activity/MainActivityVM and JankStats integration | Still-active bootstrap until final app cutover | Existing / Phase 5 | AppComponent/activity graph replace injection timing and factory setup; launch/recreation verified |
+| R06 | Hilt worker factory/entry point and prod service | Startup and pending persisted work require current creation path until sync cutover | Existing / Phase 5 | Explicit worker factory and service injection integrated; work identity/schema retained; sync tests and manual checks |
+| R07 | Hilt test Applications/rules/runner/helper/replacement modules | App and feature integration tests share fakes; changing helpers early can break unrelated consumers | Existing, narrow edits as needed in Phases 2–4 / Phase 5 | Explicit test graph/application ready before UI launch; all affected tests use correct runner/helper and share intended fakes |
+| R08 | Hilt Gradle convention/plugin/compiler/catalog entries | Remaining modules still use generated Hilt graph; feature impl convention injects dependencies indirectly | Existing / per-module cleanup Phases 2–5; remaining audit/approval Phase 7 | No consumers, resolved graph audit and grep, exact remaining dependency cleanup approved in Phase 7 |
+
+If cleanup cannot complete in its target phase, record actual blocker, affected modules, and why no safe resolution exists yet; carry to Phase 6. Phase 7 must not call the project Hilt-free while any active entry remains. Dependencies retained only because approval is pending are distinct from runtime-required dependencies.
