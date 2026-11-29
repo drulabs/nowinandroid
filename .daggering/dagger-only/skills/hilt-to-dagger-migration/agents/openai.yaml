@@ -1,0 +1,4 @@
+interface:
+  display_name: "Hilt to Dagger Migration"
+  short_description: "Migrate Android Hilt integration to plain Dagger"
+  default_prompt: "Use $hilt-to-dagger-migration to plan or execute this Android project's Hilt-to-plain-Dagger migration while preserving behavior and recording verification."
