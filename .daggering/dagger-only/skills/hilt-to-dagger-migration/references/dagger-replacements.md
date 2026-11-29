@@ -4,22 +4,22 @@ Read the relevant sections before changing an integration. These are application
 
 ## Responsibility map
 
-| Existing Hilt mechanism | Explicit Dagger replacement | Important invariant |
-| --- | --- | --- |
-| HiltAndroidApp | Application-owned Component plus deliberate bootstrap/members injection. | Same graph identity and dependency availability before first use. |
-| InstallIn | Include ordinary modules in Component/Subcomponent module lists or their included modules. | Removing the annotation alone disconnects assembly. |
-| SingletonComponent / Singleton | Application component with singleton scope. | One scoped instance per component instance and intended process. |
-| ActivityRetainedComponent / ActivityRetainedScoped | Explicit configuration-retained owner if bindings require it. | Survives recreation without retaining Activity/View references; an Activity child is not equivalent. |
-| ActivityComponent / ActivityScoped | Activity-owned child component and project-owned scope. | Bind the current Activity; do not retain its child from the application. |
-| Fragment/View/Service components and scopes | Owner-specific child/component where those lifetimes are used. | Match attachment/creation/destruction and visible default bindings. |
-| ApplicationContext / ActivityContext | Project-owned qualifiers and explicit bound/provided Context values. | Application and Activity contexts are not interchangeable. |
-| AndroidEntryPoint | Explicit members injection or typed dependency access at the appropriate framework callback. | Correct concrete instance, owner and injection timing. |
-| EntryPoint/accessors | Narrow application/owner graph contract or explicit factory/provider passed to the caller. | Do not replace accessors with a mutable global registry or second graph. |
-| HiltViewModel / hiltViewModel | AndroidX ViewModelProvider.Factory with Dagger-backed dependencies/assisted creators. | Store owner, key, saved-state/arguments and retained dependencies remain equivalent. |
-| HiltWorker/HiltWorkerFactory | Assisted construction plus custom WorkerFactory, or preserved existing delegated factory architecture. | WorkManager uses the factory before it creates persisted work. |
-| HiltAndroidTest/rule/test application | Explicit test root, graph rule/bootstrap and appropriate runner/application configuration. | Test graph selected before Activity/service/worker creation. |
-| TestInstallIn / UninstallModules / BindValue variants | Separate component module selections and bound test instances/contributions. | Do not include real and fake bindings for the same key. |
-| DefineComponent / custom scopes / aliases / early/optional/custom inject | Explicit owner/assembly/initialization contracts designed from the actual extension. | No mechanical annotation substitution; inspect extension callbacks/defaults before cutover. |
+| Existing Hilt mechanism                                                  | Explicit Dagger replacement                                                                            | Important invariant                                                                                  |
+|--------------------------------------------------------------------------|--------------------------------------------------------------------------------------------------------|------------------------------------------------------------------------------------------------------|
+| HiltAndroidApp                                                           | Application-owned Component plus deliberate bootstrap/members injection.                               | Same graph identity and dependency availability before first use.                                    |
+| InstallIn                                                                | Include ordinary modules in Component/Subcomponent module lists or their included modules.             | Removing the annotation alone disconnects assembly.                                                  |
+| SingletonComponent / Singleton                                           | Application component with singleton scope.                                                            | One scoped instance per component instance and intended process.                                     |
+| ActivityRetainedComponent / ActivityRetainedScoped                       | Explicit configuration-retained owner if bindings require it.                                          | Survives recreation without retaining Activity/View references; an Activity child is not equivalent. |
+| ActivityComponent / ActivityScoped                                       | Activity-owned child component and project-owned scope.                                                | Bind the current Activity; do not retain its child from the application.                             |
+| Fragment/View/Service components and scopes                              | Owner-specific child/component where those lifetimes are used.                                         | Match attachment/creation/destruction and visible default bindings.                                  |
+| ApplicationContext / ActivityContext                                     | Project-owned qualifiers and explicit bound/provided Context values.                                   | Application and Activity contexts are not interchangeable.                                           |
+| AndroidEntryPoint                                                        | Explicit members injection or typed dependency access at the appropriate framework callback.           | Correct concrete instance, owner and injection timing.                                               |
+| EntryPoint/accessors                                                     | Narrow application/owner graph contract or explicit factory/provider passed to the caller.             | Do not replace accessors with a mutable global registry or second graph.                             |
+| HiltViewModel / hiltViewModel                                            | AndroidX ViewModelProvider.Factory with Dagger-backed dependencies/assisted creators.                  | Store owner, key, saved-state/arguments and retained dependencies remain equivalent.                 |
+| HiltWorker/HiltWorkerFactory                                             | Assisted construction plus custom WorkerFactory, or preserved existing delegated factory architecture. | WorkManager uses the factory before it creates persisted work.                                       |
+| HiltAndroidTest/rule/test application                                    | Explicit test root, graph rule/bootstrap and appropriate runner/application configuration.             | Test graph selected before Activity/service/worker creation.                                         |
+| TestInstallIn / UninstallModules / BindValue variants                    | Separate component module selections and bound test instances/contributions.                           | Do not include real and fake bindings for the same key.                                              |
+| DefineComponent / custom scopes / aliases / early/optional/custom inject | Explicit owner/assembly/initialization contracts designed from the actual extension.                   | No mechanical annotation substitution; inspect extension callbacks/defaults before cutover.          |
 
 ## Ordinary graph and component ownership
 

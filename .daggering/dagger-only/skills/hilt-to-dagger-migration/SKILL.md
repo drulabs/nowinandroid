@@ -40,15 +40,15 @@ Run representative baseline checks when they will distinguish migration regressi
 
 Use these stages as a starting point, adapting batch count/order to the actual dependency graph and the user's plan. A small application may need fewer batches; do not split work merely to fill a table.
 
-| Stage | Outcome |
-| --- | --- |
-| Discovery | Categorized usage/dependency inventory, replacement design, complete module assignments and validation baseline. |
-| Foundation batch | Ordinary binding/qualifier/compiler foundations, with compatible consumers. |
-| Shared-services batch | Data/storage/network/service bindings and flavor selection wired explicitly. |
-| Feature batch | ViewModel/owner/navigation integration and feature modules migrated. |
-| Root-integration batch | Application/framework/worker/test roots cut over; intermediate bridges retired. |
-| Review | Previous reports and all deferred concerns reconciled against current source. |
-| Final verification | Source/build/dependency audit, authorized cleanup, automated/manual acceptance and final report. |
+| Stage                  | Outcome                                                                                                          |
+|------------------------|------------------------------------------------------------------------------------------------------------------|
+| Discovery              | Categorized usage/dependency inventory, replacement design, complete module assignments and validation baseline. |
+| Foundation batch       | Ordinary binding/qualifier/compiler foundations, with compatible consumers.                                      |
+| Shared-services batch  | Data/storage/network/service bindings and flavor selection wired explicitly.                                     |
+| Feature batch          | ViewModel/owner/navigation integration and feature modules migrated.                                             |
+| Root-integration batch | Application/framework/worker/test roots cut over; intermediate bridges retired.                                  |
+| Review                 | Previous reports and all deferred concerns reconciled against current source.                                    |
+| Final verification     | Source/build/dependency audit, authorized cleanup, automated/manual acceptance and final report.                 |
 
 Assign each Gradle module one primary batch, including verification-only modules and test/build-logic modules. Mark necessary edits in another batch's module as cross-batch integration work, with reason and cleanup ownership.
 
