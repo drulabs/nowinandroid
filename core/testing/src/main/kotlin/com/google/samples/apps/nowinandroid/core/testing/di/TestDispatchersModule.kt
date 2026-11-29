@@ -19,7 +19,7 @@ package com.google.samples.apps.nowinandroid.core.testing.di
 import com.google.samples.apps.nowinandroid.core.common.network.Dispatcher
 import com.google.samples.apps.nowinandroid.core.common.network.NiaDispatchers.Default
 import com.google.samples.apps.nowinandroid.core.common.network.NiaDispatchers.IO
-import com.google.samples.apps.nowinandroid.core.common.network.di.DispatchersModule
+import com.google.samples.apps.nowinandroid.core.data.di.DispatchersHiltModule
 import dagger.Module
 import dagger.Provides
 import dagger.hilt.components.SingletonComponent
@@ -30,7 +30,7 @@ import kotlinx.coroutines.test.TestDispatcher
 @Module
 @TestInstallIn(
     components = [SingletonComponent::class],
-    replaces = [DispatchersModule::class],
+    replaces = [DispatchersHiltModule::class],
 )
 internal object TestDispatchersModule {
     @Provides

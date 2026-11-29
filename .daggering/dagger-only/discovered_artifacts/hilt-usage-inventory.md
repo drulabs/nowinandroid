@@ -1,5 +1,9 @@
 # Hilt usage inventory
 
+## Phase 2 execution status
+
+The entries below preserve Phase 1 source locations and counts as baseline evidence. Common module InstallIn sites, navigation/screenshot-testing Hilt plugin declarations, and design-system HiltTestApplication/testing dependencies are now migrated. Domain uses explicit Dagger processing; model/datastore-proto/lint required verification only. New temporary adapters are in core:data (`DispatchersHiltModule`, `CoroutineScopesHiltModule`), and core:testing's dispatcher replacement targets the former. See [Phase 2 report](../reports/Phase2_migration.report.md) and [retention register](hilt-retention-register.md). All eight assigned module directories have zero source/build Hilt grep matches; all five manual journeys subsequently passed, as confirmed by the user, with equivalent observed behavior and no duplicate content or crashes in either application.
+
 Inspected 2026-11-29. Stable IDs identify files, not annotation counts. All discovered matching locations (imports and repeated uses included) are listed. See [replacement map](pure-dagger-alternatives.md).
 
 Search: case-insensitive `hilt`, supplemented by DI imports, annotations, qualifier/accessor searches, all module Gradle files, and manifest/bootstrap inspection. The IDE did not reliably honor glob exclusions; paths were filtered explicitly. `.daggering` is historical; generated/build output and Git internals are outside handwritten counts.

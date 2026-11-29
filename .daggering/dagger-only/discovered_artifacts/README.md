@@ -1,6 +1,6 @@
 # Phase 1 discovery index
 
-Inspected 2026-11-29 on `experiment/pure-dagger`, HEAD `2982e63cb691ad49cd009aab43dc206fee6699c2`. Discovery artifacts are prepared; plan update awaits user review. No migration phase, build, test or device action was executed.
+Inspected 2026-11-29 on `experiment/pure-dagger`, HEAD `2982e63cb691ad49cd009aab43dc206fee6699c2`. Phase 1 is complete and its plan update was approved/applied. The measurements below preserve discovery-time evidence. Phase 2 is complete: automated checks passed and the user confirmed all five manual journeys passed, with equivalent observed behavior and no duplicate content or crashes in either application. See [Phase 2 migration report](../reports/Phase2_migration.report.md).
 
 | Artifact                                                  | Purpose                                                                                                                                                                                   |
 |-----------------------------------------------------------|-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
@@ -10,7 +10,7 @@ Inspected 2026-11-29 on `experiment/pure-dagger`, HEAD `2982e63cb691ad49cd009aab
 | [Replacement map](pure-dagger-alternatives.md)            | Per-ID plain Dagger route, final graph proposal and intermediate compatibility                                                                                                            |
 | [Dagger and Hilt official guides](dagger-guides.md)       | Verified source URLs, retrieval date, notes and inventory mapping                                                                                                                         |
 | [Module phase assignments](module-phase-assignments.md)   | All 36 modules, source metrics, complexity, dependencies, groups, test commands and manual journeys                                                                                       |
-| [Hilt retention register](hilt-retention-register.md)     | Eight planned intermediate boundaries and cleanup conditions; no adapters implemented                                                                                                     |
+| [Hilt retention register](hilt-retention-register.md)     | Eight intermediate boundaries and cleanup conditions; R01 adapters implemented during Phase 2                                                                                                     |
 | [Findings](findings.md)                                   | Baseline, reconciled counts, behavior obligations, risks and open decisions                                                                                                               |
 
 ## Counting and inspection scope

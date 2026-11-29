@@ -21,7 +21,7 @@ This is an educational experiment, not a claim that the upstream project's use o
 | Phase | Scope                                                                                                           | Status                          |
 |-------|-----------------------------------------------------------------------------------------------------------------|---------------------------------|
 | 1     | Discovery: inventoried Hilt, mapped plain Dagger alternatives, collected official guidance and assigned modules | Complete; discovery only        |
-| 2     | Module migration group 1: low-complexity foundations (8 modules)                                                | Assigned; migration not started |
+| 2 | Module migration group 1: low-complexity foundations (8 modules) | Complete; automated and manual verification passed |
 | 3     | Module migration group 2: shared data and service bindings (6 modules)                                          | Assigned; migration not started |
 | 4     | Module migration group 3: feature and lifecycle integration (11 modules)                                        | Assigned; migration not started |
 | 5     | Module migration group 4: application integration and remaining module migration (11 modules)                   | Assigned; migration not started |
@@ -171,7 +171,7 @@ Exact edit sequences and final factory/facade design choices remain for concrete
 
 ## Phases 2–5: Module migration
 
-Phase 1 supplies the module assignments, dependency boundaries, planned test targets and manual journeys in [module-phase-assignments.md](discovered_artifacts/module-phase-assignments.md). The scopes below are assigned but exact edit sequences remain for concrete migration planning. Execute only the phase explicitly requested. No migration phase has started.
+Phase 1 supplies the module assignments, dependency boundaries, planned test targets and manual journeys in [module-phase-assignments.md](discovered_artifacts/module-phase-assignments.md). The scopes below are assigned but exact edit sequences remain for concrete migration planning. Execute only the phase explicitly requested. Phase 2 is complete; Phases 3–7 have not started.
 
 ### Shared requirements for every migration phase
 
@@ -230,7 +230,9 @@ Create `reports/PhaseN_migration.report.md` during execution, where N is 2, 3, 4
 - **Testing focus:** Affected binding/factory tests, scoped instance behavior where applicable, consuming app compilation, and manual journeys reaching the migrated dependencies.
 - **Report:** [Phase 2 migration report](reports/Phase2_migration.report.md), created only during execution.
 - **Validation details:** See [Phase 2 prerequisites, planned commands and manual journeys](discovered_artifacts/module-phase-assignments.md#phase-2--foundations-8-modules). Commands are planned and task/device availability must be confirmed during execution.
-- **Status:** Assigned from discovery; migration not started.
+- **Execution outcome:** Added the Dagger convention; converted common modules; removed Hilt plugins from navigation/screenshot support and Hilt applications from design-system render tests. Temporary adapters live in core:data so core:testing can replace dispatchers without a dependency cycle. No second singleton graph was introduced.
+- **Automated results:** Foundation tests, both app flavor assemblies, app/Interests tests, catalog assembly and Spotless checks passed. See the migration report for exact commands and retained dependencies.
+- **Status:** Complete. Automated checks passed, and the user confirmed all five manual journeys with equivalent observed behavior, no duplicate content and no crashes in the main app or Nia Catalog. Temporary compatibility adapters remain tracked for later cleanup.
 
 ### Phase 3: Migration group 2 — shared data and service bindings
 
@@ -332,6 +334,8 @@ Update this plan, inventory, and retention register to reflect the observed outc
 **Status:** Planned; not started.
 
 ## Plan evolution log
+
+Phase 2 execution: 2026-11-29 — foundation migration implemented at baseline `7f3b9b389a76633cb75a9d6538c1a5a4d19d8eb2`; automated checks passed, and the user subsequently confirmed all five manual journeys passed with equivalent observed behavior and no duplicate content or crashes. See [Phase 2 report](reports/Phase2_migration.report.md). Phase 3 remains unexecuted.
 
 Phase 1 closeout: 2026-11-29 — discovery documents prepared and reviewed before plan updates; module assignments and behavior-preservation requirements added. No migration code executed.
 

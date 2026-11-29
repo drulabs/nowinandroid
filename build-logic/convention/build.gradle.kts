@@ -95,6 +95,10 @@ gradlePlugin {
             id = libs.plugins.nowinandroid.android.test.get().pluginId
             implementationClass = "AndroidTestConventionPlugin"
         }
+        register("dagger") {
+            id = libs.plugins.nowinandroid.dagger.get().pluginId
+            implementationClass = "DaggerConventionPlugin"
+        }
         register("hilt") {
             id = libs.plugins.nowinandroid.hilt.get().pluginId
             implementationClass = "HiltConventionPlugin"

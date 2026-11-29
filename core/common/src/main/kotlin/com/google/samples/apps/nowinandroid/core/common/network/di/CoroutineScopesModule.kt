@@ -20,8 +20,6 @@ import com.google.samples.apps.nowinandroid.core.common.network.Dispatcher
 import com.google.samples.apps.nowinandroid.core.common.network.NiaDispatchers.Default
 import dagger.Module
 import dagger.Provides
-import dagger.hilt.InstallIn
-import dagger.hilt.components.SingletonComponent
 import kotlinx.coroutines.CoroutineDispatcher
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.SupervisorJob
@@ -33,8 +31,7 @@ import javax.inject.Singleton
 annotation class ApplicationScope
 
 @Module
-@InstallIn(SingletonComponent::class)
-internal object CoroutineScopesModule {
+object CoroutineScopesModule {
     @Provides
     @Singleton
     @ApplicationScope
