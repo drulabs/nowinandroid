@@ -40,16 +40,14 @@ import com.google.samples.apps.nowinandroid.core.data.repository.NewsRepository
 import com.google.samples.apps.nowinandroid.core.data.repository.TopicsRepository
 import com.google.samples.apps.nowinandroid.core.model.data.Topic
 import com.google.samples.apps.nowinandroid.core.rules.GrantPostNotificationsPermissionRule
+import com.google.samples.apps.nowinandroid.di.TestAppGraphRule
 import com.google.samples.apps.nowinandroid.feature.interests.impl.LIST_PANE_TEST_TAG
-import dagger.hilt.android.testing.HiltAndroidRule
-import dagger.hilt.android.testing.HiltAndroidTest
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.runBlocking
 import org.junit.Before
 import org.junit.Ignore
 import org.junit.Rule
 import org.junit.Test
-import javax.inject.Inject
 import com.google.samples.apps.nowinandroid.feature.bookmarks.api.R as BookmarksR
 import com.google.samples.apps.nowinandroid.feature.foryou.api.R as FeatureForyouR
 import com.google.samples.apps.nowinandroid.feature.search.api.R as FeatureSearchR
@@ -58,14 +56,13 @@ import com.google.samples.apps.nowinandroid.feature.settings.impl.R as SettingsR
 /**
  * Tests all the navigation flows that are handled by the navigation library.
  */
-@HiltAndroidTest
 class NavigationTest {
 
     /**
-     * Manages the components' state and is used to perform injection on your test
+     * Installs an isolated test graph before the Activity is launched.
      */
     @get:Rule(order = 0)
-    val hiltRule = HiltAndroidRule(this)
+    val graphRule = TestAppGraphRule()
 
     /**
      * Grant [android.Manifest.permission.POST_NOTIFICATIONS] permission.
@@ -79,10 +76,8 @@ class NavigationTest {
     @get:Rule(order = 2)
     val composeTestRule = createAndroidComposeRule<MainActivity>()
 
-    @Inject
     lateinit var topicsRepository: TopicsRepository
 
-    @Inject
     lateinit var newsRepository: NewsRepository
 
     // The strings used for matching in these tests
@@ -97,7 +92,10 @@ class NavigationTest {
     private val ok by composeTestRule.stringResource(SettingsR.string.feature_settings_impl_dismiss_dialog_button_text)
 
     @Before
-    fun setup() = hiltRule.inject()
+    fun setup() {
+        topicsRepository = graphRule.graph.topicsRepository()
+        newsRepository = graphRule.graph.newsRepository()
+    }
 
     @Test
     fun firstScreen_isForYou() {

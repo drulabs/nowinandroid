@@ -36,7 +36,6 @@ categories:
 solutions:
   - Mobile
   - Flow
-  - JetpackHilt
   - JetpackDataStore
   - JetpackRoom
   - JetpackNavigation

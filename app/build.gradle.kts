@@ -21,7 +21,7 @@ plugins {
     alias(libs.plugins.nowinandroid.android.application.flavors)
     alias(libs.plugins.nowinandroid.android.application.jacoco)
     alias(libs.plugins.nowinandroid.android.application.firebase)
-    alias(libs.plugins.nowinandroid.hilt)
+    alias(libs.plugins.nowinandroid.dagger)
     alias(libs.plugins.google.osslicenses)
     alias(libs.plugins.baselineprofile)
     alias(libs.plugins.roborazzi)
@@ -34,8 +34,8 @@ android {
         versionCode = 8
         versionName = "0.1.2" // X.Y.Z; X = Major, Y = minor, Z = Patch level
 
-        // Custom test runner to set up Hilt dependency graph
-        testInstrumentationRunner = "com.google.samples.apps.nowinandroid.core.testing.NiaTestRunner"
+        // Test runner selects the explicit test application graph
+        testInstrumentationRunner = "com.google.samples.apps.nowinandroid.di.AppTestRunner"
     }
 
     buildTypes {
@@ -63,6 +63,8 @@ android {
     }
     testOptions.unitTests.isIncludeAndroidResources = true
     namespace = "com.google.samples.apps.nowinandroid"
+    sourceSets["test"].kotlin.directories.add("src/testShared/kotlin")
+    sourceSets["androidTest"].kotlin.directories.add("src/testShared/kotlin")
 }
 
 dependencies {
@@ -79,9 +81,12 @@ dependencies {
     implementation(projects.feature.settings.impl)
 
     implementation(projects.core.common)
+    implementation(projects.core.navigation)
+    implementation(libs.androidx.metrics)
     implementation(projects.core.ui)
     implementation(projects.core.designsystem)
     implementation(projects.core.data)
+    implementation(projects.core.domain)
     implementation(projects.core.model)
     implementation(projects.core.analytics)
     implementation(projects.core.notifications)
@@ -105,18 +110,20 @@ dependencies {
     implementation(libs.androidx.window.core)
     implementation(libs.kotlinx.coroutines.guava)
     implementation(libs.coil.kt)
+    implementation(libs.okhttp.logging)
+
+    prodImplementation(libs.firebase.cloud.messaging)
     implementation(libs.kotlinx.serialization.json)
 
-    ksp(libs.hilt.compiler)
-
     debugImplementation(libs.androidx.compose.ui.testManifest)
-    debugImplementation(projects.uiTestHiltManifest)
 
-    kspTest(libs.hilt.compiler)
+    kspTest(libs.dagger.compiler)
+    kspAndroidTest(libs.dagger.compiler)
 
     testImplementation(projects.core.dataTest)
     testImplementation(projects.core.datastoreTest)
-    testImplementation(libs.hilt.android.testing)
+    testImplementation(projects.core.testing)
+    testImplementation(libs.androidx.test.core)
     testImplementation(projects.sync.syncTest)
     testImplementation(libs.kotlin.test)
 
@@ -124,14 +131,14 @@ dependencies {
     testDemoImplementation(libs.robolectric)
     testDemoImplementation(libs.roborazzi)
     testDemoImplementation(projects.core.screenshotTesting)
-    testDemoImplementation(projects.core.testing)
 
     androidTestImplementation(projects.core.testing)
     androidTestImplementation(projects.core.dataTest)
     androidTestImplementation(projects.core.datastoreTest)
     androidTestImplementation(libs.androidx.test.espresso.core)
     androidTestImplementation(libs.androidx.compose.ui.test)
-    androidTestImplementation(libs.hilt.android.testing)
+    androidTestImplementation(projects.sync.syncTest)
+    androidTestImplementation(libs.androidx.test.core)
     androidTestImplementation(libs.kotlin.test)
 
     baselineProfile(projects.benchmarks)

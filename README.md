@@ -83,14 +83,16 @@ For normal development use the `demoDebug` variant. For UI performance testing u
 # Testing
 
 To facilitate testing of components, **Now in Android** uses dependency injection with
-[Hilt](https://developer.android.com/training/dependency-injection/hilt-android).
+[Dagger](https://dagger.dev/dev-guide/). The application owns an explicit application component;
+Activities use subcomponents, and AndroidX ViewModel factories preserve lifecycle and saved state.
 
 Most data layer components are defined as interfaces.
 Then, concrete implementations (with various dependencies) are bound to provide those interfaces to
 other components in the app.
 In tests, **Now in Android** notably does _not_ use any mocking libraries.
-Instead, the production implementations can be replaced with test doubles using Hilt's testing APIs
-(or via manual constructor injection for `ViewModel` tests).
+Instead, separate Dagger test components select test-double modules in place of production bindings.
+An outer test rule installs an isolated graph before Activity launch. ViewModel unit tests also use
+manual constructor injection.
 
 These test doubles implement the same interface as the production implementations and generally
 provide a simplified (but still realistic) implementation with additional testing hooks.
@@ -98,10 +100,8 @@ This results in less brittle tests that may exercise more production code, inste
 specific calls against mocks.
 
 Examples:
-- In instrumentation tests, a temporary folder is used to store the user's preferences, which is
-  wiped after each test.
-  This allows using the real `DataStore` and exercising all related code, instead of mocking the 
-  flow of data updates.
+- App navigation and rendering tests use a graph-local in-memory preferences store. Each test
+  receives a fresh graph, while the screen and test controls share the same store within that graph.
 
 - There are `Test` implementations of each repository, which implement the normal, full repository
   interface and also provide test-only hooks.

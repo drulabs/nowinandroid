@@ -16,6 +16,7 @@
 
 package com.google.samples.apps.nowinandroid.ui
 
+import androidx.activity.ComponentActivity
 import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.material3.SnackbarDuration.Indefinite
 import androidx.compose.material3.SnackbarHostState
@@ -39,12 +40,11 @@ import com.google.samples.apps.nowinandroid.core.data.test.repository.FakeUserDa
 import com.google.samples.apps.nowinandroid.core.data.util.NetworkMonitor
 import com.google.samples.apps.nowinandroid.core.data.util.TimeZoneMonitor
 import com.google.samples.apps.nowinandroid.core.designsystem.theme.NiaTheme
+import com.google.samples.apps.nowinandroid.core.navigation.LocalNiaViewModelFactory
 import com.google.samples.apps.nowinandroid.core.testing.util.DefaultRoborazziOptions
+import com.google.samples.apps.nowinandroid.di.TestAppGraphRule
+import com.google.samples.apps.nowinandroid.di.TestNiaApplication
 import com.google.samples.apps.nowinandroid.feature.bookmarks.impl.navigation.LocalSnackbarHostState
-import com.google.samples.apps.nowinandroid.uitesthiltmanifest.HiltComponentActivity
-import dagger.hilt.android.testing.HiltAndroidRule
-import dagger.hilt.android.testing.HiltAndroidTest
-import dagger.hilt.android.testing.HiltTestApplication
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.launch
@@ -58,7 +58,6 @@ import org.robolectric.annotation.Config
 import org.robolectric.annotation.GraphicsMode
 import org.robolectric.annotation.LooperMode
 import java.util.TimeZone
-import javax.inject.Inject
 
 /**
  * Tests that the Snackbar is correctly displayed on different screen sizes.
@@ -67,41 +66,39 @@ import javax.inject.Inject
 @GraphicsMode(GraphicsMode.Mode.NATIVE)
 // Configure Robolectric to use a very large screen size that can fit all of the test sizes.
 // This allows enough room to render the content under test without clipping or scaling.
-@Config(application = HiltTestApplication::class, qualifiers = "w1000dp-h1000dp-480dpi")
+@Config(application = TestNiaApplication::class, qualifiers = "w1000dp-h1000dp-480dpi")
 @LooperMode(LooperMode.Mode.PAUSED)
-@HiltAndroidTest
 class SnackbarScreenshotTests {
 
     /**
-     * Manages the components' state and is used to perform injection on your test
+     * Installs an isolated test graph before the Activity is launched.
      */
     @get:Rule(order = 0)
-    val hiltRule = HiltAndroidRule(this)
+    val graphRule = TestAppGraphRule()
 
     /**
      * Use a test activity to set the content on.
      */
     @get:Rule(order = 1)
-    val composeTestRule = createAndroidComposeRule<HiltComponentActivity>()
+    val composeTestRule = createAndroidComposeRule<ComponentActivity>()
 
-    @Inject
     lateinit var networkMonitor: NetworkMonitor
 
-    @Inject
     lateinit var timeZoneMonitor: TimeZoneMonitor
 
-    @Inject
     lateinit var userDataRepository: FakeUserDataRepository
 
-    @Inject
     lateinit var topicsRepository: TopicsRepository
 
-    @Inject
     lateinit var userNewsResourceRepository: UserNewsResourceRepository
 
     @Before
     fun setup() {
-        hiltRule.inject()
+        networkMonitor = graphRule.graph.networkMonitor()
+        timeZoneMonitor = graphRule.graph.timeZoneMonitor()
+        userDataRepository = graphRule.graph.userDataRepository()
+        topicsRepository = graphRule.graph.topicsRepository()
+        userNewsResourceRepository = graphRule.graph.userNewsResourceRepository()
 
         // Configure user data
         runBlocking {
@@ -186,6 +183,7 @@ class SnackbarScreenshotTests {
             CompositionLocalProvider(
                 // Replaces images with placeholders
                 LocalInspectionMode provides true,
+                LocalNiaViewModelFactory provides graphRule.graph.niaViewModelFactory,
                 LocalSnackbarHostState provides snackbarHostState,
 
             ) {

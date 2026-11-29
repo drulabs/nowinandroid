@@ -47,11 +47,11 @@ import com.google.samples.apps.nowinandroid.core.navigation.NiaViewModelFactory
 import com.google.samples.apps.nowinandroid.core.navigation.NiaViewModelFactoryOwner
 import com.google.samples.apps.nowinandroid.core.notifications.DEEP_LINK_URI_PATTERN
 import com.google.samples.apps.nowinandroid.core.ui.LocalTimeZone
+import com.google.samples.apps.nowinandroid.di.ApplicationGraphOwner
 import com.google.samples.apps.nowinandroid.feature.foryou.api.navigation.ForYouNavKey
 import com.google.samples.apps.nowinandroid.ui.NiaApp
 import com.google.samples.apps.nowinandroid.ui.rememberNiaAppState
 import com.google.samples.apps.nowinandroid.util.isSystemInDarkTheme
-import dagger.hilt.android.AndroidEntryPoint
 import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.map
@@ -64,7 +64,6 @@ private val forYouDeepLinkMatcher = UriDeepLinkMatcher(
     serializer = ForYouNavKey.serializer(),
 )
 
-@AndroidEntryPoint
 class MainActivity : ComponentActivity(), NiaViewModelFactoryOwner {
     @Inject
     override lateinit var niaViewModelFactory: NiaViewModelFactory
@@ -87,9 +86,11 @@ class MainActivity : ComponentActivity(), NiaViewModelFactoryOwner {
     @Inject
     lateinit var userNewsResourceRepository: UserNewsResourceRepository
 
-    private val viewModel: MainActivityViewModel by viewModels()
+    private val viewModel: MainActivityViewModel by viewModels { niaViewModelFactory }
 
     override fun onCreate(savedInstanceState: Bundle?) {
+        (application as ApplicationGraphOwner).appGraph.activityComponentFactory()
+            .create(this).inject(this)
         val splashScreen = installSplashScreen()
         super.onCreate(savedInstanceState)
 

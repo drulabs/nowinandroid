@@ -15,7 +15,7 @@
  */
 plugins {
     alias(libs.plugins.nowinandroid.android.library)
-    alias(libs.plugins.nowinandroid.hilt)
+    alias(libs.plugins.nowinandroid.dagger)
 }
 
 android {
@@ -32,6 +32,6 @@ dependencies {
 
 
     implementation(libs.androidx.test.rules)
-    implementation(libs.hilt.android.testing)
+    api(libs.androidx.test.runner)
     implementation(libs.kotlinx.datetime)
 }

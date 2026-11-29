@@ -16,7 +16,6 @@
 
 package com.google.samples.apps.nowinandroid.core.data.test
 
-import com.google.samples.apps.nowinandroid.core.data.di.DataHiltModule
 import com.google.samples.apps.nowinandroid.core.data.repository.NewsRepository
 import com.google.samples.apps.nowinandroid.core.data.repository.RecentSearchRepository
 import com.google.samples.apps.nowinandroid.core.data.repository.SearchContentsRepository
@@ -31,14 +30,8 @@ import com.google.samples.apps.nowinandroid.core.data.util.NetworkMonitor
 import com.google.samples.apps.nowinandroid.core.data.util.TimeZoneMonitor
 import dagger.Binds
 import dagger.Module
-import dagger.hilt.components.SingletonComponent
-import dagger.hilt.testing.TestInstallIn
 
 @Module
-@TestInstallIn(
-    components = [SingletonComponent::class],
-    replaces = [DataHiltModule::class],
-)
 internal interface TestDataModule {
     @Binds
     fun bindsTopicRepository(
@@ -73,3 +66,6 @@ internal interface TestDataModule {
     @Binds
     fun binds(impl: DefaultZoneIdTimeZoneMonitor): TimeZoneMonitor
 }
+
+@Module(includes = [TestDataModule::class])
+interface TestDataBindingsModule

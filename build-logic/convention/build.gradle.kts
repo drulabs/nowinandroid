@@ -99,10 +99,6 @@ gradlePlugin {
             id = libs.plugins.nowinandroid.dagger.get().pluginId
             implementationClass = "DaggerConventionPlugin"
         }
-        register("hilt") {
-            id = libs.plugins.nowinandroid.hilt.get().pluginId
-            implementationClass = "HiltConventionPlugin"
-        }
         register("androidRoom") {
             id = libs.plugins.nowinandroid.android.room.get().pluginId
             implementationClass = "AndroidRoomConventionPlugin"

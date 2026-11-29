@@ -16,23 +16,23 @@
 plugins {
     alias(libs.plugins.nowinandroid.android.library)
     alias(libs.plugins.nowinandroid.android.library.jacoco)
-    alias(libs.plugins.nowinandroid.hilt)
+    alias(libs.plugins.nowinandroid.dagger)
 }
 
 android {
     defaultConfig {
-        testInstrumentationRunner = "com.google.samples.apps.nowinandroid.core.testing.NiaTestRunner"
+        testInstrumentationRunner = "com.google.samples.apps.nowinandroid.sync.workers.SyncTestRunner"
     }
     namespace = "com.google.samples.apps.nowinandroid.sync"
 }
 
 dependencies {
-    ksp(libs.hilt.ext.compiler)
+    kspAndroidTest(libs.dagger.compiler)
 
     implementation(libs.androidx.tracing.ktx)
-    implementation(libs.androidx.work.ktx)
-    implementation(libs.hilt.ext.work)
+    api(libs.androidx.work.ktx)
     implementation(projects.core.analytics)
+    implementation(projects.core.common)
     implementation(projects.core.data)
     implementation(projects.core.notifications)
 
@@ -40,7 +40,15 @@ dependencies {
     prodImplementation(platform(libs.firebase.bom))
 
     androidTestImplementation(libs.androidx.work.testing)
-    androidTestImplementation(libs.hilt.android.testing)
+    androidTestImplementation(projects.core.datastoreTest)
+    androidTestImplementation(projects.core.dataTest)
+    androidTestImplementation(projects.core.network)
+    androidTestImplementation(libs.kotlinx.serialization.json)
+    androidTestImplementation(libs.okhttp.logging)
+    androidTestImplementation(libs.coil.kt)
+    androidTestImplementation(projects.sync.syncTest)
+    androidTestImplementation(libs.androidx.test.core)
+    androidTestImplementation(libs.androidx.test.runner)
     androidTestImplementation(libs.kotlinx.coroutines.guava)
     androidTestImplementation(projects.core.testing)
 }

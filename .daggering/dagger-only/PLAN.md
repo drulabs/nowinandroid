@@ -24,8 +24,8 @@ This is an educational experiment, not a claim that the upstream project's use o
 | 2     | Module migration group 1: low-complexity foundations (8 modules)                                                | ✅ Complete; automated and manual verification passed             |
 | 3     | Module migration group 2: shared data and service bindings (6 modules)                                          | ✅ Complete; automated and manual verification passed |
 | 4     | Module migration group 3: feature and lifecycle integration (11 modules)                                        | ✅ Complete; manual checks passed; known test limitations recorded |
-| 5     | Module migration group 4: application integration and remaining module migration (11 modules)                   | Assigned; migration not started                                   |
-| 6     | Review reports, resolve residues and cross-phase dependency bottlenecks                                         | Planned; pending Phases 2–5                                       |
+| 5     | Module migration group 4: application integration and remaining module migration (11 modules)                   | ✅ Complete; seven manual passes; production messaging skipped by user |
+| 6     | Review reports, resolve residues and cross-phase dependency bottlenecks                                         | Planned; Phases 2–5 complete; not started |
 | 7     | Workspace verification, approved remaining dependency cleanup, and final reporting                              | Planned; pending Phase 6                                          |
 
 ## Phase 1: Discovery ✅
@@ -258,7 +258,7 @@ Create `reports/PhaseN_migration.report.md` during execution, where N is 2, 3, 4
 - **Validation details:** See [Phase 4 prerequisites, planned commands and manual journeys](discovered_artifacts/module-phase-assignments.md#phase-4--all-feature-modules-11-modules). Commands are planned and task/device availability must be confirmed during execution.
 - **Status:** Complete within the planned scope; targeted checks and all six user-confirmed manual journeys passed, with known screenshot failures and device-test limitations recorded. All 11 feature modules have no Hilt grep matches. Six ViewModels use plain Dagger map/assisted factories through the existing Navigation3 owners and CreationExtras. The existing app graph supplies these through a temporary root adapter; MainActivityViewModel and app/sync/test bootstrap remain for Phase 5. Both app flavors and targeted local suites passed except the same three historically failing ForYou screenshot test names. Android 17 connected UI tests failed in AndroidX input reflection; the API 31 retry passed (app navigation: 11 passed/one existing ignored test; Interests: three passed), as did final formatting. The user confirmed all six manual journeys passed with no observable behavioural changes. Device-wide process death, backend/message delivery and performance verification are not claimed. Temporary root/test integration remains tracked for Phase 5; do not advance automatically.
 
-### Phase 5: Migration group 4 — application integration and remaining module migration
+### Phase 5: Migration group 4 — application integration and remaining module migration ✅
 
 - **Modules (11):** `:app`, `:app-nia-catalog`, `:benchmarks`, `:core:data-test`, `:core:datastore-test`, `:core:testing`, `:core:ui`, `:sync:work`, `:sync:sync-test`, `:ui-test-hilt-manifest`, `:build-logic:convention`.
 - **Intent:** Migrate remaining high-coupling modules and complete the planned module conversions, documenting residues for Phase 6. Application, service, worker, and test bootstrap ownership must be assigned here or earlier based on discovery prerequisites.
@@ -268,7 +268,7 @@ Create `reports/PhaseN_migration.report.md` during execution, where N is 2, 3, 4
 - **Final verification:** Run repository-wide grep and dependency/configuration checks; record any active Hilt usage, retained dependencies, and unresolved retention entries for Phase 6. Record any validation or unrelated baseline failures without claiming they passed.
 - **Report:** [Phase 5 migration report](reports/Phase5_migration.report.md), created only during execution.
 - **Validation details:** See [Phase 5 prerequisites, planned commands and manual journeys](discovered_artifacts/module-phase-assignments.md#phase-5--application-sync-and-test-integration-11-modules). Commands are planned and task/device availability must be confirmed during execution.
-- **Status:** Assigned from discovery; migration not started.
+- **Status:** Complete within the agreed scope. The user confirmed seven manual journeys passed with no observable behavioural changes and explicitly requested skipping production messaging; delivery is not claimed. Both app flavors and test APKs compile. App local tests, app screenshot verification, Catalog/benchmark assemblies, formatting, API 31 navigation (11 passed/one existing ignored), delegated sync (one passed) and dependency guards passed. Broader local regression has only the same three historical ForYou failing test names. A normal demoDebug deployment reached the populated feed and logged successful sync through the production graph. Hilt adapters/helper/convention code is removed; unused catalog declarations remain for Phase 7 approval. See the report for complete evidence, concerns and manual journeys. Phase 6 has not started.
 
 ## Phase 6: Review and bottleneck removal
 
@@ -336,6 +336,8 @@ Update this plan, inventory, and retention register to reflect the observed outc
 **Status:** Planned; not started.
 
 ## Plan evolution log
+
+Phase 5 execution: 2026-11-29 — explicit application/Activity graphs, worker factory/service access and isolated test graph compositions implemented at baseline `45f957f6d27f3994d3d2d3c5f0308f272698c6d8`. Removed all compatibility adapters and helper-module/convention wiring. Automated checks and a normal app-startup smoke test passed with the three historical ForYou failures separately recorded. Guarded runtime baselines contain Dagger and no Hilt. The user subsequently confirmed seven manual journeys passed with no observable behavioural changes and requested skipping production messaging; Phase 5 is complete within the agreed scope. Message delivery remains unverified; catalog cleanup remains subject to Phase 7 approval. See [Phase 5 report](reports/Phase5_migration.report.md). No later phase started.
 
 Phase 4 execution: 2026-11-29 — feature ViewModels/callers and feature convention migrated at baseline `5e069c8484662712b2cb2b20b7f2f828bf8b5779`. Integrated through one temporary app Hilt adapter and host factory contracts; feature grep is clear. Builds/local verification, known screenshot failures and device validation are recorded in the [Phase 4 report](reports/Phase4_migration.report.md). The user subsequently confirmed all six manual journeys passed with no observable behavioural changes; Phase 4 is complete within scope. Device-wide process death, backend/message delivery and performance verification remain unclaimed. Phase 5 has not started.
 

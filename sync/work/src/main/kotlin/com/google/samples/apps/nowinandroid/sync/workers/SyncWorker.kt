@@ -17,7 +17,6 @@
 package com.google.samples.apps.nowinandroid.sync.workers
 
 import android.content.Context
-import androidx.hilt.work.HiltWorker
 import androidx.tracing.traceAsync
 import androidx.work.CoroutineWorker
 import androidx.work.ForegroundInfo
@@ -37,6 +36,7 @@ import com.google.samples.apps.nowinandroid.sync.initializers.SyncConstraints
 import com.google.samples.apps.nowinandroid.sync.initializers.syncForegroundInfo
 import com.google.samples.apps.nowinandroid.sync.status.SyncSubscriber
 import dagger.assisted.Assisted
+import dagger.assisted.AssistedFactory
 import dagger.assisted.AssistedInject
 import kotlinx.coroutines.CoroutineDispatcher
 import kotlinx.coroutines.async
@@ -47,7 +47,6 @@ import kotlinx.coroutines.withContext
  * Syncs the data layer by delegating to the appropriate repository instances with
  * sync functionality.
  */
-@HiltWorker
 internal class SyncWorker @AssistedInject constructor(
     @Assisted private val appContext: Context,
     @Assisted workerParams: WorkerParameters,
@@ -92,6 +91,11 @@ internal class SyncWorker @AssistedInject constructor(
     override suspend fun updateChangeListVersions(
         update: ChangeListVersions.() -> ChangeListVersions,
     ) = niaPreferences.updateChangeListVersion(update)
+
+    @AssistedFactory
+    interface Factory {
+        fun create(appContext: Context, workerParams: WorkerParameters): SyncWorker
+    }
 
     companion object {
         /**

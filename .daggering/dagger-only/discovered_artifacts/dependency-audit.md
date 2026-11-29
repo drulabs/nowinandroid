@@ -1,5 +1,9 @@
 # Dependency and plugin audit
 
+## Phase 5 execution update
+
+Remaining module Hilt dependencies/processors, root plugin application, convention implementation/registration and helper-module wiring are removed. Plain Dagger/KSP now compiles production and test graphs. Both guarded runtime baselines (app prodRelease and Catalog release) were regenerated and verified: ordinary Dagger 2.59 remains; Hilt and AndroidX Hilt artifacts are absent. No library version upgrade was made. The seven library aliases, two plugin aliases and three version keys remain unused in libs.versions.toml for Phase 7's explicit removal approval. See [Phase 5 report](../reports/Phase5_migration.report.md) for exact dependency additions, classpath requirements, validation limits and manual closeout (seven passes; production messaging explicitly skipped by user direction). The audit below is the preserved Phase 1 baseline.
+
 No dependencies were changed. Baseline Dagger/Hilt 2.59; AndroidX Hilt Work/compiler 1.2.0; Hilt lifecycle Compose 1.3.0-alpha02; Kotlin 2.3.0; KSP 2.3.4; AGP 9.3.2; Gradle 9.7.1. Shell Java is 21.0.1; Android Studio's Gradle JDK may differ. Audit is source/configuration based, not a newly resolved dependency graph.
 
 ## Catalog candidates

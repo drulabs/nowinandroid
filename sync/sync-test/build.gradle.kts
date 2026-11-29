@@ -15,7 +15,7 @@
  */
 plugins {
     alias(libs.plugins.nowinandroid.android.library)
-    alias(libs.plugins.nowinandroid.hilt)
+    alias(libs.plugins.nowinandroid.dagger)
 }
 
 android {
@@ -23,7 +23,6 @@ android {
 }
 
 dependencies {
-    implementation(libs.hilt.android.testing)
     implementation(projects.core.data)
     implementation(projects.sync.work)
 }

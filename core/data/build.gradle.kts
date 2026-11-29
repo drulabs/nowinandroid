@@ -16,18 +16,13 @@
 plugins {
     alias(libs.plugins.nowinandroid.android.library)
     alias(libs.plugins.nowinandroid.android.library.jacoco)
-    alias(libs.plugins.nowinandroid.hilt)
+    alias(libs.plugins.nowinandroid.dagger)
     id("kotlinx-serialization")
 }
 
 android {
     namespace = "com.google.samples.apps.nowinandroid.core.data"
     testOptions.unitTests.isIncludeAndroidResources = true
-}
-
-// Temporary: pure Dagger modules and Hilt adapters coexist until the application graph migrates.
-ksp {
-    arg("dagger.hilt.disableModulesHaveInstallInCheck", "true")
 }
 
 dependencies {
@@ -37,6 +32,7 @@ dependencies {
     api(projects.core.network)
 
     implementation(projects.core.analytics)
+    implementation(libs.androidx.core.ktx)
     implementation(projects.core.notifications)
 
     testImplementation(libs.kotlinx.coroutines.test)

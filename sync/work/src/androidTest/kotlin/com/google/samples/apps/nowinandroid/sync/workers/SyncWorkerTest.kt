@@ -23,23 +23,21 @@ import androidx.work.WorkInfo
 import androidx.work.WorkManager
 import androidx.work.testing.SynchronousExecutor
 import androidx.work.testing.WorkManagerTestInitHelper
-import dagger.hilt.android.testing.HiltAndroidRule
-import dagger.hilt.android.testing.HiltAndroidTest
+import kotlinx.coroutines.flow.first
+import kotlinx.coroutines.runBlocking
+import kotlinx.coroutines.withTimeout
 import org.junit.Before
-import org.junit.Rule
 import org.junit.Test
 import kotlin.test.assertEquals
 
-@HiltAndroidTest
 class SyncWorkerTest {
 
-    @get:Rule(order = 0)
-    val hiltRule = HiltAndroidRule(this)
-
-    private val context get() = InstrumentationRegistry.getInstrumentation().context
+    private val context get() = InstrumentationRegistry.getInstrumentation().targetContext
 
     @Before
     fun setup() {
+        val application = context.applicationContext as SyncTestApplication
+        application.syncGraph = DaggerTestSyncComponent.factory().create(application)
         val config = Configuration.Builder()
             .setMinimumLoggingLevel(Log.DEBUG)
             .setExecutor(SynchronousExecutor())
@@ -69,7 +67,11 @@ class SyncWorkerTest {
         // Tells the testing framework that the constraints have been met
         testDriver.setAllConstraintsMet(request.id)
 
-        val postRequirementWorkInfo = workManager.getWorkInfoById(request.id).get()
-        assertEquals(WorkInfo.State.RUNNING, postRequirementWorkInfo?.state)
+        val completedWorkInfo = runBlocking {
+            withTimeout(10_000) {
+                workManager.getWorkInfoByIdFlow(request.id).first { it?.state?.isFinished == true }
+            }
+        }
+        assertEquals(WorkInfo.State.SUCCEEDED, completedWorkInfo?.state)
     }
 }

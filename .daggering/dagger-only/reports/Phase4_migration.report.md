@@ -140,14 +140,14 @@ Use existing application data. Run the newly built demoDebug app without uninsta
 
 ### User-reported results
 
-| Journey | Result |
-| --- | --- |
-| For You and onboarding | Pass |
-| Interests and topic IDs | Pass |
-| Bookmarks | Pass |
-| Search and saved state | Pass |
-| Settings | Pass |
-| Recreation and deep link | Pass |
+| Journey                  | Result |
+|--------------------------|--------|
+| For You and onboarding   | Pass   |
+| Interests and topic IDs  | Pass   |
+| Bookmarks                | Pass   |
+| Search and saved state   | Pass   |
+| Settings                 | Pass   |
+| Recreation and deep link | Pass   |
 
 The user confirmed all six journeys passed and reported **no observable behavioural changes**. Device-wide process death, backend/message delivery and performance verification are explicitly not claimed. The targeted saved-state owner test remains separate from device-wide process-death validation. No additional device/variant coverage is inferred from this feedback.
 

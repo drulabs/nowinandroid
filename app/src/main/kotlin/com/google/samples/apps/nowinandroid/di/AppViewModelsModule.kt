@@ -1,5 +1,6 @@
 package com.google.samples.apps.nowinandroid.di
 
+import com.google.samples.apps.nowinandroid.MainActivityViewModel
 import com.google.samples.apps.nowinandroid.core.navigation.NiaViewModelCreator
 import com.google.samples.apps.nowinandroid.core.navigation.NiaViewModelFactory
 import com.google.samples.apps.nowinandroid.feature.bookmarks.impl.BookmarksViewModelModule
@@ -10,10 +11,10 @@ import com.google.samples.apps.nowinandroid.feature.settings.impl.SettingsViewMo
 import com.google.samples.apps.nowinandroid.feature.topic.impl.TopicViewModelModule
 import dagger.Module
 import dagger.Provides
-import dagger.hilt.InstallIn
-import dagger.hilt.components.SingletonComponent
+import dagger.multibindings.ClassKey
+import dagger.multibindings.IntoMap
+import javax.inject.Provider
 
-/** Temporary root adapter; feature modules themselves use only plain Dagger. */
 @Module(
     includes = [
         BookmarksViewModelModule::class,
@@ -24,10 +25,15 @@ import dagger.hilt.components.SingletonComponent
         TopicViewModelModule::class,
     ],
 )
-@InstallIn(SingletonComponent::class)
-object FeatureViewModelsHiltModule {
+object AppViewModelsModule {
     @Provides
     fun factory(
         creators: Map<Class<*>, @JvmSuppressWildcards NiaViewModelCreator>,
     ): NiaViewModelFactory = NiaViewModelFactory(creators)
+
+    @Provides
+    @IntoMap
+    @ClassKey(MainActivityViewModel::class)
+    fun mainActivityCreator(provider: Provider<MainActivityViewModel>): NiaViewModelCreator =
+        NiaViewModelCreator { provider.get() }
 }

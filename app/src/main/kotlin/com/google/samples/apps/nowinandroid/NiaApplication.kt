@@ -22,16 +22,19 @@ import android.os.StrictMode
 import android.os.StrictMode.ThreadPolicy.Builder
 import coil.ImageLoader
 import coil.ImageLoaderFactory
+import com.google.samples.apps.nowinandroid.di.AppComponent
+import com.google.samples.apps.nowinandroid.di.ApplicationGraphOwner
+import com.google.samples.apps.nowinandroid.di.DaggerAppComponent
 import com.google.samples.apps.nowinandroid.sync.initializers.Sync
 import com.google.samples.apps.nowinandroid.util.ProfileVerifierLogger
-import dagger.hilt.android.HiltAndroidApp
 import javax.inject.Inject
 
 /**
  * [Application] class for NiA
  */
-@HiltAndroidApp
-class NiaApplication : Application(), ImageLoaderFactory {
+class NiaApplication : Application(), ImageLoaderFactory, ApplicationGraphOwner {
+    override val appGraph: AppComponent by lazy { DaggerAppComponent.factory().create(this) }
+
     @Inject
     lateinit var imageLoader: dagger.Lazy<ImageLoader>
 
@@ -40,6 +43,7 @@ class NiaApplication : Application(), ImageLoaderFactory {
 
     override fun onCreate() {
         super.onCreate()
+        appGraph.inject(this)
 
         setStrictModePolicy()
 
