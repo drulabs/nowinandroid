@@ -18,6 +18,10 @@ plugins {
     alias(libs.plugins.nowinandroid.hilt)
 }
 
+dependencies {
+    implementation(projects.core.navigation)
+}
+
 android {
     namespace = "com.google.samples.apps.nowinandroid.uitesthiltmanifest"
 }

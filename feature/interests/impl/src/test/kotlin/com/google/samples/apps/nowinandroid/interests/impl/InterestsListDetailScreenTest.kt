@@ -18,10 +18,12 @@
 
 package com.google.samples.apps.nowinandroid.interests.impl
 
+import androidx.activity.ComponentActivity
 import androidx.annotation.StringRes
 import androidx.compose.material3.adaptive.ExperimentalMaterial3AdaptiveApi
 import androidx.compose.material3.adaptive.navigation3.rememberListDetailSceneStrategy
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.assertIsNotDisplayed
 import androidx.compose.ui.test.junit4.AndroidComposeTestRule
@@ -29,51 +31,93 @@ import androidx.compose.ui.test.junit4.createAndroidComposeRule
 import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
+import androidx.lifecycle.SavedStateHandle
 import androidx.navigation3.runtime.entryProvider
 import androidx.navigation3.ui.NavDisplay
 import androidx.test.espresso.Espresso
-import com.google.samples.apps.nowinandroid.core.data.repository.TopicsRepository
+import com.google.samples.apps.nowinandroid.core.data.repository.CompositeUserNewsResourceRepository
 import com.google.samples.apps.nowinandroid.core.designsystem.theme.NiaTheme
+import com.google.samples.apps.nowinandroid.core.domain.GetFollowableTopicsUseCase
 import com.google.samples.apps.nowinandroid.core.model.data.Topic
+import com.google.samples.apps.nowinandroid.core.navigation.LocalNiaViewModelFactory
 import com.google.samples.apps.nowinandroid.core.navigation.Navigator
+import com.google.samples.apps.nowinandroid.core.navigation.NiaViewModelFactory
 import com.google.samples.apps.nowinandroid.core.navigation.rememberNavigationState
 import com.google.samples.apps.nowinandroid.core.navigation.toEntries
+import com.google.samples.apps.nowinandroid.core.testing.repository.TestNewsRepository
+import com.google.samples.apps.nowinandroid.core.testing.repository.TestTopicsRepository
+import com.google.samples.apps.nowinandroid.core.testing.repository.TestUserDataRepository
+import com.google.samples.apps.nowinandroid.core.testing.repository.emptyUserData
 import com.google.samples.apps.nowinandroid.feature.interests.api.R
 import com.google.samples.apps.nowinandroid.feature.interests.api.navigation.InterestsNavKey
+import com.google.samples.apps.nowinandroid.feature.interests.impl.InterestsViewModel
+import com.google.samples.apps.nowinandroid.feature.interests.impl.InterestsViewModelModule
 import com.google.samples.apps.nowinandroid.feature.interests.impl.LIST_PANE_TEST_TAG
 import com.google.samples.apps.nowinandroid.feature.interests.impl.navigation.interestsEntry
+import com.google.samples.apps.nowinandroid.feature.topic.impl.TopicViewModel
+import com.google.samples.apps.nowinandroid.feature.topic.impl.TopicViewModelModule
 import com.google.samples.apps.nowinandroid.feature.topic.impl.navigation.topicEntry
-import com.google.samples.apps.nowinandroid.uitesthiltmanifest.HiltComponentActivity
-import dagger.hilt.android.testing.HiltAndroidRule
-import dagger.hilt.android.testing.HiltAndroidTest
-import dagger.hilt.android.testing.HiltTestApplication
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.runBlocking
-import org.junit.Before
 import org.junit.Rule
 import org.junit.Test
 import org.junit.runner.RunWith
 import org.robolectric.RobolectricTestRunner
 import org.robolectric.annotation.Config
-import javax.inject.Inject
 import kotlin.properties.ReadOnlyProperty
 
 private const val EXPANDED_WIDTH = "w1200dp-h840dp"
 private const val COMPACT_WIDTH = "w412dp-h915dp"
 
-@HiltAndroidTest
 @RunWith(RobolectricTestRunner::class)
-@Config(application = HiltTestApplication::class, sdk = [35])
+@Config(sdk = [35])
 class InterestsListDetailScreenTest {
 
-    @get:Rule(order = 0)
-    val hiltRule = HiltAndroidRule(this)
+    @get:Rule
+    val composeTestRule = createAndroidComposeRule<ComponentActivity>()
 
-    @get:Rule(order = 1)
-    val composeTestRule = createAndroidComposeRule<HiltComponentActivity>()
+    private val topicsRepository = TestTopicsRepository().apply {
+        sendTopics(
+            listOf(
+                Topic("1", "Android", "", "", "", ""),
+                Topic("2", "Compose", "", "", "", ""),
+            ),
+        )
+    }
+    private val userDataRepository = TestUserDataRepository().apply {
+        setUserData(emptyUserData)
+    }
+    private val newsRepository = TestNewsRepository().apply { sendNewsResources(emptyList()) }
+    private val userNewsRepository =
+        CompositeUserNewsResourceRepository(newsRepository, userDataRepository)
 
-    @Inject
-    lateinit var topicsRepository: TopicsRepository
+    private val factory = NiaViewModelFactory(
+        mapOf(
+            InterestsViewModel::class.java to InterestsViewModelModule.creator(
+                object : InterestsViewModel.Factory {
+                    override fun create(
+                        savedStateHandle: SavedStateHandle,
+                        key: InterestsNavKey,
+                    ) = InterestsViewModel(
+                        savedStateHandle,
+                        userDataRepository,
+                        GetFollowableTopicsUseCase(topicsRepository, userDataRepository),
+                        key,
+                    )
+                },
+            ),
+            TopicViewModel::class.java to TopicViewModelModule.creator(
+                object : TopicViewModel.Factory {
+                    override fun create(topicId: String) = TopicViewModel(
+                        userDataRepository,
+                        topicsRepository,
+                        userNewsRepository,
+                        topicId,
+                    )
+                },
+            ),
+        ),
+    )
 
     /** Convenience function for getting all topics during tests, */
     private fun getTopics(): List<Topic> = runBlocking {
@@ -85,11 +129,6 @@ class InterestsListDetailScreenTest {
 
     private val Topic.testTag
         get() = "topic:${this.id}"
-
-    @Before
-    fun setup() {
-        hiltRule.inject()
-    }
 
     @Test
     @Config(qualifiers = EXPANDED_WIDTH)
@@ -121,11 +160,13 @@ class InterestsListDetailScreenTest {
             topicEntry(navigator)
         }
 
-        NavDisplay(
-            entries = navigationState.toEntries(entryProvider),
-            onBack = { navigator.goBack() },
-            sceneStrategies = listOf(rememberListDetailSceneStrategy()),
-        )
+        CompositionLocalProvider(LocalNiaViewModelFactory provides factory) {
+            NavDisplay(
+                entries = navigationState.toEntries(entryProvider),
+                onBack = { navigator.goBack() },
+                sceneStrategies = listOf(rememberListDetailSceneStrategy()),
+            )
+        }
     }
 
     @Test

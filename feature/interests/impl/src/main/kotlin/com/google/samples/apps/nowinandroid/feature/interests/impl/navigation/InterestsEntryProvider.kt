@@ -18,10 +18,10 @@ package com.google.samples.apps.nowinandroid.feature.interests.impl.navigation
 
 import androidx.compose.material3.adaptive.ExperimentalMaterial3AdaptiveApi
 import androidx.compose.material3.adaptive.navigation3.ListDetailSceneStrategy
-import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.navigation3.runtime.EntryProviderScope
 import androidx.navigation3.runtime.NavKey
 import com.google.samples.apps.nowinandroid.core.navigation.Navigator
+import com.google.samples.apps.nowinandroid.core.navigation.niaViewModel
 import com.google.samples.apps.nowinandroid.feature.interests.api.navigation.InterestsNavKey
 import com.google.samples.apps.nowinandroid.feature.interests.impl.InterestsDetailPlaceholder
 import com.google.samples.apps.nowinandroid.feature.interests.impl.InterestsScreen
@@ -35,9 +35,7 @@ fun EntryProviderScope<NavKey>.interestsEntry(navigator: Navigator) {
             InterestsDetailPlaceholder()
         },
     ) { key ->
-        val viewModel = hiltViewModel<InterestsViewModel, InterestsViewModel.Factory> {
-            it.create(key)
-        }
+        val viewModel = niaViewModel<InterestsViewModel>(arguments = key)
         InterestsScreen(
             // TODO: This event should either be provided by the ViewModel or by the navigator, not both
             onTopicClick = navigator::navigateToTopic,

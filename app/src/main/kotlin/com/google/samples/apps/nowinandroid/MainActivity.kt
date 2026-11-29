@@ -43,6 +43,8 @@ import com.google.samples.apps.nowinandroid.core.data.repository.UserNewsResourc
 import com.google.samples.apps.nowinandroid.core.data.util.NetworkMonitor
 import com.google.samples.apps.nowinandroid.core.data.util.TimeZoneMonitor
 import com.google.samples.apps.nowinandroid.core.designsystem.theme.NiaTheme
+import com.google.samples.apps.nowinandroid.core.navigation.NiaViewModelFactory
+import com.google.samples.apps.nowinandroid.core.navigation.NiaViewModelFactoryOwner
 import com.google.samples.apps.nowinandroid.core.notifications.DEEP_LINK_URI_PATTERN
 import com.google.samples.apps.nowinandroid.core.ui.LocalTimeZone
 import com.google.samples.apps.nowinandroid.feature.foryou.api.navigation.ForYouNavKey
@@ -63,7 +65,9 @@ private val forYouDeepLinkMatcher = UriDeepLinkMatcher(
 )
 
 @AndroidEntryPoint
-class MainActivity : ComponentActivity() {
+class MainActivity : ComponentActivity(), NiaViewModelFactoryOwner {
+    @Inject
+    override lateinit var niaViewModelFactory: NiaViewModelFactory
 
     /**
      * Lazily inject [JankStats], which is used to track jank throughout the app.

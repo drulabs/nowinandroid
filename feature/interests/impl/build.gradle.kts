@@ -35,12 +35,10 @@ dependencies {
     implementation(libs.androidx.compose.material3.adaptive.navigation3)
 
     testImplementation(projects.core.testing)
-    testImplementation(projects.core.dataTest)
     testImplementation(libs.robolectric)
     testImplementation(libs.androidx.compose.ui.test)
     testImplementation(libs.androidx.test.espresso.core)
-    testImplementation(libs.hilt.android.testing)
-    testImplementation(projects.uiTestHiltManifest)
+    testImplementation(libs.androidx.compose.ui.testManifest)
     testImplementation(projects.feature.topic.impl)
     testImplementation(libs.androidx.navigation.testing)
 

@@ -23,7 +23,7 @@ This is an educational experiment, not a claim that the upstream project's use o
 | 1     | Discovery: inventoried Hilt, mapped plain Dagger alternatives, collected official guidance and assigned modules | ✅ Complete; discovery only                                       |
 | 2     | Module migration group 1: low-complexity foundations (8 modules)                                                | ✅ Complete; automated and manual verification passed             |
 | 3     | Module migration group 2: shared data and service bindings (6 modules)                                          | ✅ Complete; automated and manual verification passed |
-| 4     | Module migration group 3: feature and lifecycle integration (11 modules)                                        | Assigned; migration not started                                   |
+| 4     | Module migration group 3: feature and lifecycle integration (11 modules)                                        | ✅ Complete; manual checks passed; known test limitations recorded |
 | 5     | Module migration group 4: application integration and remaining module migration (11 modules)                   | Assigned; migration not started                                   |
 | 6     | Review reports, resolve residues and cross-phase dependency bottlenecks                                         | Planned; pending Phases 2–5                                       |
 | 7     | Workspace verification, approved remaining dependency cleanup, and final reporting                              | Planned; pending Phase 6                                          |
@@ -247,16 +247,16 @@ Create `reports/PhaseN_migration.report.md` during execution, where N is 2, 3, 4
 - **Automated results:** Data/DataStore/network and app/Interests local tests passed; demo/prod apps assembled. Import-order issues were corrected; final Spotless checks and all 12 database device tests passed. See the report for command outcomes and limitations.
 - **Status:** ✅ Complete. Automated checks passed, and the user confirmed all six manual journeys passed. Temporary Hilt adapters remain tracked for later cleanup. Phase 4 has not started.
 
-### Phase 4: Migration group 3 — feature and lifecycle integration
+### Phase 4: Migration group 3 — feature and lifecycle integration ✅
 
 - **Modules (11):** `:feature:foryou:api`, `:feature:foryou:impl`, `:feature:interests:api`, `:feature:interests:impl`, `:feature:bookmarks:api`, `:feature:bookmarks:impl`, `:feature:topic:api`, `:feature:topic:impl`, `:feature:search:api`, `:feature:search:impl`, `:feature:settings:impl`.
 - **Intent:** Migrate the group with feature-level factories and lifecycle integration, provisionally ViewModels, assisted arguments, and their test helpers.
 - **Prerequisites:** Required data bindings and explicit graph access/factory contracts from earlier phases.
 - **Integration focus:** Preserve navigation-entry ownership, keys, runtime arguments, saved state, and test injection. Assign shared test-helper changes explicitly so remaining consumers continue working.
 - **Testing focus:** ViewModel tests, affected UI/screenshot tests, argument and owner isolation, and manual navigation/back-stack/recreation journeys.
-- **Report:** [Phase 4 migration report](reports/Phase4_migration.report.md), created only during execution.
+- **Report:** [Phase 4 migration report](reports/Phase4_migration.report.md), including complete affected-file lists, factory/lifecycle decisions, tests, manual journeys and R04 cleanup.
 - **Validation details:** See [Phase 4 prerequisites, planned commands and manual journeys](discovered_artifacts/module-phase-assignments.md#phase-4--all-feature-modules-11-modules). Commands are planned and task/device availability must be confirmed during execution.
-- **Status:** Assigned from discovery; migration not started.
+- **Status:** Complete within the planned scope; targeted checks and all six user-confirmed manual journeys passed, with known screenshot failures and device-test limitations recorded. All 11 feature modules have no Hilt grep matches. Six ViewModels use plain Dagger map/assisted factories through the existing Navigation3 owners and CreationExtras. The existing app graph supplies these through a temporary root adapter; MainActivityViewModel and app/sync/test bootstrap remain for Phase 5. Both app flavors and targeted local suites passed except the same three historically failing ForYou screenshot test names. Android 17 connected UI tests failed in AndroidX input reflection; the API 31 retry passed (app navigation: 11 passed/one existing ignored test; Interests: three passed), as did final formatting. The user confirmed all six manual journeys passed with no observable behavioural changes. Device-wide process death, backend/message delivery and performance verification are not claimed. Temporary root/test integration remains tracked for Phase 5; do not advance automatically.
 
 ### Phase 5: Migration group 4 — application integration and remaining module migration
 
@@ -336,6 +336,8 @@ Update this plan, inventory, and retention register to reflect the observed outc
 **Status:** Planned; not started.
 
 ## Plan evolution log
+
+Phase 4 execution: 2026-11-29 — feature ViewModels/callers and feature convention migrated at baseline `5e069c8484662712b2cb2b20b7f2f828bf8b5779`. Integrated through one temporary app Hilt adapter and host factory contracts; feature grep is clear. Builds/local verification, known screenshot failures and device validation are recorded in the [Phase 4 report](reports/Phase4_migration.report.md). The user subsequently confirmed all six manual journeys passed with no observable behavioural changes; Phase 4 is complete within scope. Device-wide process death, backend/message delivery and performance verification remain unclaimed. Phase 5 has not started.
 
 Phase 3 execution: shared-data binding conversion implemented at baseline `82a7da87843a931fe92dadca15fccba15f6e7825`. Automated tests/builds/formatting passed, including 12 Room device tests; the user subsequently confirmed all six manual journeys passed. [Phase 3 report](reports/Phase3_migration.report.md) records temporary Hilt retention and cleanup conditions.
 

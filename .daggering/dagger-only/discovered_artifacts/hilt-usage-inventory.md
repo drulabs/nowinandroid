@@ -1,5 +1,9 @@
 # Hilt usage inventory
 
+## Phase 4 execution status
+
+All 11 feature modules are converted or verified, with zero case-insensitive Hilt grep matches across the full feature directory including Gradle scripts. Six feature ViewModels use ordinary Dagger creator modules and assisted factories; lifecycle ViewModelProvider/CreationExtras preserve entry stores, arguments and saved state. Feature convention and local test Hilt setup are removed. The app's temporary FeatureViewModelsHiltModule and MainActivity/HiltComponentActivity owner injection are new tracked R04 integration sites outside the feature group, for Phase 5 cleanup. Both app flavors and targeted local suites passed except three historically failing ForYou screenshot test names. Final formatting and API 31 app/Interests device tests passed; Android 17 test-input failure is recorded. All six manual journeys passed, as confirmed by the user, with no observable behavioural changes; Phase 4 is complete within scope. Device-wide process death, backend/message delivery and performance verification are not claimed. See the [Phase 4 report](../reports/Phase4_migration.report.md). Entries below preserve Phase 1 source locations/counts rather than describing current code.
+
 ## Phase 3 execution status
 
 Shared-data binding modules now use plain Dagger and the project NiaApplicationContext qualifier. Analytics/database/datastore/network/notifications have no active Hilt source/build declarations. Core:data retains six explicitly tracked adapter files plus its Hilt convention/local processor flag for the intermediate graph (R01–R03/R08). Test data/store replacement targets were updated atomically; news/fixture text is unchanged. See [Phase 3 report](../reports/Phase3_migration.report.md). Automated checks passed, and the user confirmed all six manual journeys passed. Phase 3 is complete within its planned scope. Entries below retain Phase 1 baseline counts and source locations.

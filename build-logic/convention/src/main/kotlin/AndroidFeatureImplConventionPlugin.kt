@@ -27,7 +27,7 @@ class AndroidFeatureImplConventionPlugin : Plugin<Project> {
     override fun apply(target: Project) {
         with(target) {
             apply(plugin = "nowinandroid.android.library")
-            apply(plugin = "nowinandroid.hilt")
+            apply(plugin = "nowinandroid.dagger")
 
             extensions.configure<LibraryExtension> {
                 testOptions.animationsDisabled = true
@@ -40,7 +40,7 @@ class AndroidFeatureImplConventionPlugin : Plugin<Project> {
 
                 "implementation"(libs.findLibrary("androidx.lifecycle.runtimeCompose").get())
                 "implementation"(libs.findLibrary("androidx.lifecycle.viewModelCompose").get())
-                "implementation"(libs.findLibrary("androidx.hilt.lifecycle.viewModelCompose").get())
+                "implementation"(project(":core:navigation"))
                 "implementation"(libs.findLibrary("androidx.navigation3.runtime").get())
                 "implementation"(libs.findLibrary("androidx.tracing.ktx").get())
 

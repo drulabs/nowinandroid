@@ -33,7 +33,6 @@ dependencies {
     implementation(projects.feature.topic.api)
     implementation(libs.androidx.activity.compose)
 
-    testImplementation(libs.hilt.android.testing)
     testImplementation(libs.robolectric)
     testImplementation(projects.core.testing)
     testDemoImplementation(projects.core.screenshotTesting)

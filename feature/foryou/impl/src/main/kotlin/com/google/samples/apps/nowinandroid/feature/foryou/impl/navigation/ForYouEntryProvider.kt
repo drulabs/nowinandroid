@@ -16,10 +16,10 @@
 
 package com.google.samples.apps.nowinandroid.feature.foryou.impl.navigation
 
-import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.navigation3.runtime.EntryProviderScope
 import androidx.navigation3.runtime.NavKey
 import com.google.samples.apps.nowinandroid.core.navigation.Navigator
+import com.google.samples.apps.nowinandroid.core.navigation.niaViewModel
 import com.google.samples.apps.nowinandroid.feature.foryou.api.navigation.ForYouNavKey
 import com.google.samples.apps.nowinandroid.feature.foryou.impl.ForYouScreen
 import com.google.samples.apps.nowinandroid.feature.foryou.impl.ForYouViewModel
@@ -29,7 +29,7 @@ fun EntryProviderScope<NavKey>.forYouEntry(navigator: Navigator) {
     entry<ForYouNavKey> { key ->
         ForYouScreen(
             onTopicClick = navigator::navigateToTopic,
-            viewModel = hiltViewModel<ForYouViewModel, ForYouViewModel.Factory> { it.create(key) },
+            viewModel = niaViewModel<ForYouViewModel>(arguments = key),
         )
     }
 }

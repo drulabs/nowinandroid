@@ -27,16 +27,14 @@ import com.google.samples.apps.nowinandroid.feature.interests.api.navigation.Int
 import dagger.assisted.Assisted
 import dagger.assisted.AssistedFactory
 import dagger.assisted.AssistedInject
-import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
 
-@HiltViewModel(assistedFactory = InterestsViewModel.Factory::class)
 class InterestsViewModel @AssistedInject constructor(
-    private val savedStateHandle: SavedStateHandle,
+    @Assisted private val savedStateHandle: SavedStateHandle,
     val userDataRepository: UserDataRepository,
     getFollowableTopics: GetFollowableTopicsUseCase,
     // TODO: see comment below
@@ -77,7 +75,7 @@ class InterestsViewModel @AssistedInject constructor(
 
     @AssistedFactory
     interface Factory {
-        fun create(key: InterestsNavKey): InterestsViewModel
+        fun create(savedStateHandle: SavedStateHandle, key: InterestsNavKey): InterestsViewModel
     }
 }
 

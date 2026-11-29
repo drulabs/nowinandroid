@@ -22,14 +22,19 @@ plugins {
 
 android {
     namespace = "com.google.samples.apps.nowinandroid.core.navigation"
+    testOptions.unitTests.isIncludeAndroidResources = true
 }
 
 dependencies {
     api(libs.androidx.navigation3.runtime)
+    api(libs.androidx.lifecycle.viewModelCompose)
     implementation(libs.androidx.savedstate.compose)
     implementation(libs.androidx.lifecycle.viewModel.navigation3)
 
     testImplementation(libs.truth)
+    testImplementation(libs.robolectric)
+    testImplementation(libs.androidx.activity.compose)
+    testImplementation(libs.androidx.test.core)
 
     androidTestImplementation(libs.androidx.compose.ui.test.junit4)
     androidTestImplementation(libs.androidx.test.ext)

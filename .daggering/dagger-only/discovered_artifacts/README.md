@@ -15,7 +15,7 @@ Inspected 2026-11-29 on `experiment/pure-dagger`, HEAD `2982e63cb691ad49cd009aab
 
 ## Current migration status
 
-Phase 3 shared-data binding conversion is complete within its planned scope. Local tests, both app flavors, formatting and 12 database device tests passed; the user also confirmed all six manual journeys passed. Core:data deliberately retains the Hilt adapters needed by the remaining app/test graph. See [Phase 3 report](../reports/Phase3_migration.report.md) and the retention register. Phases 4–7 are unexecuted.
+Phase 3 shared-data binding conversion is complete within its planned scope. Local tests, both app flavors, formatting and 12 database device tests passed; the user also confirmed all six manual journeys passed. Core:data deliberately retains the Hilt adapters needed by the remaining app/test graph. See [Phase 3 report](../reports/Phase3_migration.report.md) and the retention register. Phase 4 feature conversion is complete within its planned scope; all 11 feature modules have no Hilt grep matches. Both app flavors and targeted local tests passed except three screenshot test names matching historical failures. Final formatting and API 31 app/Interests device tests passed; the Android 17 test-input failure is recorded. The user confirmed all six manual journeys passed with no observable behavioural changes. Device-wide process death, backend/message delivery and performance verification are not claimed; see [Phase 4 report](../reports/Phase4_migration.report.md). R04 now tracks the temporary root/Activity factory integration. Phases 5–7 are unexecuted.
 
 ## Counting and inspection scope
 

@@ -17,11 +17,17 @@
 package com.google.samples.apps.nowinandroid.uitesthiltmanifest
 
 import androidx.activity.ComponentActivity
+import com.google.samples.apps.nowinandroid.core.navigation.NiaViewModelFactory
+import com.google.samples.apps.nowinandroid.core.navigation.NiaViewModelFactoryOwner
 import dagger.hilt.android.AndroidEntryPoint
+import javax.inject.Inject
 
 /**
  * A [ComponentActivity] annotated with [AndroidEntryPoint] for use in tests, as a workaround
  * for https://github.com/google/dagger/issues/3394
  */
 @AndroidEntryPoint
-class HiltComponentActivity : ComponentActivity()
+class HiltComponentActivity : ComponentActivity(), NiaViewModelFactoryOwner {
+    @Inject
+    override lateinit var niaViewModelFactory: NiaViewModelFactory
+}

@@ -33,7 +33,6 @@ import com.google.samples.apps.nowinandroid.feature.foryou.api.navigation.ForYou
 import dagger.assisted.Assisted
 import dagger.assisted.AssistedFactory
 import dagger.assisted.AssistedInject
-import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
@@ -44,9 +43,8 @@ import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
 
-@HiltViewModel(assistedFactory = ForYouViewModel.Factory::class)
 class ForYouViewModel @AssistedInject constructor(
-    private val savedStateHandle: SavedStateHandle,
+    @Assisted private val savedStateHandle: SavedStateHandle,
     syncManager: SyncManager,
     private val analyticsHelper: AnalyticsHelper,
     private val userDataRepository: UserDataRepository,
@@ -153,6 +151,7 @@ class ForYouViewModel @AssistedInject constructor(
     @AssistedFactory
     interface Factory {
         fun create(
+            savedStateHandle: SavedStateHandle,
             key: ForYouNavKey,
         ): ForYouViewModel
     }
