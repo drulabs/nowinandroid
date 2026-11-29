@@ -1,5 +1,7 @@
 # Pure Dagger conversion and Hilt removal
 
+**✅ Migration complete — all seven phases completed within the agreed verification scope.** Automated checks and all six final user manual journeys passed. Production messaging remains skipped; actual backend retry, device-wide process death, unverified backend/message delivery and performance are not claimed. See the [final migration report](reports/Final_migration.report.md) and [Phase 7 report](reports/Phase7_migration.report.md).
+
 ## Purpose
 
 Create a working, explicit Dagger implementation of Now in Android on `experiment/pure-dagger`. This establishes a plain Dagger baseline for learning and experimenting with a later Dagger-to-Metro migration. Removing Hilt first separates Android integration work from the later DI framework migration and makes component ownership, scopes, factories, and graph assembly visible.
@@ -26,7 +28,7 @@ This is an educational experiment, not a claim that the upstream project's use o
 | 4     | Module migration group 3: feature and lifecycle integration (11 modules)                                        | ✅ Complete; manual checks passed; known test limitations recorded |
 | 5     | Module migration group 4: application integration and remaining module migration (11 modules)                   | ✅ Complete; seven manual passes; production messaging skipped by user |
 | 6     | Review reports, resolve residues and cross-phase dependency bottlenecks                                         | ✅ Complete; no active migration blocker; limits and Phase 7 cleanup recorded |
-| 7     | Workspace verification, approved remaining dependency cleanup, and final reporting                              | Planned; Phase 6 review complete; execution not started |
+| 7     | Workspace verification, approved remaining dependency cleanup, and final reporting | ✅ Complete; approved cleanup, automated checks and all six final manual journeys passed; limits recorded |
 
 ## Phase 1: Discovery ✅
 
@@ -303,7 +305,7 @@ Phase 7 prerequisites: repeat the final comprehensive audit; review seven librar
 
 **Status:** ✅ Complete within scope. No active runtime migration blocker or unanswered direction question remains. Phase 7 has not started.
 
-## Phase 7: Final verification and reporting
+## Phase 7: Final verification and reporting ✅
 
 ### Objective
 
@@ -341,9 +343,15 @@ Create these documents during execution, independently of each other:
 
 Update this plan, inventory, and retention register to reflect the observed outcome. Mark the overall migration complete only if the final Hilt-removal goal and required validation are actually satisfied; otherwise state exactly what remains pending or blocked. Do not begin Metro migration as part of Phase 7.
 
-**Status:** Planned; not started.
+**Status:** ✅ Complete within the agreed verification scope. The exact 12 catalog deletions were approved and applied; repeated source/build/catalog checks and all 15 resolved dependency checks found no active Hilt usage/artifacts within the documented scope. R01–R08 are closed. Both app flavors, Catalog, app/sync test APKs, targeted navigation/app tests, screenshots, guards and formatting passed (common tests up-to-date). The user subsequently confirmed all six final manual journeys passed, recorded no additional observations, retained the messaging skip and stated actual backend retry was not verified/not needed. Device-wide process death, unverified backend/message delivery and performance remain unclaimed. Both reports and current-state records are finalized; the overall pure Dagger migration is complete. See [Phase 7 results](reports/Phase7_migration.report.md) and the [final migration report](reports/Final_migration.report.md). Metro work has not begun.
 
 ## Plan evolution log
+
+Phase 7 final manual closeout: 2026-11-29 — user confirmed all six final journeys passed and recorded no additional observations. Production messaging remains skipped by prior direction; actual backend retry was not verified and explicitly deemed unnecessary. Preserved the stated process-death/backend/delivery/performance exclusions and known test/audit limits. Finalized both reports and current-state records; ✅ all seven phases and the pure Dagger migration are complete within the agreed scope. Documentation-only closeout; no new test/device execution, implementation change, commit/push or Metro work.
+
+Phase 7 approved cleanup: 2026-11-29 — user response “you can proceed” approved the exact proposal. Removed only seven unused Hilt library aliases, two plugin aliases and three version keys. Post-cleanup automated verification passed (exit 0, 9m 37s; 1,407 tasks with cache/up-to-date details in report), and repeated all 15 dependency queries with no Hilt artifacts. Source/build/catalog audit is clear apart from preserved history/content; R08 closed. Final manual guide supplied; feedback and final report/plan closeout remain pending. No Metro migration, source behavior changes or screenshot baseline generation.
+
+Phase 7 audit: 2026-11-29 — inspected clean baseline `d156a854b4e2353c2683db6230bf33facaa0c8a1`; classified source/configuration/history matches and confirmed no Hilt artifacts in 15 production/test/processor configurations. Prepared exact removal proposal for seven catalog library aliases, two plugin aliases and three version keys, plus separate phase/overall report drafts. No catalog/application/build/test edits applied. Await the required cleanup approval, then post-cleanup checks and final manual feedback; overall migration remains incomplete.
 
 Phase 6 execution: 2026-11-29 — independently reviewed Phases 2–5 and current graphs at `1c09175ae2405c9162a792105528af87ee72695b`; closed earlier dependency-bound exceptions against source, reconciled discovery/current-state records and recorded validation limits and user decisions. Targeted verification passed with cache use noted. No application code or dependency change and no additional manual rerun. See [Phase 6 report](reports/Phase6_migration.report.md). Phase 7 remains unstarted and retains its approval boundary.
 

@@ -1,5 +1,7 @@
 # Phase 1 discovery index
 
+**✅ Final migration status: complete within the agreed verification scope.** All seven phases are complete. The 12 approved Hilt catalog declarations are removed, source/build/resolved-dependency audits found no active Hilt consumer/artifact within the documented scope, and post-cleanup automated checks passed. The user confirmed all six Phase 7 manual journeys passed and recorded no additional observations. R01–R08 are closed. Production messaging remains skipped; actual backend retry was not verified and explicitly deemed unnecessary. Device-wide process death, unverified backend/message delivery and performance remain unclaimed. See the [Phase 7 results](../reports/Phase7_migration.report.md) and [final migration report](../reports/Final_migration.report.md). Earlier summaries below preserve historical evidence.
+
 Inspected 2026-11-29 on `experiment/pure-dagger`, HEAD `2982e63cb691ad49cd009aab43dc206fee6699c2`. Phase 1 is complete and its plan update was approved/applied. The measurements below preserve discovery-time evidence. Phase 2 is complete: automated checks passed and the user confirmed all five manual journeys passed, with equivalent observed behavior and no duplicate content or crashes in either application. See [Phase 2 migration report](../reports/Phase2_migration.report.md).
 
 | Artifact                                                  | Purpose                                                                                                                                                                                   |
@@ -13,6 +15,8 @@ Inspected 2026-11-29 on `experiment/pure-dagger`, HEAD `2982e63cb691ad49cd009aab
 | [Hilt retention register](hilt-retention-register.md)     | Eight intermediate boundaries and cleanup conditions; R01 adapters implemented during Phase 2                                                                                                     |
 | [Findings](findings.md)                                   | Baseline, reconciled counts, behavior obligations, risks and open decisions                                                                                                               |
 | [Phase 6 review report](../reports/Phase6_migration.report.md) | Independent concern/dependency ledger, current graph evidence, user decisions and Phase 7 handoff |
+| [Phase 7 verification report](../reports/Phase7_migration.report.md) | Final audit, approved catalog cleanup, automated checks and six user manual passes; complete within agreed scope |
+| [Final migration report](../reports/Final_migration.report.md) | Whole-migration outcome, explicit Dagger architecture, validation, decisions and accepted limitations |
 
 ## Current migration status
 
@@ -20,7 +24,7 @@ Phases 2–5 are complete within the agreed scope. User-confirmed manual results
 
 Phase 6 independently reviewed the remaining concerns against current source. All temporary runtime/test adapters and bootstrap paths are removed or replaced, and no cross-module migration blocker remains. Discovery proposal/assignment text is now clearly historical. Targeted graph/build/test/dependency/formatting validation succeeded, with cache reuse disclosed. See the [Phase 6 report and concern ledger](../reports/Phase6_migration.report.md).
 
-Only unused Hilt catalog declarations await Phase 7 approval; the guarded app/Catalog runtime baselines contain ordinary Dagger and no Hilt. Known historical ForYou failures, Android 17 test-input compatibility and the accepted messaging/other verification limits remain recorded. Phase 6 changed documentation only; Phase 7 has not started.
+Phase 7 completed the final audit, user-approved 12-line catalog deletion, repeated 15 dependency checks and post-cleanup automated verification. All six final user manual journeys passed; no additional observations were recorded. ✅ All seven phases and the pure Dagger migration are complete within the agreed scope. Known ForYou failures, Android 17 test-input compatibility, audit boundaries and accepted messaging/backend-retry/process-death/performance limits remain recorded in the final reports. Metro work has not begun.
 
 ## Counting and inspection scope
 
