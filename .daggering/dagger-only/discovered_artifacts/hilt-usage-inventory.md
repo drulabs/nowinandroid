@@ -1,5 +1,9 @@
 # Hilt usage inventory
 
+## Phase 6 review status
+
+The current-source review confirms all earlier runtime/test retention boundaries R01–R07 are removed or replaced. No Hilt API or processor-exception matches were found in Kotlin, no Hilt matches in Gradle scripts, and no active helper/convention wiring. Separate production/test graphs, factory owner/extras integration and preserved worker routing were inspected. Original H001–H109 IDs and locations remain historical evidence, not a current source listing. The [Phase 6 report](../reports/Phase6_migration.report.md) records closure evidence, user decisions and validation limits. Unused catalog declarations remain for Phase 7 approval; the final comprehensive audit is still Phase 7.
+
 ## Phase 5 execution status
 
 Explicit application/Activity graphs, the remaining ViewModel factory, worker graph access, service dependency setup and test graphs replace all remaining Hilt API usage. All seven temporary adapter files and the Hilt convention/helper source files are deleted; module/root Gradle consumers and obsolete coverage filters are removed. Kotlin Hilt API and Gradle Hilt searches return zero matches; only two unchanged Kotlin fixture values mention Hilt. App prodRelease and Catalog release runtime baselines have no Hilt artifacts and retain Dagger 2.59. Shared catalog declarations remain unused for Phase 7 approval. Automated checks passed except the same three historical ForYou failures; normal app startup/sync also succeeded. The user confirmed seven manual journeys passed with no observable behavioural changes and explicitly requested skipping production messaging; Phase 5 is complete within the agreed scope and delivery remains unverified. See [Phase 5 report](../reports/Phase5_migration.report.md). Older entries/statuses below preserve discovery and prior-phase history, not current source locations or active retention.

@@ -1,5 +1,11 @@
 # Phase 1 findings and open decisions
 
+## Current status after Phase 6 review
+
+Phases 2–5 are complete within the agreed scope; Phase 6 independently verified the prior dependency-bound cleanup in current source. No active Hilt runtime/test bridge or unresolved migration graph blocker remains. The original data/context/common/feature adapters, missing-InstallIn flag and Hilt helper/convention wiring are absent; production and test roots explicitly select their bindings. The [Phase 6 report](../reports/Phase6_migration.report.md) reconciles every earlier concern and records the successful targeted validation invocation with cache use disclosed.
+
+Only unused catalog declarations remain for Phase 7 approval. Production messaging remains explicitly skipped by user direction; historical ForYou failures and other verification limits are preserved. No application code changed in Phase 6, so no new manual pass was required. Phase 7 has not started. The remainder below preserves discovery and prior-phase history; earlier provisional adapter descriptions are not current retention.
+
 ## Observed baseline
 
 - Branch `experiment/pure-dagger`; HEAD `2982e63cb691ad49cd009aab43dc206fee6699c2`.

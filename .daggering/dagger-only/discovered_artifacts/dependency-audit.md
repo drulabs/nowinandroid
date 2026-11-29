@@ -1,5 +1,9 @@
 # Dependency and plugin audit
 
+## Phase 6 review update
+
+Independently checked current module/convention scripts, graph compositions and the guarded runtime baselines. No active Hilt Gradle consumer or runtime bridge remains; no remaining cross-module dependency prevents the Dagger implementation. The exact remaining catalog candidates are recorded in [Phase 6 / C6-09](../reports/Phase6_migration.report.md#phase-7-removal-candidates-and-prerequisites): seven library aliases, two plugin aliases and three version keys. They remain untouched for Phase 7 approval. Ordinary Dagger and KSP/Room declarations are retained. Targeted dependency guards passed; this review does not replace the final comprehensive configuration audit.
+
 ## Phase 5 execution update
 
 Remaining module Hilt dependencies/processors, root plugin application, convention implementation/registration and helper-module wiring are removed. Plain Dagger/KSP now compiles production and test graphs. Both guarded runtime baselines (app prodRelease and Catalog release) were regenerated and verified: ordinary Dagger 2.59 remains; Hilt and AndroidX Hilt artifacts are absent. No library version upgrade was made. The seven library aliases, two plugin aliases and three version keys remain unused in libs.versions.toml for Phase 7's explicit removal approval. See [Phase 5 report](../reports/Phase5_migration.report.md) for exact dependency additions, classpath requirements, validation limits and manual closeout (seven passes; production messaging explicitly skipped by user direction). The audit below is the preserved Phase 1 baseline.

@@ -1,6 +1,8 @@
 # Module complexity and phase assignments
 
-Baseline: 36 build modules (35 main-build modules plus included `:build-logic:convention`). Every module has one primary phase. Root settings/catalog are shared configuration owned by Phase 5 with necessary prerequisite edits earlier. Assignments propose scope; no migration has run.
+**Historical Phase 1 baseline:** 36 build modules (35 main-build modules plus included `:build-logic:convention`). Every original module has one primary phase. Root settings/catalog were shared configuration owned by Phase 5 with prerequisites earlier. The assignments and measurements below preserve the original discovery plan, not an unexecuted current state.
+
+**Phase 6 reconciliation:** Phases 2–5 are complete within the agreed scope. The Hilt helper module was retired in Phase 5; current settings have 34 explicit main module includes plus the convention build (35 under the original counting rule). No source/test metrics were recounted. Phase 6 found no remaining cross-module runtime migration blocker. See the [Phase 6 review ledger](../reports/Phase6_migration.report.md) and current [retention register](hilt-retention-register.md). Phase 7 catalog approval/final verification remain pending.
 
 Metrics: IDE-listed handwritten Kotlin files and their reported whole-file line counts, including tests, comments and whitespace; not executable LOC and not generated protobuf/Room/Hilt code. Hilt annotations count declarations/usages in source, including test-support `main` source sets, not imports or build aliases. Test count is active `@Test` methods, not measured coverage or parameterized execution count. No Java files found. Kotlin metrics total: 309 files, 29629 lines.
 

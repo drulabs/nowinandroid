@@ -1,6 +1,20 @@
 # Plain Dagger alternatives
 
-Design proposals from source inspection, not implemented code. IDs link to every file-level inventory entry; each inventory entry lists all discovered sites and shares its file's replacement. See [official guide notes](dagger-guides.md) for supporting sources and [retention register](hilt-retention-register.md) for intermediate constraints.
+**Historical Phase 1 design proposal:** the per-ID map and proposed graph below preserve the original discovery alternatives. They are not a statement that implementation is still pending. Inventory IDs remain stable; see [official guide notes](dagger-guides.md), the current [retention register](hilt-retention-register.md) and [Phase 6 review](../reports/Phase6_migration.report.md).
+
+## Implemented graph reconciliation — Phase 6
+
+| Responsibility | Current implementation verified in source |
+| --- | --- |
+| Application | NiaApplication owns one lazy Singleton AppComponent. Its factory binds the application instance as NiaApplicationContext-qualified Context; a separate Application-typed binding was not required by current consumers. |
+| Activity | ActivityComponent binds the current Activity and includes JankStatsModule. MainActivity explicitly injects before superclass onCreate and supplies its AndroidX ViewModel factory. |
+| Feature ViewModels | AppViewModelsModule includes all six feature creators and the Activity ViewModel creator. Navigation3 owners/keys and CreationExtras remain authoritative; assisted factories receive handles/arguments through the creator map. |
+| Workers/service | SyncGraphOwner and NiaWorkerFactory replace Hilt entry-point lookup; persisted routing/work identities remain. The production service resolves its dependency before superclass onCreate. |
+| Tests | Explicit components select fake data/store/dispatcher/sync modules. An outer graph rule installs the app test graph before Activity launch. Ordinary render hosts use an explicit factory override. |
+| Compatibility cleanup | All temporary Hilt adapters, helper source and active convention/processor wiring are removed. No parallel application singleton graph was introduced. |
+| Remaining work | Unused Hilt catalog declarations await Phase 7 approval and comprehensive final audit. Known test limitations and the user-approved production-messaging skip remain disclosed. |
+
+The sections below are the preserved original proposal and per-inventory alternatives.
 
 ## Proposed final graph ownership
 
