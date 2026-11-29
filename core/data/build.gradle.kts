@@ -25,6 +25,11 @@ android {
     testOptions.unitTests.isIncludeAndroidResources = true
 }
 
+// Temporary: pure Dagger modules and Hilt adapters coexist until the application graph migrates.
+ksp {
+    arg("dagger.hilt.disableModulesHaveInstallInCheck", "true")
+}
+
 dependencies {
     api(projects.core.common)
     api(projects.core.database)

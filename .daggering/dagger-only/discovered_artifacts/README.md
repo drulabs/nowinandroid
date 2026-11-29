@@ -13,6 +13,10 @@ Inspected 2026-11-29 on `experiment/pure-dagger`, HEAD `2982e63cb691ad49cd009aab
 | [Hilt retention register](hilt-retention-register.md)     | Eight intermediate boundaries and cleanup conditions; R01 adapters implemented during Phase 2                                                                                                     |
 | [Findings](findings.md)                                   | Baseline, reconciled counts, behavior obligations, risks and open decisions                                                                                                               |
 
+## Current migration status
+
+Phase 3 shared-data binding conversion is complete within its planned scope. Local tests, both app flavors, formatting and 12 database device tests passed; the user also confirmed all six manual journeys passed. Core:data deliberately retains the Hilt adapters needed by the remaining app/test graph. See [Phase 3 report](../reports/Phase3_migration.report.md) and the retention register. Phases 4–7 are unexecuted.
+
 ## Counting and inspection scope
 
 309 Kotlin module source files (29,629 whole-file lines) with IDE-reported counts; tests included, generated code excluded. The 310th matched `.kt` file is the root `spotless/copyright.kt` license template (17 lines), not a module source file. Active test methods total 258: 181 local, 62 instrumented, 15 benchmarks/profiles. Parameterization can multiply runtime case counts. No Java files found. There are 35 main Gradle modules plus one included-build convention module; root aggregator projects are not counted as modules.

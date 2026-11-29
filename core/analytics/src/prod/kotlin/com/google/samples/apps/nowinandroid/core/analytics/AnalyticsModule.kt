@@ -22,12 +22,9 @@ import com.google.firebase.analytics.analytics
 import dagger.Binds
 import dagger.Module
 import dagger.Provides
-import dagger.hilt.InstallIn
-import dagger.hilt.components.SingletonComponent
 import javax.inject.Singleton
 
 @Module
-@InstallIn(SingletonComponent::class)
 internal abstract class AnalyticsModule {
     @Binds
     abstract fun bindsAnalyticsHelper(analyticsHelperImpl: FirebaseAnalyticsHelper): AnalyticsHelper
@@ -38,3 +35,6 @@ internal abstract class AnalyticsModule {
         fun provideFirebaseAnalytics(): FirebaseAnalytics = Firebase.analytics
     }
 }
+
+@Module(includes = [AnalyticsModule::class])
+interface AnalyticsBindingsModule

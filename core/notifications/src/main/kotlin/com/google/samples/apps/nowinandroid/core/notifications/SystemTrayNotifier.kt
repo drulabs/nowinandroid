@@ -32,8 +32,8 @@ import androidx.core.app.NotificationCompat
 import androidx.core.app.NotificationCompat.InboxStyle
 import androidx.core.app.NotificationManagerCompat
 import androidx.core.net.toUri
+import com.google.samples.apps.nowinandroid.core.common.di.NiaApplicationContext
 import com.google.samples.apps.nowinandroid.core.model.data.NewsResource
-import dagger.hilt.android.qualifiers.ApplicationContext
 import javax.inject.Inject
 import javax.inject.Singleton
 
@@ -54,7 +54,7 @@ const val DEEP_LINK_URI_PATTERN = "$DEEP_LINK_BASE_PATH/{$DEEP_LINK_NEWS_RESOURC
  */
 @Singleton
 internal class SystemTrayNotifier @Inject constructor(
-    @ApplicationContext private val context: Context,
+    @NiaApplicationContext private val context: Context,
 ) : Notifier {
 
     override fun postNewsNotifications(

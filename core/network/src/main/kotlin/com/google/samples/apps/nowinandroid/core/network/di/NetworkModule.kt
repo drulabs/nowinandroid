@@ -21,13 +21,11 @@ import androidx.tracing.trace
 import coil.ImageLoader
 import coil.decode.SvgDecoder
 import coil.util.DebugLogger
+import com.google.samples.apps.nowinandroid.core.common.di.NiaApplicationContext
 import com.google.samples.apps.nowinandroid.core.network.BuildConfig
 import com.google.samples.apps.nowinandroid.core.network.demo.DemoAssetManager
 import dagger.Module
 import dagger.Provides
-import dagger.hilt.InstallIn
-import dagger.hilt.android.qualifiers.ApplicationContext
-import dagger.hilt.components.SingletonComponent
 import kotlinx.serialization.json.Json
 import okhttp3.Call
 import okhttp3.OkHttpClient
@@ -35,7 +33,6 @@ import okhttp3.logging.HttpLoggingInterceptor
 import javax.inject.Singleton
 
 @Module
-@InstallIn(SingletonComponent::class)
 internal object NetworkModule {
 
     @Provides
@@ -47,7 +44,7 @@ internal object NetworkModule {
     @Provides
     @Singleton
     fun providesDemoAssetManager(
-        @ApplicationContext context: Context,
+        @NiaApplicationContext context: Context,
     ): DemoAssetManager = DemoAssetManager(context.assets::open)
 
     @Provides
@@ -77,7 +74,7 @@ internal object NetworkModule {
     fun imageLoader(
         // We specifically request dagger.Lazy here, so that it's not instantiated from Dagger.
         okHttpCallFactory: dagger.Lazy<Call.Factory>,
-        @ApplicationContext application: Context,
+        @NiaApplicationContext application: Context,
     ): ImageLoader = trace("NiaImageLoader") {
         ImageLoader.Builder(application)
             .callFactory { okHttpCallFactory.get() }
@@ -93,3 +90,6 @@ internal object NetworkModule {
             .build()
     }
 }
+
+@Module(includes = [NetworkModule::class, FlavoredNetworkModule::class])
+interface NetworkBindingsModule

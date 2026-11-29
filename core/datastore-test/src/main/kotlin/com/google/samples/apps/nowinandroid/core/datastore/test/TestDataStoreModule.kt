@@ -17,9 +17,9 @@
 package com.google.samples.apps.nowinandroid.core.datastore.test
 
 import androidx.datastore.core.DataStore
+import com.google.samples.apps.nowinandroid.core.data.di.DataStoreHiltModule
 import com.google.samples.apps.nowinandroid.core.datastore.UserPreferences
 import com.google.samples.apps.nowinandroid.core.datastore.UserPreferencesSerializer
-import com.google.samples.apps.nowinandroid.core.datastore.di.DataStoreModule
 import dagger.Module
 import dagger.Provides
 import dagger.hilt.components.SingletonComponent
@@ -29,7 +29,7 @@ import javax.inject.Singleton
 @Module
 @TestInstallIn(
     components = [SingletonComponent::class],
-    replaces = [DataStoreModule::class],
+    replaces = [DataStoreHiltModule::class],
 )
 internal object TestDataStoreModule {
     @Provides

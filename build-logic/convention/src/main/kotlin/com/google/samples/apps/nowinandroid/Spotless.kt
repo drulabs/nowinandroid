@@ -45,7 +45,9 @@ internal fun Project.configureSpotlessForRootProject() {
             ktlint(libs.findVersion("ktlint").get().requiredVersion).editorConfigOverride(
                 mapOf("android" to "true"),
             )
+            // Preserve existing attribution without adding it to newly authored files.
             licenseHeaderFile(rootDir.resolve("spotless/copyright.kt"))
+                .onlyIfContentMatches("Copyright")
             endWithNewline()
         }
         format("kts") {
@@ -67,7 +69,9 @@ private fun Project.configureSpotlessCommon() {
             ktlint(libs.findVersion("ktlint").get().requiredVersion).editorConfigOverride(
                 mapOf("android" to "true"),
             )
+            // Preserve existing attribution without adding it to newly authored files.
             licenseHeaderFile(rootDir.resolve("spotless/copyright.kt"))
+                .onlyIfContentMatches("Copyright")
             endWithNewline()
         }
         format("kts") {

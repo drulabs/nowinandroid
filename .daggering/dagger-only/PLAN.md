@@ -18,17 +18,17 @@ This is an educational experiment, not a claim that the upstream project's use o
 
 ## Phase overview
 
-| Phase | Scope                                                                                                           | Status                          |
-|-------|-----------------------------------------------------------------------------------------------------------------|---------------------------------|
-| 1     | Discovery: inventoried Hilt, mapped plain Dagger alternatives, collected official guidance and assigned modules | Complete; discovery only        |
-| 2 | Module migration group 1: low-complexity foundations (8 modules) | Complete; automated and manual verification passed |
-| 3     | Module migration group 2: shared data and service bindings (6 modules)                                          | Assigned; migration not started |
-| 4     | Module migration group 3: feature and lifecycle integration (11 modules)                                        | Assigned; migration not started |
-| 5     | Module migration group 4: application integration and remaining module migration (11 modules)                   | Assigned; migration not started |
-| 6     | Review reports, resolve residues and cross-phase dependency bottlenecks                                         | Planned; pending Phases 2–5     |
-| 7     | Workspace verification, approved remaining dependency cleanup, and final reporting                              | Planned; pending Phase 6        |
+| Phase | Scope                                                                                                           | Status                                                            |
+|-------|-----------------------------------------------------------------------------------------------------------------|-------------------------------------------------------------------|
+| 1     | Discovery: inventoried Hilt, mapped plain Dagger alternatives, collected official guidance and assigned modules | ✅ Complete; discovery only                                       |
+| 2     | Module migration group 1: low-complexity foundations (8 modules)                                                | ✅ Complete; automated and manual verification passed             |
+| 3     | Module migration group 2: shared data and service bindings (6 modules)                                          | ✅ Complete; automated and manual verification passed |
+| 4     | Module migration group 3: feature and lifecycle integration (11 modules)                                        | Assigned; migration not started                                   |
+| 5     | Module migration group 4: application integration and remaining module migration (11 modules)                   | Assigned; migration not started                                   |
+| 6     | Review reports, resolve residues and cross-phase dependency bottlenecks                                         | Planned; pending Phases 2–5                                       |
+| 7     | Workspace verification, approved remaining dependency cleanup, and final reporting                              | Planned; pending Phase 6                                          |
 
-## Phase 1: Discovery
+## Phase 1: Discovery ✅
 
 ### Objective and boundaries
 
@@ -171,7 +171,7 @@ Exact edit sequences and final factory/facade design choices remain for concrete
 
 ## Phases 2–5: Module migration
 
-Phase 1 supplies the module assignments, dependency boundaries, planned test targets and manual journeys in [module-phase-assignments.md](discovered_artifacts/module-phase-assignments.md). The scopes below are assigned but exact edit sequences remain for concrete migration planning. Execute only the phase explicitly requested. Phase 2 is complete; Phases 3–7 have not started.
+Phase 1 supplies the module assignments, dependency boundaries, planned test targets and manual journeys in [module-phase-assignments.md](discovered_artifacts/module-phase-assignments.md). The scopes below are assigned but exact edit sequences remain for concrete migration planning. Execute only the phase explicitly requested. Phase 2 is complete. Phase 3 is complete with automated and user-confirmed manual verification passed; Phases 4–7 have not started.
 
 ### Shared requirements for every migration phase
 
@@ -221,7 +221,7 @@ Create `reports/PhaseN_migration.report.md` during execution, where N is 2, 3, 4
 - Mark implementation, automated verification, manual verification, and open concerns separately. Do not mark the phase fully complete while required validation remains pending or blocked.
 - Stop and report the outcome; later phases require a separate execution request.
 
-### Phase 2: Migration group 1 — low-complexity foundations
+### Phase 2: Migration group 1 — low-complexity foundations ✅
 
 - **Modules (8):** `:core:common`, `:core:datastore-proto`, `:core:designsystem`, `:core:domain`, `:core:model`, `:core:navigation`, `:core:screenshot-testing`, `:lint`.
 - **Intent:** Start with low-risk bindings/constructor-injected foundations and establish the plain Dagger build and graph conventions needed by the first group.
@@ -234,7 +234,7 @@ Create `reports/PhaseN_migration.report.md` during execution, where N is 2, 3, 4
 - **Automated results:** Foundation tests, both app flavor assemblies, app/Interests tests, catalog assembly and Spotless checks passed. See the migration report for exact commands and retained dependencies.
 - **Status:** Complete. Automated checks passed, and the user confirmed all five manual journeys with equivalent observed behavior, no duplicate content and no crashes in the main app or Nia Catalog. Temporary compatibility adapters remain tracked for later cleanup.
 
-### Phase 3: Migration group 2 — shared data and service bindings
+### Phase 3: Migration group 2 — shared data and service bindings ✅
 
 - **Modules (6):** `:core:analytics`, `:core:data`, `:core:database`, `:core:datastore`, `:core:network`, `:core:notifications`.
 - **Intent:** Migrate the next dependency-connected group, provisionally shared data, storage, network, and flavor-specific bindings of medium complexity.
@@ -243,7 +243,9 @@ Create `reports/PhaseN_migration.report.md` during execution, where N is 2, 3, 4
 - **Testing focus:** Repository/storage/network tests applicable to the assigned modules, graph compilation for both flavors, and manual journeys exercising data loading and persistence.
 - **Report:** [Phase 3 migration report](reports/Phase3_migration.report.md), created only during execution.
 - **Validation details:** See [Phase 3 prerequisites, planned commands and manual journeys](discovered_artifacts/module-phase-assignments.md#phase-3--shared-data-6-modules). Commands are planned and task/device availability must be confirmed during execution.
-- **Status:** Assigned from discovery; migration not started.
+- **Execution outcome:** Converted shared data binding modules and five module build configurations to plain Dagger. Added project context qualifier/public binding facades. Core:data intentionally retains temporary Hilt adapters and a local InstallIn-check flag until root/test cutover; fake replacements target separately replaceable adapters.
+- **Automated results:** Data/DataStore/network and app/Interests local tests passed; demo/prod apps assembled. Import-order issues were corrected; final Spotless checks and all 12 database device tests passed. See the report for command outcomes and limitations.
+- **Status:** ✅ Complete. Automated checks passed, and the user confirmed all six manual journeys passed. Temporary Hilt adapters remain tracked for later cleanup. Phase 4 has not started.
 
 ### Phase 4: Migration group 3 — feature and lifecycle integration
 
@@ -334,6 +336,8 @@ Update this plan, inventory, and retention register to reflect the observed outc
 **Status:** Planned; not started.
 
 ## Plan evolution log
+
+Phase 3 execution: shared-data binding conversion implemented at baseline `82a7da87843a931fe92dadca15fccba15f6e7825`. Automated tests/builds/formatting passed, including 12 Room device tests; the user subsequently confirmed all six manual journeys passed. [Phase 3 report](reports/Phase3_migration.report.md) records temporary Hilt retention and cleanup conditions.
 
 Phase 2 execution: 2026-11-29 — foundation migration implemented at baseline `7f3b9b389a76633cb75a9d6538c1a5a4d19d8eb2`; automated checks passed, and the user subsequently confirmed all five manual journeys passed with equivalent observed behavior and no duplicate content or crashes. See [Phase 2 report](reports/Phase2_migration.report.md). Phase 3 remains unexecuted.
 
