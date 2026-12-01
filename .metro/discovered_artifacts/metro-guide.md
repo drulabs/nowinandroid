@@ -1,27 +1,37 @@
-# Metro guide and official sources
+# Metro guide — Phase 1 selection
 
-Consulted 2026-12-01. The /latest/ documentation is mutable; Phase 1 must pin the chosen release and verify its corresponding documentation/source before edits.
+Selected release for implementation: **Metro 1.6.0**, published release reviewed on 2026-12-01. No dependency added during discovery.
 
-| Official source | Use |
+Current environment: Kotlin compiler 2.3.0; AGP 9.3.2; KSP 2.3.4; Gradle 9.7.1; Gradle daemon JDK 21.0.1. Gradle's embedded Kotlin is 2.4.0, distinct from the application compiler.
+
+## Official evidence
+
+| Source | Discovery outcome |
 |---|---|
-| https://zacsweers.github.io/metro/latest/ | Overview and plugin identity |
-| https://zacsweers.github.io/metro/latest/compatibility/ | Kotlin/compiler/IDE compatibility |
-| https://zacsweers.github.io/metro/latest/adoption/ | Incremental adoption and full removal |
-| https://zacsweers.github.io/metro/latest/interop/ | Dagger annotations, generated factories, runtime bridge and Class/KClass opt-in |
-| https://zacsweers.github.io/metro/latest/dependency-graphs/ | Graph factories, inputs, extensions and binding containers |
-| https://zacsweers.github.io/metro/latest/injection-types/ | Constructor/member/assisted injection |
-| https://github.com/ZacSweers/metro/releases | Published release selection and changes |
+| [Release 1.6.0](https://github.com/ZacSweers/metro/releases/tag/1.6.0) | Selected published release; do not silently move to another version |
+| [Tagged compatibility](https://github.com/ZacSweers/metro/blob/1.6.0/docs/compatibility.md) | Kotlin 2.3.0 listed; KLIB-default caveat documented |
+| [Tagged installation](https://github.com/ZacSweers/metro/blob/1.6.0/docs/installation.md) | Gradle plugin and compiler/runtime wiring |
+| [Tagged Gradle build](https://github.com/ZacSweers/metro/blob/1.6.0/gradle-plugin/build.gradle.kts) | Plugin implementation/Gradle attributes; JVM target uses compilerJvmTarget |
+| [Tagged catalog](https://github.com/ZacSweers/metro/blob/1.6.0/gradle/libs.versions.toml) | compilerJvmTarget 21; upstream AGP 9.1.1, not this project's 9.3.2 |
+| [Tagged plugin implementation](https://github.com/ZacSweers/metro/blob/1.6.0/gradle-plugin/src/main/kotlin/dev/zacsweers/metro/gradle/MetroGradleSubplugin.kt) | Per-compilation integration, JVM/Android support and automatic runtime/interop dependency |
+| [Tagged extension](https://github.com/ZacSweers/metro/blob/1.6.0/gradle-plugin/src/main/kotlin/dev/zacsweers/metro/gradle/MetroPluginExtension.kt) | includeDagger is nested in InteropHandler; runtime/annotation recognition flags enabled |
+| [Tagged graph guide](https://github.com/ZacSweers/metro/blob/1.6.0/docs/dependency-graphs.md) | DependencyGraph, bindingContainers/includes, GraphExtension and factory ownership |
+| [Tagged binding guide](https://github.com/ZacSweers/metro/blob/1.6.0/docs/bindings.md) | Native Binds receiver form and map contributions |
+| [Tagged injection guide](https://github.com/ZacSweers/metro/blob/1.6.0/docs/injection-types.md) | Constructor/member injection and name-matched assisted inputs |
+| [Tagged scope guide](https://github.com/ZacSweers/metro/blob/1.6.0/docs/scopes.md) | Native scopes and matching graph ownership |
+| [Official interop guide](https://zacsweers.github.io/metro/latest/interop/) | Foreign annotations/factories, runtime and Class/KClass limitations |
+| [Official adoption guide](https://zacsweers.github.io/metro/latest/adoption/) | Staging and final native conversion |
 
-## Planning implications
+## Compatibility conclusion and limits
 
-Metro is a Kotlin compiler plugin. Match the chosen release to this project's compiler before changing builds. No Metro version is selected by this plan.
+The current JDK meets the selected plugin's JVM target. Tagged docs support the application Kotlin version. The plugin integrates with Kotlin compilations, including tests, and supplies runtime dependencies. Existing repositories already include Maven Central and Gradle Plugin Portal, including in build-logic settings.
 
-Dagger interop is enabled with includeDagger(); this also adds an interop runtime dependency. Final removal must audit both configuration and resolved artifacts.
+**This is a source/documentation compatibility decision, not a compiled Metro/AGP compatibility claim.** Upstream uses a different AGP version. Phase 2 must first resolve the plugin and compile the common JVM pilot plus Android consumers/tests on the unchanged toolchain. Stop on incompatibility; do not upgrade Kotlin/AGP silently or disable checks.
 
-Use official adoption guidance for staged compiler ownership. Native graph bootstrap and instance inputs require explicit conversion. Provider/map/assisted semantics require particular attention; these are not safe global import replacements.
+Use the same version for plugin/compiler/runtime. Add dev.zacsweers.metro:gradle-plugin to convention build's compile classpath and the plugin alias at the root; apply the convention only to relevant modules. Keep handwritten assisted factories and intrinsic graph creation calls; no IDE registry changes or optional feature adoption required.
 
-## Phase 1 source record
+Tagged interop/adoption documentation URLs and guessed standalone InteropHandler source paths were unavailable through browsing; the actual nested implementation in MetroPluginExtension was successfully inspected. Native graphs/containers and interop flags have tagged evidence; actual cross-module behavior is the Phase 2 pilot gate. A terminal source-fetch attempt did not return evidence and was abandoned; no local source was changed.
 
-Record chosen release/tag, retrieval date, compatible Kotlin/AGP evidence, exact supported APIs, release-specific caveats, source links and affected inventory IDs. If current tooling is unsupported, present the concrete prerequisite and ask before a toolchain change.
+## Chosen route
 
-No claims about actual project compatibility, runtime correctness or successful compilation follow from reading the documentation.
+Use explicit binding-container composition, graph-owned lifetime annotations and existing AndroidX factory contracts. Avoid adding aggregation/dynamic-graph/MetroX APIs merely for migration. Preserve Kotlin 2.3.0, AGP 9.3.2, KSP/Room, navigation, storage and Firebase versions.

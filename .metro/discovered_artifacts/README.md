@@ -1,18 +1,19 @@
-# Discovery index
+# Discovery index — Phase 1
 
-Initial planning inspection only, 2026-12-01. Phase 1 is not complete.
+Technical discovery and representative baseline work finished on 2026-12-01 at experiment/metro, d9af375c07ee2124c33c13a3f0a13f5b33ea8233. Phase 1 is complete with the six standard journeys as the later manual scope. The user excludes live messaging, backend retry, full process-death and performance checks. No Phase 2 implementation or reusable skill creation.
 
-Observed sources: root settings, version catalog, Dagger convention, AppComponent, ActivityComponent, TestAppComponent, NiaViewModelFactory and NiaWorkerFactory. IDE searches identified additional annotation sites, graph roots and Gradle consumers; most still need full-file inspection. Official Metro documentation was consulted; see metro-guide.md.
-
-| Record | Purpose |
+| Record | Outcome |
 |---|---|
-| [findings.md](findings.md) | Evidence, risks, unresolved decisions |
-| [dagger-usage-inventory.md](dagger-usage-inventory.md) | Initial categories and exhaustive inventory procedure |
-| [metro-alternatives.md](metro-alternatives.md) | Proposed native replacements and intermediate compatibility |
-| [metro-guide.md](metro-guide.md) | Official documentation and release verification |
-| [dependency-audit.md](dependency-audit.md) | Runtime/compiler/build and resolved dependency work |
-| [module-phase-assignments.md](module-phase-assignments.md) | Initial complete settings-based module assignment |
-| [temporary-solution-register.md](temporary-solution-register.md) | Interop/adapters and required retirement |
-| [verification-strategy.md](verification-strategy.md) | Baseline, acceptance and limitations |
+| [Dagger usage inventory](dagger-usage-inventory.md) | 87 stable file IDs and exact source sites; generated/cache exclusions explicit |
+| [Module assignments](module-phase-assignments.md) | 35 individual modules, primary phases, direct dependency edges and cross-phase work |
+| [Native alternatives](metro-alternatives.md) | Explicit Metro graph/container/factory route and concrete dispatcher interop pilot |
+| [Metro guide](metro-guide.md) | Selected 1.6.0, tagged sources, current-toolchain compatibility evidence and Phase 2 compile gate |
+| [Dependency audit](dependency-audit.md) | Direct/inherited consumers, 19 representative configuration reports, Firebase boundary and prod test constraint limitation |
+| [Temporary register](temporary-solution-register.md) | Planned T01–T07; permanent SDK and Gradle exceptions E01/E02 |
+| [Findings](findings.md) | Reconciled decisions, risks and remaining acceptance question |
+| [Verification strategy](verification-strategy.md) | Actual task names/baselines, runnable-app gate and concrete manual routes |
+| [Phase 1 report](../reports/Phase1_migration.report.md) | Commands/logs/cache state, observed runtime smoke, limits and next-phase edits |
 
-No source counts, coverage percentage, exhaustive no-Dagger claim or successful Metro build is established here.
+Firebase Performance 21.0.3 and any required transitives stay unchanged as explicitly directed by the user. Complete project-owned Dagger DI and Metro interop removal remains the target; zero Dagger bytes/artifacts across SDKs is not a goal.
+
+87 matching Kotlin files and 38 Gradle scripts were fully read; related owner/factory/framework/test/CI/configuration records inspected. Search lines, files, annotation declarations and executed test counts are separate measures. No coverage percentage, complete every-file byte audit or Metro compilation result is claimed. Build-output/test-result directories remain AI-excluded; no bypass attempted.

@@ -1,23 +1,53 @@
-# Initial module phase assignments
+# Module phase assignments — Phase 1
 
-Based on current settings.gradle.kts: 34 main module includes plus the included convention module. This is a settings-based assignment, not a full source/consumer audit. Phase 1 must verify every row and expand build/test dependencies. Every module participates in Phase 1 discovery and final verification; primary phases below identify implementation or focused verification ownership.
+34 main Gradle modules plus :build-logic:convention = 35. All 38 Gradle scripts (including settings and root) were read. Every module participates in discovery and final verification. One primary phase per row; cross-phase integration is explicitly listed. Counts below refer to the 87 matching Kotlin files, not entire module source counts.
 
-| Primary phase | Modules | Intended work |
-|---|---|---|
-| 2 | :build-logic:convention | Metro convention/plugin wiring and interop policy; retire Dagger convention in Phase 6 |
-| 3 | :app | Production/test roots, application and Activity graph ownership; feature map conversion in Phase 5 |
-| 4 | :core:analytics, :core:common, :core:data, :core:data-test, :core:database, :core:datastore, :core:datastore-test, :core:domain, :core:network, :core:notifications, :core:testing, :sync:sync-test | Native shared bindings and fake containers |
-| 5 | :feature:foryou:impl, :feature:interests:impl, :feature:bookmarks:impl, :feature:topic:impl, :feature:search:impl, :feature:settings:impl, :sync:work | Creator maps, assisted factories, worker/service integration |
-| 6 | :app-nia-catalog, :benchmarks, :core:datastore-proto, :core:designsystem, :core:model, :core:navigation, :core:screenshot-testing, :core:ui, :feature:foryou:api, :feature:interests:api, :feature:bookmarks:api, :feature:topic:api, :feature:search:api, :lint | Consumer/build/dependency verification; code edits only if discovery proves necessary |
+| Module | Primary phase | DI integration / work | Direct project edges from build script |
+|---|---|---|---|
+| :app-nia-catalog | 6 | No DI convention; 0 matching Kotlin files; consumer verification | implementation:core.designsystem; implementation:core.ui |
+| :app | 3 | Direct Dagger convention; 12 matching Kotlin files; root/test cutover | implementation:feature.interests.api; implementation:feature.interests.impl; implementation:feature.foryou.api; implementation:feature.foryou.impl; implementation:feature.bookmarks.api; implementation:feature.bookmarks.impl; implementation:feature.topic.api; implementation:feature.topic.impl; implementation:feature.search.api; implementation:feature.search.impl; implementation:feature.settings.impl; implementation:core.common; implementation:core.navigation; implementation:core.ui; implementation:core.designsystem; implementation:core.data; implementation:core.domain; implementation:core.model; implementation:core.analytics; implementation:core.notifications; implementation:sync.work; testImplementation:core.dataTest; testImplementation:core.datastoreTest; testImplementation:core.testing; testImplementation:sync.syncTest; androidTestImplementation:core.testing; androidTestImplementation:core.dataTest; androidTestImplementation:core.datastoreTest; androidTestImplementation:sync.syncTest |
+| :benchmarks | 6 | No DI convention; 0 matching Kotlin files; consumer verification | None declared in script; convention/library edges still apply |
+| :build-logic:convention | 2 | No DI convention; 4 matching Kotlin files; Metro convention and final retirement | None declared in script; convention/library edges still apply |
+| :core:analytics | 4 | Direct Dagger convention; 4 matching Kotlin files; native bindings/factories | None declared in script; convention/library edges still apply |
+| :core:common | 4 | Direct Dagger convention; 5 matching Kotlin files; native bindings/factories | None declared in script; convention/library edges still apply |
+| :core:data-test | 4 | Direct Dagger convention; 8 matching Kotlin files; native bindings/factories | api:core.data |
+| :core:data | 4 | Direct Dagger convention; 10 matching Kotlin files; native bindings/factories | api:core.common; api:core.database; api:core.datastore; api:core.network; implementation:core.analytics; implementation:core.notifications; testImplementation:core.datastoreTest; testImplementation:core.testing |
+| :core:database | 4 | Direct Dagger convention; 2 matching Kotlin files; native bindings/factories | api:core.model; implementation:core.common |
+| :core:datastore-proto | 6 | No DI convention; 0 matching Kotlin files; consumer verification | None declared in script; convention/library edges still apply |
+| :core:datastore-test | 4 | Direct Dagger convention; 1 matching Kotlin files; native bindings/factories | implementation:core.common; implementation:core.datastore |
+| :core:datastore | 4 | Direct Dagger convention; 3 matching Kotlin files; native bindings/factories | api:core.datastoreProto; api:core.model; implementation:core.common; testImplementation:core.datastoreTest |
+| :core:designsystem | 6 | No DI convention; 0 matching Kotlin files; consumer verification | testImplementation:core.screenshotTesting |
+| :core:domain | 4 | Direct Dagger convention; 3 matching Kotlin files; native bindings/factories | api:core.data; api:core.model; testImplementation:core.testing |
+| :core:model | 6 | No DI convention; 0 matching Kotlin files; consumer verification | None declared in script; convention/library edges still apply |
+| :core:navigation | 6 | No DI convention; 0 matching Kotlin files; consumer verification | None declared in script; convention/library edges still apply |
+| :core:network | 4 | Direct Dagger convention; 5 matching Kotlin files; native bindings/factories | api:core.common; api:core.model |
+| :core:notifications | 4 | Direct Dagger convention; 4 matching Kotlin files; native bindings/factories | api:core.model; implementation:core.common |
+| :core:screenshot-testing | 6 | No DI convention; 0 matching Kotlin files; consumer verification | implementation:core.designsystem |
+| :core:testing | 4 | Direct Dagger convention; 2 matching Kotlin files; native bindings/factories | api:core.analytics; api:core.common; api:core.data; api:core.model; api:core.notifications |
+| :core:ui | 6 | No DI convention; 0 matching Kotlin files; consumer verification | api:core.analytics; api:core.designsystem; api:core.model; androidTestImplementation:core.testing |
+| :feature:bookmarks:api | 6 | No DI convention; 0 matching Kotlin files; consumer verification | None declared in script; convention/library edges still apply |
+| :feature:bookmarks:impl | 5 | Inherited Dagger convention; 2 matching Kotlin files; native bindings/factories | implementation:core.data; implementation:feature.bookmarks.api; implementation:feature.topic.api; testImplementation:core.testing; androidTestImplementation:core.testing |
+| :feature:foryou:api | 6 | No DI convention; 0 matching Kotlin files; consumer verification | api:core.navigation |
+| :feature:foryou:impl | 5 | Inherited Dagger convention; 2 matching Kotlin files; native bindings/factories | implementation:core.domain; implementation:core.notifications; implementation:feature.foryou.api; implementation:feature.topic.api; testImplementation:core.testing; androidTestImplementation:core.testing |
+| :feature:interests:api | 6 | No DI convention; 0 matching Kotlin files; consumer verification | None declared in script; convention/library edges still apply |
+| :feature:interests:impl | 5 | Inherited Dagger convention; 2 matching Kotlin files; native bindings/factories | implementation:core.domain; implementation:feature.topic.api; implementation:feature.interests.api; testImplementation:core.testing; testImplementation:feature.topic.impl; androidTestImplementation:core.testing |
+| :feature:search:api | 6 | No DI convention; 0 matching Kotlin files; consumer verification | implementation:core.domain |
+| :feature:search:impl | 5 | Inherited Dagger convention; 2 matching Kotlin files; native bindings/factories | implementation:core.domain; implementation:feature.interests.api; implementation:feature.search.api; implementation:feature.topic.api; testImplementation:core.testing; androidTestImplementation:core.testing |
+| :feature:settings:impl | 5 | Inherited Dagger convention; 2 matching Kotlin files; native bindings/factories | implementation:core.data; testImplementation:core.testing |
+| :feature:topic:api | 6 | No DI convention; 0 matching Kotlin files; consumer verification | None declared in script; convention/library edges still apply |
+| :feature:topic:impl | 5 | Inherited Dagger convention; 2 matching Kotlin files; native bindings/factories | implementation:core.data; implementation:feature.topic.api; testImplementation:core.testing; androidTestImplementation:core.testing |
+| :lint | 6 | No DI convention; 0 matching Kotlin files; consumer verification | None declared in script; convention/library edges still apply |
+| :sync:sync-test | 4 | Direct Dagger convention; 2 matching Kotlin files; native bindings/factories | implementation:core.data; implementation:sync.work |
+| :sync:work | 5 | Direct Dagger convention; 10 matching Kotlin files; native bindings/factories | implementation:core.analytics; implementation:core.common; implementation:core.data; implementation:core.notifications; androidTestImplementation:core.datastoreTest; androidTestImplementation:core.dataTest; androidTestImplementation:core.network; androidTestImplementation:sync.syncTest; androidTestImplementation:core.testing |
 
-Counts: 1 convention + 1 app + 12 shared/test-support + 7 feature/sync + 14 verification = 35 under this counting convention. Root aggregators are not modules.
+## Dependency order and integration ownership
 
-## Cross-phase integration
+- Phase 2 pilot: build-logic + core:common dispatcher bindings. Apply Metro to common and introduce a temporary Dagger-facing dispatcher adapter; app retains its authoritative Dagger singleton root. No other singleton graph is introduced.
+- Phase 3: app production and shared test roots, Activity child, common's two test roots, sync device-test root, bootstrap consumers and test runners. Apply Metro to upstream DI modules as needed before native conversion; retain generated Dagger factories only while still consumed.
+- Phase 4: common → database/datastore/network/analytics/notifications → data → domain; data-test/datastore-test/testing/sync-test containers change with their consumers. Root composition edits in app are necessary at each container boundary. Preserve Room processor and proto generation.
+- Phase 5: six feature modules + app creator map + core:navigation Class/KClass lookup/test changes + sync factories. Module owner remains Phase 5 even when root wiring was done in Phase 3.
+- Phase 6: app and Catalog dependency guard baselines, all direct/inherited convention consumers, root plugin classpath, catalog declarations. Keep Firebase Performance and required transitives. Catalog depends on core:ui → core:analytics; no direct DI convention is needed for Catalog itself.
+- Verification-only feature APIs may have transitive data/domain dependencies; no need to apply Metro merely because a dependency uses it. Graph/annotation-declaring compilations require the plugin; plain consumers do not necessarily do so.
+- Included-build plugin source compiles for JVM 17, while the current Gradle daemon runs JDK 21. Metro plugin is on build logic's compile classpath; do not apply Metro to Gradle service-injection classes.
 
-- CommonGraphTest and sync TestSyncComponent belong to common/sync modules but their roots cut over in Phase 3.
-- Shared/feature declarations may need Metro plugin application earlier than their native conversion, so Metro can consume them reliably.
-- App graph composition changes alongside Phase 4/5 containers/factories.
-- core:navigation's map representation may need a Phase 5 edit even though it otherwise requires verification only.
-- Gradle root/catalog/settings and dependency guard files are cross-cutting configuration, not additional modules.
-
-Record each actual cross-phase edit with reason and cleanup owner. Do not convert this provisional matrix into a completion claim.
+Baseline commands and per-phase checks: verification-strategy.md. All phase boundaries must leave both applications runnable. This assignment is the discovered execution route; implementation results may refine it with recorded reasons.

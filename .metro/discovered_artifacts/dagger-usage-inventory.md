@@ -1,21 +1,1030 @@
-# Dagger usage inventory — initial discovery
+# Dagger usage inventory — Phase 1
 
-Status: categorized search evidence only; exhaustive per-file inspection and stable site IDs are Phase 1 deliverables.
+Baseline: experiment/metro, d9af375c07ee2124c33c13a3f0a13f5b33ea8233. IDE search found 183 matching lines in 87 Kotlin files, all fully read. Counts are files/search lines, not annotation totals or coverage. Stable IDs below identify files; site lines identify declarations and generated/runtime references. Imports establish framework origin; snippets include enclosing declarations where adjacent.
 
-| Category | Observed locations / scope | Main migration phase |
-|---|---|---|
-| App root | app/.../di/AppComponent.kt; NiaApplication bootstrap consumers to inspect | 3 |
-| Activity child | app/.../di/ActivityComponent.kt, JankStatsModule and MainActivity | 3, 5 |
-| Test roots | app/src/testShared/.../TestAppComponent.kt; core/common/.../CommonGraphTest.kt; sync/work/src/androidTest/.../TestSyncComponent.kt | 3 |
-| Creator map | AppViewModelsModule and six feature ViewModel modules | 5 |
-| Assisted factories | ForYou, Interests, Search, Topic ViewModels; SyncWorker | 5 |
-| Shared modules | common, analytics, data, database, datastore, network, notifications, domain | 4 |
-| Fake modules | data-test, datastore-test, testing, sync-test | 4 |
-| Build ownership | DaggerConventionPlugin, convention registration, feature conventions, module compiler configurations | 2–6 |
-| Non-app injection | Gradle convention implementation javax.inject usage | Classify; retain if required |
+Scope: project source including demo/prod, test/testDemo/testShared/androidTest and included build. Generated/build/cache/binary/Git internals excluded. IDE policy blocks build-output inventory; no bypass attempted. Searches also checked annotation constructs and configuration files. Historical .daggering and documentation content are not active DI. Remaining final removal audit must repeat searches after implementation.
 
-Expand each row into exact files/sites including source set, annotation/type/call, enclosing declaration, binding visibility, scope owner, graph consumer, provider/assisted semantics, replacement, phase, temporary register ID and verification.
+## Summary
 
-Search imports and fully qualified uses, annotation aliases, Dagger-generated names, KSP/KAPT processor inputs, custom scope/qualifier meta-annotations and guard/lock files. Read full relevant files and tests. Include constructor/member injection even when the file does not contain the word Dagger.
+Five @Component roots (AppComponent, TestAppComponent, TestSyncComponent, ProductionCommonComponent, TestCommonComponent) plus one Activity @Subcomponent. Seven ClassKey creator entries. Five assisted factory declarations (four feature ViewModels and SyncWorker). No Reusable, LazyClassKey, BindsOptionalOf, custom assisted string identifiers, IntoSet or custom MapKey declaration found in source searches.
 
-Separate files, matching lines, declarations and executed test counts. Do not report initial search counts as a complete inventory. Exclude generated/cache/binary output from editable source totals and disclose inaccessible or truncated scopes.
+App context, Dispatcher and ApplicationScope are qualifiers; ApplicationScope is NOT a DI lifetime scope. Singleton and ActivityScope are lifetime annotations. Do not infer singleton lifetime for unscoped repository/creator types.
+
+## Per-file inventory
+
+### D001 — [app/src/main/kotlin/com/google/samples/apps/nowinandroid/MainActivity.kt](../../app/src/main/kotlin/com/google/samples/apps/nowinandroid/MainActivity.kt)
+
+Phase: 3/5. Native graph access/member injection and Kotlin Lazy; preserve injection ordering and Android ownership.
+
+Framework types: javax.inject.Inject
+
+```text
+68: @Inject
+74: @Inject
+75: lateinit var lazyStats: dagger.Lazy<JankStats>
+77: @Inject
+80: @Inject
+83: @Inject
+86: @Inject
+```
+
+### D002 — [app/src/main/kotlin/com/google/samples/apps/nowinandroid/MainActivityViewModel.kt](../../app/src/main/kotlin/com/google/samples/apps/nowinandroid/MainActivityViewModel.kt)
+
+Phase: 3/5. Native Inject or AssistedInject/AssistedFactory; preserve arguments and store/worker ownership.
+
+Framework types: javax.inject.Inject
+
+```text
+33: class MainActivityViewModel @Inject constructor(
+```
+
+### D003 — [app/src/main/kotlin/com/google/samples/apps/nowinandroid/NiaApplication.kt](../../app/src/main/kotlin/com/google/samples/apps/nowinandroid/NiaApplication.kt)
+
+Phase: 3/5. Native graph access/member injection and Kotlin Lazy; preserve injection ordering and Android ownership.
+
+Framework types: javax.inject.Inject
+
+```text
+27: import com.google.samples.apps.nowinandroid.di.DaggerAppComponent
+36: override val appGraph: AppComponent by lazy { DaggerAppComponent.factory().create(this) }
+38: @Inject
+39: lateinit var imageLoader: dagger.Lazy<ImageLoader>
+41: @Inject
+```
+
+### D004 — [app/src/main/kotlin/com/google/samples/apps/nowinandroid/di/ActivityComponent.kt](../../app/src/main/kotlin/com/google/samples/apps/nowinandroid/di/ActivityComponent.kt)
+
+Phase: 3/5. DependencyGraph/GraphExtension and native factory/bootstrap; retain graph inputs, modules and test isolation.
+
+Framework types: dagger.BindsInstance, dagger.Subcomponent, javax.inject.Scope
+
+```text
+9: @Scope
+14: @Subcomponent(modules = [JankStatsModule::class])
+18: @Subcomponent.Factory
+```
+
+### D005 — [app/src/main/kotlin/com/google/samples/apps/nowinandroid/di/AppComponent.kt](../../app/src/main/kotlin/com/google/samples/apps/nowinandroid/di/AppComponent.kt)
+
+Phase: 3/5. DependencyGraph/GraphExtension and native factory/bootstrap; retain graph inputs, modules and test isolation.
+
+Framework types: dagger.BindsInstance, dagger.Component, javax.inject.Singleton
+
+```text
+15: @Singleton
+16: @Component(
+29: @Component.Factory
+```
+
+### D006 — [app/src/main/kotlin/com/google/samples/apps/nowinandroid/di/AppInfrastructureModule.kt](../../app/src/main/kotlin/com/google/samples/apps/nowinandroid/di/AppInfrastructureModule.kt)
+
+Phase: 3/5. Native BindingContainer/Binds receiver declaration/Provides; preserve visibility, flavor selection and scope.
+
+Framework types: dagger.Module
+
+```text
+11: @Module(
+```
+
+### D007 — [app/src/main/kotlin/com/google/samples/apps/nowinandroid/di/AppViewModelsModule.kt](../../app/src/main/kotlin/com/google/samples/apps/nowinandroid/di/AppViewModelsModule.kt)
+
+Phase: 3/5. Native binding container/map key; defer VM creation, migrate Class/KClass producers and consumer together.
+
+Framework types: dagger.Module, dagger.Provides, dagger.multibindings.ClassKey, dagger.multibindings.IntoMap, javax.inject.Provider
+
+```text
+18: @Module(
+29: @Provides
+34: @Provides
+35: @IntoMap
+36: @ClassKey(MainActivityViewModel::class)
+```
+
+### D008 — [app/src/main/kotlin/com/google/samples/apps/nowinandroid/di/JankStatsModule.kt](../../app/src/main/kotlin/com/google/samples/apps/nowinandroid/di/JankStatsModule.kt)
+
+Phase: 3/5. Native BindingContainer/Binds receiver declaration/Provides; preserve visibility, flavor selection and scope.
+
+Framework types: dagger.Module, dagger.Provides
+
+```text
+27: @Module
+29: @Provides
+38: @Provides
+41: @Provides
+```
+
+### D009 — [app/src/main/kotlin/com/google/samples/apps/nowinandroid/util/ProfileVerifierLogger.kt](../../app/src/main/kotlin/com/google/samples/apps/nowinandroid/util/ProfileVerifierLogger.kt)
+
+Phase: 3/5. Native injection/qualifier/scope/provider types; preserve construction and lifetime.
+
+Framework types: javax.inject.Inject
+
+```text
+51: class ProfileVerifierLogger @Inject constructor(
+```
+
+### D010 — [app/src/testDemo/kotlin/com/google/samples/apps/nowinandroid/di/AppGraphTest.kt](../../app/src/testDemo/kotlin/com/google/samples/apps/nowinandroid/di/AppGraphTest.kt)
+
+Phase: 3/5. Native graph bootstrap in existing assertions; preserve test behavior.
+
+Framework types: Build/generated-code consumer; see sites.
+
+```text
+21: val first = DaggerTestAppComponent.factory().create(context)
+22: val second = DaggerTestAppComponent.factory().create(context)
+```
+
+### D011 — [app/src/testShared/kotlin/com/google/samples/apps/nowinandroid/di/TestAppComponent.kt](../../app/src/testShared/kotlin/com/google/samples/apps/nowinandroid/di/TestAppComponent.kt)
+
+Phase: 3/5. DependencyGraph/GraphExtension and native factory/bootstrap; retain graph inputs, modules and test isolation.
+
+Framework types: dagger.BindsInstance, dagger.Component, javax.inject.Singleton
+
+```text
+22: @Singleton
+23: @Component(
+43: @Component.Factory
+```
+
+### D012 — [app/src/testShared/kotlin/com/google/samples/apps/nowinandroid/di/TestNiaApplication.kt](../../app/src/testShared/kotlin/com/google/samples/apps/nowinandroid/di/TestNiaApplication.kt)
+
+Phase: 3/5. Native graph access/member injection and Kotlin Lazy; preserve injection ordering and Android ownership.
+
+Framework types: Build/generated-code consumer; see sites.
+
+```text
+11: DaggerTestAppComponent.factory().create(this).also { appGraph = it }
+```
+
+### D013 — [build-logic/convention/src/main/kotlin/AndroidFeatureImplConventionPlugin.kt](../../build-logic/convention/src/main/kotlin/AndroidFeatureImplConventionPlugin.kt)
+
+Phase: 2/6. Metro build convention; retain Dagger KSP only until last compiled consumer.
+
+Framework types: Build/generated-code consumer; see sites.
+
+```text
+30: apply(plugin = "nowinandroid.dagger")
+```
+
+### D014 — [build-logic/convention/src/main/kotlin/DaggerConventionPlugin.kt](../../build-logic/convention/src/main/kotlin/DaggerConventionPlugin.kt)
+
+Phase: 2/6. Metro build convention; retain Dagger KSP only until last compiled consumer.
+
+Framework types: Build/generated-code consumer; see sites.
+
+```text
+23: class DaggerConventionPlugin : Plugin<Project> {
+```
+
+### D015 — [build-logic/convention/src/main/kotlin/RootPlugin.kt](../../build-logic/convention/src/main/kotlin/RootPlugin.kt)
+
+Phase: 2/6. Keep Gradle service javax injection; outside app DI.
+
+Framework types: javax.inject.Inject
+
+```text
+25: @get:Inject abstract val buildFeatures: BuildFeatures
+```
+
+### D016 — [build-logic/convention/src/main/kotlin/com/google/samples/apps/nowinandroid/Badging.kt](../../build-logic/convention/src/main/kotlin/com/google/samples/apps/nowinandroid/Badging.kt)
+
+Phase: 2/6. Keep Gradle service javax injection; outside app DI.
+
+Framework types: javax.inject.Inject
+
+```text
+57: @get:Inject
+```
+
+### D017 — [core/analytics/src/demo/kotlin/com/google/samples/apps/nowinandroid/core/analytics/AnalyticsModule.kt](../../core/analytics/src/demo/kotlin/com/google/samples/apps/nowinandroid/core/analytics/AnalyticsModule.kt)
+
+Phase: 4. Native BindingContainer/Binds receiver declaration/Provides; preserve visibility, flavor selection and scope.
+
+Framework types: dagger.Binds, dagger.Module
+
+```text
+22: @Module
+24: @Binds
+28: @Module(includes = [AnalyticsModule::class])
+```
+
+### D018 — [core/analytics/src/main/kotlin/com/google/samples/apps/nowinandroid/core/analytics/StubAnalyticsHelper.kt](../../core/analytics/src/main/kotlin/com/google/samples/apps/nowinandroid/core/analytics/StubAnalyticsHelper.kt)
+
+Phase: 4. Native injection/qualifier/scope/provider types; preserve construction and lifetime.
+
+Framework types: javax.inject.Inject, javax.inject.Singleton
+
+```text
+29: @Singleton
+30: internal class StubAnalyticsHelper @Inject constructor() : AnalyticsHelper {
+```
+
+### D019 — [core/analytics/src/prod/kotlin/com/google/samples/apps/nowinandroid/core/analytics/AnalyticsModule.kt](../../core/analytics/src/prod/kotlin/com/google/samples/apps/nowinandroid/core/analytics/AnalyticsModule.kt)
+
+Phase: 4. Native BindingContainer/Binds receiver declaration/Provides; preserve visibility, flavor selection and scope.
+
+Framework types: dagger.Binds, dagger.Module, dagger.Provides, javax.inject.Singleton
+
+```text
+27: @Module
+29: @Binds
+33: @Provides
+34: @Singleton
+39: @Module(includes = [AnalyticsModule::class])
+```
+
+### D020 — [core/analytics/src/prod/kotlin/com/google/samples/apps/nowinandroid/core/analytics/FirebaseAnalyticsHelper.kt](../../core/analytics/src/prod/kotlin/com/google/samples/apps/nowinandroid/core/analytics/FirebaseAnalyticsHelper.kt)
+
+Phase: 4. Native injection/qualifier/scope/provider types; preserve construction and lifetime.
+
+Framework types: javax.inject.Inject
+
+```text
+26: internal class FirebaseAnalyticsHelper @Inject constructor(
+```
+
+### D021 — [core/common/src/main/kotlin/com/google/samples/apps/nowinandroid/core/common/di/NiaApplicationContext.kt](../../core/common/src/main/kotlin/com/google/samples/apps/nowinandroid/core/common/di/NiaApplicationContext.kt)
+
+Phase: 4. Native injection/qualifier/scope/provider types; preserve construction and lifetime.
+
+Framework types: javax.inject.Qualifier
+
+```text
+5: @Qualifier
+```
+
+### D022 — [core/common/src/main/kotlin/com/google/samples/apps/nowinandroid/core/common/network/NiaDispatchers.kt](../../core/common/src/main/kotlin/com/google/samples/apps/nowinandroid/core/common/network/NiaDispatchers.kt)
+
+Phase: 4. Native injection/qualifier/scope/provider types; preserve construction and lifetime.
+
+Framework types: javax.inject.Qualifier
+
+```text
+22: @Qualifier
+```
+
+### D023 — [core/common/src/main/kotlin/com/google/samples/apps/nowinandroid/core/common/network/di/CoroutineScopesModule.kt](../../core/common/src/main/kotlin/com/google/samples/apps/nowinandroid/core/common/network/di/CoroutineScopesModule.kt)
+
+Phase: 4. Native BindingContainer/Binds receiver declaration/Provides; preserve visibility, flavor selection and scope.
+
+Framework types: dagger.Module, dagger.Provides, javax.inject.Qualifier, javax.inject.Singleton
+
+```text
+30: @Qualifier
+33: @Module
+35: @Provides
+36: @Singleton
+```
+
+### D024 — [core/common/src/main/kotlin/com/google/samples/apps/nowinandroid/core/common/network/di/DispatchersModule.kt](../../core/common/src/main/kotlin/com/google/samples/apps/nowinandroid/core/common/network/di/DispatchersModule.kt)
+
+Phase: 4. Native BindingContainer/Binds receiver declaration/Provides; preserve visibility, flavor selection and scope.
+
+Framework types: dagger.Module, dagger.Provides
+
+```text
+27: @Module
+29: @Provides
+33: @Provides
+```
+
+### D025 — [core/common/src/test/kotlin/com/google/samples/apps/nowinandroid/core/common/network/di/CommonGraphTest.kt](../../core/common/src/test/kotlin/com/google/samples/apps/nowinandroid/core/common/network/di/CommonGraphTest.kt)
+
+Phase: 3/4. DependencyGraph/GraphExtension and native factory/bootstrap; retain graph inputs, modules and test isolation.
+
+Framework types: dagger.BindsInstance, dagger.Component, javax.inject.Singleton
+
+```text
+38: val graph = DaggerProductionCommonComponent.create()
+53: val first = DaggerTestCommonComponent.factory().create(dispatcher)
+54: val second = DaggerTestCommonComponent.factory().create(dispatcher)
+68: @Singleton
+69: @Component(modules = [DispatchersModule::class, CoroutineScopesModule::class])
+81: @Singleton
+82: @Component(modules = [CoroutineScopesModule::class])
+87: @Component.Factory
+```
+
+### D026 — [core/data-test/src/main/kotlin/com/google/samples/apps/nowinandroid/core/data/test/AlwaysOnlineNetworkMonitor.kt](../../core/data-test/src/main/kotlin/com/google/samples/apps/nowinandroid/core/data/test/AlwaysOnlineNetworkMonitor.kt)
+
+Phase: 4. Native injection/qualifier/scope/provider types; preserve construction and lifetime.
+
+Framework types: javax.inject.Inject
+
+```text
+24: class AlwaysOnlineNetworkMonitor @Inject constructor() : NetworkMonitor {
+```
+
+### D027 — [core/data-test/src/main/kotlin/com/google/samples/apps/nowinandroid/core/data/test/DefaultZoneIdTimeZoneMonitor.kt](../../core/data-test/src/main/kotlin/com/google/samples/apps/nowinandroid/core/data/test/DefaultZoneIdTimeZoneMonitor.kt)
+
+Phase: 4. Native injection/qualifier/scope/provider types; preserve construction and lifetime.
+
+Framework types: javax.inject.Inject
+
+```text
+25: class DefaultZoneIdTimeZoneMonitor @Inject constructor() : TimeZoneMonitor {
+```
+
+### D028 — [core/data-test/src/main/kotlin/com/google/samples/apps/nowinandroid/core/data/test/TestDataModule.kt](../../core/data-test/src/main/kotlin/com/google/samples/apps/nowinandroid/core/data/test/TestDataModule.kt)
+
+Phase: 4. Native BindingContainer/Binds receiver declaration/Provides; preserve visibility, flavor selection and scope.
+
+Framework types: dagger.Binds, dagger.Module
+
+```text
+34: @Module
+36: @Binds
+41: @Binds
+46: @Binds
+51: @Binds
+56: @Binds
+61: @Binds
+66: @Binds
+70: @Module(includes = [TestDataModule::class])
+```
+
+### D029 — [core/data-test/src/main/kotlin/com/google/samples/apps/nowinandroid/core/data/test/repository/FakeNewsRepository.kt](../../core/data-test/src/main/kotlin/com/google/samples/apps/nowinandroid/core/data/test/repository/FakeNewsRepository.kt)
+
+Phase: 4. Native injection/qualifier/scope/provider types; preserve construction and lifetime.
+
+Framework types: javax.inject.Inject
+
+```text
+39: class FakeNewsRepository @Inject constructor(
+```
+
+### D030 — [core/data-test/src/main/kotlin/com/google/samples/apps/nowinandroid/core/data/test/repository/FakeRecentSearchRepository.kt](../../core/data-test/src/main/kotlin/com/google/samples/apps/nowinandroid/core/data/test/repository/FakeRecentSearchRepository.kt)
+
+Phase: 4. Native injection/qualifier/scope/provider types; preserve construction and lifetime.
+
+Framework types: javax.inject.Inject
+
+```text
+28: internal class FakeRecentSearchRepository @Inject constructor() : RecentSearchRepository {
+```
+
+### D031 — [core/data-test/src/main/kotlin/com/google/samples/apps/nowinandroid/core/data/test/repository/FakeSearchContentsRepository.kt](../../core/data-test/src/main/kotlin/com/google/samples/apps/nowinandroid/core/data/test/repository/FakeSearchContentsRepository.kt)
+
+Phase: 4. Native injection/qualifier/scope/provider types; preserve construction and lifetime.
+
+Framework types: javax.inject.Inject
+
+```text
+28: internal class FakeSearchContentsRepository @Inject constructor() : SearchContentsRepository {
+```
+
+### D032 — [core/data-test/src/main/kotlin/com/google/samples/apps/nowinandroid/core/data/test/repository/FakeTopicsRepository.kt](../../core/data-test/src/main/kotlin/com/google/samples/apps/nowinandroid/core/data/test/repository/FakeTopicsRepository.kt)
+
+Phase: 4. Native injection/qualifier/scope/provider types; preserve construction and lifetime.
+
+Framework types: javax.inject.Inject
+
+```text
+39: internal class FakeTopicsRepository @Inject constructor(
+```
+
+### D033 — [core/data-test/src/main/kotlin/com/google/samples/apps/nowinandroid/core/data/test/repository/FakeUserDataRepository.kt](../../core/data-test/src/main/kotlin/com/google/samples/apps/nowinandroid/core/data/test/repository/FakeUserDataRepository.kt)
+
+Phase: 4. Native injection/qualifier/scope/provider types; preserve construction and lifetime.
+
+Framework types: javax.inject.Inject
+
+```text
+33: class FakeUserDataRepository @Inject constructor(
+```
+
+### D034 — [core/data/src/main/kotlin/com/google/samples/apps/nowinandroid/core/data/di/DataModule.kt](../../core/data/src/main/kotlin/com/google/samples/apps/nowinandroid/core/data/di/DataModule.kt)
+
+Phase: 4. Native BindingContainer/Binds receiver declaration/Provides; preserve visibility, flavor selection and scope.
+
+Framework types: dagger.Binds, dagger.Module
+
+```text
+36: @Module
+39: @Binds
+44: @Binds
+49: @Binds
+54: @Binds
+59: @Binds
+64: @Binds
+69: @Binds
+```
+
+### D035 — [core/data/src/main/kotlin/com/google/samples/apps/nowinandroid/core/data/di/UserNewsResourceRepositoryModule.kt](../../core/data/src/main/kotlin/com/google/samples/apps/nowinandroid/core/data/di/UserNewsResourceRepositoryModule.kt)
+
+Phase: 4. Native BindingContainer/Binds receiver declaration/Provides; preserve visibility, flavor selection and scope.
+
+Framework types: dagger.Binds, dagger.Module
+
+```text
+24: @Module
+26: @Binds
+32: @Module(includes = [UserNewsResourceRepositoryModule::class])
+```
+
+### D036 — [core/data/src/main/kotlin/com/google/samples/apps/nowinandroid/core/data/repository/CompositeUserNewsResourceRepository.kt](../../core/data/src/main/kotlin/com/google/samples/apps/nowinandroid/core/data/repository/CompositeUserNewsResourceRepository.kt)
+
+Phase: 4. Native injection/qualifier/scope/provider types; preserve construction and lifetime.
+
+Framework types: javax.inject.Inject
+
+```text
+33: class CompositeUserNewsResourceRepository @Inject constructor(
+```
+
+### D037 — [core/data/src/main/kotlin/com/google/samples/apps/nowinandroid/core/data/repository/DefaultRecentSearchRepository.kt](../../core/data/src/main/kotlin/com/google/samples/apps/nowinandroid/core/data/repository/DefaultRecentSearchRepository.kt)
+
+Phase: 4. Native injection/qualifier/scope/provider types; preserve construction and lifetime.
+
+Framework types: javax.inject.Inject
+
+```text
+28: internal class DefaultRecentSearchRepository @Inject constructor(
+```
+
+### D038 — [core/data/src/main/kotlin/com/google/samples/apps/nowinandroid/core/data/repository/DefaultSearchContentsRepository.kt](../../core/data/src/main/kotlin/com/google/samples/apps/nowinandroid/core/data/repository/DefaultSearchContentsRepository.kt)
+
+Phase: 4. Native injection/qualifier/scope/provider types; preserve construction and lifetime.
+
+Framework types: javax.inject.Inject
+
+```text
+39: internal class DefaultSearchContentsRepository @Inject constructor(
+```
+
+### D039 — [core/data/src/main/kotlin/com/google/samples/apps/nowinandroid/core/data/repository/OfflineFirstNewsRepository.kt](../../core/data/src/main/kotlin/com/google/samples/apps/nowinandroid/core/data/repository/OfflineFirstNewsRepository.kt)
+
+Phase: 4. Native injection/qualifier/scope/provider types; preserve construction and lifetime.
+
+Framework types: javax.inject.Inject
+
+```text
+48: internal class OfflineFirstNewsRepository @Inject constructor(
+```
+
+### D040 — [core/data/src/main/kotlin/com/google/samples/apps/nowinandroid/core/data/repository/OfflineFirstTopicsRepository.kt](../../core/data/src/main/kotlin/com/google/samples/apps/nowinandroid/core/data/repository/OfflineFirstTopicsRepository.kt)
+
+Phase: 4. Native injection/qualifier/scope/provider types; preserve construction and lifetime.
+
+Framework types: javax.inject.Inject
+
+```text
+37: internal class OfflineFirstTopicsRepository @Inject constructor(
+```
+
+### D041 — [core/data/src/main/kotlin/com/google/samples/apps/nowinandroid/core/data/repository/OfflineFirstUserDataRepository.kt](../../core/data/src/main/kotlin/com/google/samples/apps/nowinandroid/core/data/repository/OfflineFirstUserDataRepository.kt)
+
+Phase: 4. Native injection/qualifier/scope/provider types; preserve construction and lifetime.
+
+Framework types: javax.inject.Inject
+
+```text
+28: internal class OfflineFirstUserDataRepository @Inject constructor(
+```
+
+### D042 — [core/data/src/main/kotlin/com/google/samples/apps/nowinandroid/core/data/util/ConnectivityManagerNetworkMonitor.kt](../../core/data/src/main/kotlin/com/google/samples/apps/nowinandroid/core/data/util/ConnectivityManagerNetworkMonitor.kt)
+
+Phase: 4. Native injection/qualifier/scope/provider types; preserve construction and lifetime.
+
+Framework types: javax.inject.Inject
+
+```text
+39: internal class ConnectivityManagerNetworkMonitor @Inject constructor(
+```
+
+### D043 — [core/data/src/main/kotlin/com/google/samples/apps/nowinandroid/core/data/util/TimeZoneMonitor.kt](../../core/data/src/main/kotlin/com/google/samples/apps/nowinandroid/core/data/util/TimeZoneMonitor.kt)
+
+Phase: 4. Native injection/qualifier/scope/provider types; preserve construction and lifetime.
+
+Framework types: javax.inject.Inject, javax.inject.Singleton
+
+```text
+55: @Singleton
+56: internal class TimeZoneBroadcastMonitor @Inject constructor(
+```
+
+### D044 — [core/database/src/main/kotlin/com/google/samples/apps/nowinandroid/core/database/di/DaosModule.kt](../../core/database/src/main/kotlin/com/google/samples/apps/nowinandroid/core/database/di/DaosModule.kt)
+
+Phase: 4. Native BindingContainer/Binds receiver declaration/Provides; preserve visibility, flavor selection and scope.
+
+Framework types: dagger.Module, dagger.Provides
+
+```text
+28: @Module
+30: @Provides
+35: @Provides
+40: @Provides
+45: @Provides
+50: @Provides
+```
+
+### D045 — [core/database/src/main/kotlin/com/google/samples/apps/nowinandroid/core/database/di/DatabaseModule.kt](../../core/database/src/main/kotlin/com/google/samples/apps/nowinandroid/core/database/di/DatabaseModule.kt)
+
+Phase: 4. Native BindingContainer/Binds receiver declaration/Provides; preserve visibility, flavor selection and scope.
+
+Framework types: dagger.Module, dagger.Provides, javax.inject.Singleton
+
+```text
+27: @Module
+29: @Provides
+30: @Singleton
+40: @Module(includes = [DatabaseModule::class, DaosModule::class])
+```
+
+### D046 — [core/datastore-test/src/main/kotlin/com/google/samples/apps/nowinandroid/core/datastore/test/TestDataStoreModule.kt](../../core/datastore-test/src/main/kotlin/com/google/samples/apps/nowinandroid/core/datastore/test/TestDataStoreModule.kt)
+
+Phase: 4. Native BindingContainer/Binds receiver declaration/Provides; preserve visibility, flavor selection and scope.
+
+Framework types: dagger.Module, dagger.Provides, javax.inject.Singleton
+
+```text
+26: @Module
+28: @Provides
+29: @Singleton
+35: @Module(includes = [TestDataStoreModule::class])
+```
+
+### D047 — [core/datastore/src/main/kotlin/com/google/samples/apps/nowinandroid/core/datastore/NiaPreferencesDataSource.kt](../../core/datastore/src/main/kotlin/com/google/samples/apps/nowinandroid/core/datastore/NiaPreferencesDataSource.kt)
+
+Phase: 4. Native injection/qualifier/scope/provider types; preserve construction and lifetime.
+
+Framework types: javax.inject.Inject
+
+```text
+29: class NiaPreferencesDataSource @Inject constructor(
+```
+
+### D048 — [core/datastore/src/main/kotlin/com/google/samples/apps/nowinandroid/core/datastore/UserPreferencesSerializer.kt](../../core/datastore/src/main/kotlin/com/google/samples/apps/nowinandroid/core/datastore/UserPreferencesSerializer.kt)
+
+Phase: 4. Native injection/qualifier/scope/provider types; preserve construction and lifetime.
+
+Framework types: javax.inject.Inject
+
+```text
+29: class UserPreferencesSerializer @Inject constructor() : Serializer<UserPreferences> {
+```
+
+### D049 — [core/datastore/src/main/kotlin/com/google/samples/apps/nowinandroid/core/datastore/di/DataStoreModule.kt](../../core/datastore/src/main/kotlin/com/google/samples/apps/nowinandroid/core/datastore/di/DataStoreModule.kt)
+
+Phase: 4. Native BindingContainer/Binds receiver declaration/Provides; preserve visibility, flavor selection and scope.
+
+Framework types: dagger.Module, dagger.Provides, javax.inject.Singleton
+
+```text
+36: @Module
+39: @Provides
+40: @Singleton
+```
+
+### D050 — [core/domain/src/main/kotlin/com/google/samples/apps/nowinandroid/core/domain/GetFollowableTopicsUseCase.kt](../../core/domain/src/main/kotlin/com/google/samples/apps/nowinandroid/core/domain/GetFollowableTopicsUseCase.kt)
+
+Phase: 4. Native injection/qualifier/scope/provider types; preserve construction and lifetime.
+
+Framework types: javax.inject.Inject
+
+```text
+31: class GetFollowableTopicsUseCase @Inject constructor(
+```
+
+### D051 — [core/domain/src/main/kotlin/com/google/samples/apps/nowinandroid/core/domain/GetRecentSearchQueriesUseCase.kt](../../core/domain/src/main/kotlin/com/google/samples/apps/nowinandroid/core/domain/GetRecentSearchQueriesUseCase.kt)
+
+Phase: 4. Native injection/qualifier/scope/provider types; preserve construction and lifetime.
+
+Framework types: javax.inject.Inject
+
+```text
+27: class GetRecentSearchQueriesUseCase @Inject constructor(
+```
+
+### D052 — [core/domain/src/main/kotlin/com/google/samples/apps/nowinandroid/core/domain/GetSearchContentsUseCase.kt](../../core/domain/src/main/kotlin/com/google/samples/apps/nowinandroid/core/domain/GetSearchContentsUseCase.kt)
+
+Phase: 4. Native injection/qualifier/scope/provider types; preserve construction and lifetime.
+
+Framework types: javax.inject.Inject
+
+```text
+33: class GetSearchContentsUseCase @Inject constructor(
+```
+
+### D053 — [core/network/src/demo/kotlin/com/google/samples/apps/nowinandroid/core/network/di/FlavoredNetworkModule.kt](../../core/network/src/demo/kotlin/com/google/samples/apps/nowinandroid/core/network/di/FlavoredNetworkModule.kt)
+
+Phase: 4. Native BindingContainer/Binds receiver declaration/Provides; preserve visibility, flavor selection and scope.
+
+Framework types: dagger.Binds, dagger.Module
+
+```text
+24: @Module
+27: @Binds
+```
+
+### D054 — [core/network/src/main/kotlin/com/google/samples/apps/nowinandroid/core/network/demo/DemoNiaNetworkDataSource.kt](../../core/network/src/main/kotlin/com/google/samples/apps/nowinandroid/core/network/demo/DemoNiaNetworkDataSource.kt)
+
+Phase: 4. Native injection/qualifier/scope/provider types; preserve construction and lifetime.
+
+Framework types: javax.inject.Inject
+
+```text
+39: class DemoNiaNetworkDataSource @Inject constructor(
+```
+
+### D055 — [core/network/src/main/kotlin/com/google/samples/apps/nowinandroid/core/network/di/NetworkModule.kt](../../core/network/src/main/kotlin/com/google/samples/apps/nowinandroid/core/network/di/NetworkModule.kt)
+
+Phase: 4. Native BindingContainer/Binds receiver declaration/Provides; preserve visibility, flavor selection and scope.
+
+Framework types: dagger.Module, dagger.Provides, javax.inject.Singleton
+
+```text
+35: @Module
+38: @Provides
+39: @Singleton
+44: @Provides
+45: @Singleton
+50: @Provides
+51: @Singleton
+72: @Provides
+73: @Singleton
+76: okHttpCallFactory: dagger.Lazy<Call.Factory>,
+94: @Module(includes = [NetworkModule::class, FlavoredNetworkModule::class])
+```
+
+### D056 — [core/network/src/main/kotlin/com/google/samples/apps/nowinandroid/core/network/retrofit/RetrofitNiaNetwork.kt](../../core/network/src/main/kotlin/com/google/samples/apps/nowinandroid/core/network/retrofit/RetrofitNiaNetwork.kt)
+
+Phase: 4. Native injection/qualifier/scope/provider types; preserve construction and lifetime.
+
+Framework types: javax.inject.Inject, javax.inject.Singleton
+
+```text
+74: @Singleton
+75: internal class RetrofitNiaNetwork @Inject constructor(
+77: okhttpCallFactory: dagger.Lazy<Call.Factory>,
+```
+
+### D057 — [core/network/src/prod/kotlin/com/google/samples/apps/nowinandroid/core/network/di/FlavoredNetworkModule.kt](../../core/network/src/prod/kotlin/com/google/samples/apps/nowinandroid/core/network/di/FlavoredNetworkModule.kt)
+
+Phase: 4. Native BindingContainer/Binds receiver declaration/Provides; preserve visibility, flavor selection and scope.
+
+Framework types: dagger.Binds, dagger.Module
+
+```text
+24: @Module
+27: @Binds
+```
+
+### D058 — [core/notifications/src/demo/kotlin/com/google/samples/apps/nowinandroid/core/notifications/NotificationsModule.kt](../../core/notifications/src/demo/kotlin/com/google/samples/apps/nowinandroid/core/notifications/NotificationsModule.kt)
+
+Phase: 4. Native BindingContainer/Binds receiver declaration/Provides; preserve visibility, flavor selection and scope.
+
+Framework types: dagger.Binds, dagger.Module
+
+```text
+22: @Module
+24: @Binds
+30: @Module(includes = [NotificationsModule::class])
+```
+
+### D059 — [core/notifications/src/main/kotlin/com/google/samples/apps/nowinandroid/core/notifications/NoOpNotifier.kt](../../core/notifications/src/main/kotlin/com/google/samples/apps/nowinandroid/core/notifications/NoOpNotifier.kt)
+
+Phase: 4. Native injection/qualifier/scope/provider types; preserve construction and lifetime.
+
+Framework types: javax.inject.Inject
+
+```text
+25: internal class NoOpNotifier @Inject constructor() : Notifier {
+```
+
+### D060 — [core/notifications/src/main/kotlin/com/google/samples/apps/nowinandroid/core/notifications/SystemTrayNotifier.kt](../../core/notifications/src/main/kotlin/com/google/samples/apps/nowinandroid/core/notifications/SystemTrayNotifier.kt)
+
+Phase: 4. Native injection/qualifier/scope/provider types; preserve construction and lifetime.
+
+Framework types: javax.inject.Inject, javax.inject.Singleton
+
+```text
+55: @Singleton
+56: internal class SystemTrayNotifier @Inject constructor(
+```
+
+### D061 — [core/notifications/src/prod/kotlin/com/google/samples/apps/nowinandroid/core/notifications/NotificationsModule.kt](../../core/notifications/src/prod/kotlin/com/google/samples/apps/nowinandroid/core/notifications/NotificationsModule.kt)
+
+Phase: 4. Native BindingContainer/Binds receiver declaration/Provides; preserve visibility, flavor selection and scope.
+
+Framework types: dagger.Binds, dagger.Module
+
+```text
+22: @Module
+24: @Binds
+30: @Module(includes = [NotificationsModule::class])
+```
+
+### D062 — [core/testing/src/main/kotlin/com/google/samples/apps/nowinandroid/core/testing/di/TestDispatcherModule.kt](../../core/testing/src/main/kotlin/com/google/samples/apps/nowinandroid/core/testing/di/TestDispatcherModule.kt)
+
+Phase: 4. Native BindingContainer/Binds receiver declaration/Provides; preserve visibility, flavor selection and scope.
+
+Framework types: dagger.Module, dagger.Provides, javax.inject.Singleton
+
+```text
+25: @Module
+27: @Provides
+28: @Singleton
+```
+
+### D063 — [core/testing/src/main/kotlin/com/google/samples/apps/nowinandroid/core/testing/di/TestDispatchersModule.kt](../../core/testing/src/main/kotlin/com/google/samples/apps/nowinandroid/core/testing/di/TestDispatchersModule.kt)
+
+Phase: 4. Native BindingContainer/Binds receiver declaration/Provides; preserve visibility, flavor selection and scope.
+
+Framework types: dagger.Module, dagger.Provides
+
+```text
+27: @Module
+29: @Provides
+33: @Provides
+40: @Module(includes = [TestDispatchersModule::class, TestDispatcherModule::class])
+```
+
+### D064 — [feature/bookmarks/impl/src/main/kotlin/com/google/samples/apps/nowinandroid/feature/bookmarks/impl/BookmarksViewModel.kt](../../feature/bookmarks/impl/src/main/kotlin/com/google/samples/apps/nowinandroid/feature/bookmarks/impl/BookmarksViewModel.kt)
+
+Phase: 3/5. Native Inject or AssistedInject/AssistedFactory; preserve arguments and store/worker ownership.
+
+Framework types: javax.inject.Inject
+
+```text
+37: class BookmarksViewModel @Inject constructor(
+```
+
+### D065 — [feature/bookmarks/impl/src/main/kotlin/com/google/samples/apps/nowinandroid/feature/bookmarks/impl/BookmarksViewModelModule.kt](../../feature/bookmarks/impl/src/main/kotlin/com/google/samples/apps/nowinandroid/feature/bookmarks/impl/BookmarksViewModelModule.kt)
+
+Phase: 3/5. Native binding container/map key; defer VM creation, migrate Class/KClass producers and consumer together.
+
+Framework types: dagger.Module, dagger.Provides, dagger.multibindings.ClassKey, dagger.multibindings.IntoMap, javax.inject.Provider
+
+```text
+10: @Module
+12: @Provides
+13: @IntoMap
+14: @ClassKey(BookmarksViewModel::class)
+```
+
+### D066 — [feature/foryou/impl/src/main/kotlin/com/google/samples/apps/nowinandroid/feature/foryou/impl/ForYouViewModel.kt](../../feature/foryou/impl/src/main/kotlin/com/google/samples/apps/nowinandroid/feature/foryou/impl/ForYouViewModel.kt)
+
+Phase: 3/5. Native Inject or AssistedInject/AssistedFactory; preserve arguments and store/worker ownership.
+
+Framework types: dagger.assisted.Assisted, dagger.assisted.AssistedFactory, dagger.assisted.AssistedInject
+
+```text
+46: class ForYouViewModel @AssistedInject constructor(
+47: @Assisted private val savedStateHandle: SavedStateHandle,
+53: @Assisted private val key: ForYouNavKey,
+151: @AssistedFactory
+```
+
+### D067 — [feature/foryou/impl/src/main/kotlin/com/google/samples/apps/nowinandroid/feature/foryou/impl/ForYouViewModelModule.kt](../../feature/foryou/impl/src/main/kotlin/com/google/samples/apps/nowinandroid/feature/foryou/impl/ForYouViewModelModule.kt)
+
+Phase: 3/5. Native binding container/map key; defer VM creation, migrate Class/KClass producers and consumer together.
+
+Framework types: dagger.Module, dagger.Provides, dagger.multibindings.ClassKey, dagger.multibindings.IntoMap
+
+```text
+12: @Module
+14: @Provides
+15: @IntoMap
+16: @ClassKey(ForYouViewModel::class)
+```
+
+### D068 — [feature/interests/impl/src/main/kotlin/com/google/samples/apps/nowinandroid/feature/interests/impl/InterestsViewModel.kt](../../feature/interests/impl/src/main/kotlin/com/google/samples/apps/nowinandroid/feature/interests/impl/InterestsViewModel.kt)
+
+Phase: 3/5. Native Inject or AssistedInject/AssistedFactory; preserve arguments and store/worker ownership.
+
+Framework types: dagger.assisted.Assisted, dagger.assisted.AssistedFactory, dagger.assisted.AssistedInject
+
+```text
+36: class InterestsViewModel @AssistedInject constructor(
+37: @Assisted private val savedStateHandle: SavedStateHandle,
+41: @Assisted val key: InterestsNavKey,
+76: @AssistedFactory
+```
+
+### D069 — [feature/interests/impl/src/main/kotlin/com/google/samples/apps/nowinandroid/feature/interests/impl/InterestsViewModelModule.kt](../../feature/interests/impl/src/main/kotlin/com/google/samples/apps/nowinandroid/feature/interests/impl/InterestsViewModelModule.kt)
+
+Phase: 3/5. Native binding container/map key; defer VM creation, migrate Class/KClass producers and consumer together.
+
+Framework types: dagger.Module, dagger.Provides, dagger.multibindings.ClassKey, dagger.multibindings.IntoMap
+
+```text
+12: @Module
+14: @Provides
+15: @IntoMap
+16: @ClassKey(InterestsViewModel::class)
+```
+
+### D070 — [feature/search/impl/src/main/kotlin/com/google/samples/apps/nowinandroid/feature/search/impl/SearchViewModel.kt](../../feature/search/impl/src/main/kotlin/com/google/samples/apps/nowinandroid/feature/search/impl/SearchViewModel.kt)
+
+Phase: 3/5. Native Inject or AssistedInject/AssistedFactory; preserve arguments and store/worker ownership.
+
+Framework types: dagger.assisted.Assisted, dagger.assisted.AssistedFactory, dagger.assisted.AssistedInject
+
+```text
+43: class SearchViewModel @AssistedInject constructor(
+49: @Assisted private val savedStateHandle: SavedStateHandle,
+136: @AssistedFactory
+```
+
+### D071 — [feature/search/impl/src/main/kotlin/com/google/samples/apps/nowinandroid/feature/search/impl/SearchViewModelModule.kt](../../feature/search/impl/src/main/kotlin/com/google/samples/apps/nowinandroid/feature/search/impl/SearchViewModelModule.kt)
+
+Phase: 3/5. Native binding container/map key; defer VM creation, migrate Class/KClass producers and consumer together.
+
+Framework types: dagger.Module, dagger.Provides, dagger.multibindings.ClassKey, dagger.multibindings.IntoMap
+
+```text
+10: @Module
+12: @Provides
+13: @IntoMap
+14: @ClassKey(SearchViewModel::class)
+```
+
+### D072 — [feature/settings/impl/src/main/kotlin/com/google/samples/apps/nowinandroid/feature/settings/impl/SettingsViewModel.kt](../../feature/settings/impl/src/main/kotlin/com/google/samples/apps/nowinandroid/feature/settings/impl/SettingsViewModel.kt)
+
+Phase: 3/5. Native Inject or AssistedInject/AssistedFactory; preserve arguments and store/worker ownership.
+
+Framework types: javax.inject.Inject
+
+```text
+34: class SettingsViewModel @Inject constructor(
+```
+
+### D073 — [feature/settings/impl/src/main/kotlin/com/google/samples/apps/nowinandroid/feature/settings/impl/SettingsViewModelModule.kt](../../feature/settings/impl/src/main/kotlin/com/google/samples/apps/nowinandroid/feature/settings/impl/SettingsViewModelModule.kt)
+
+Phase: 3/5. Native binding container/map key; defer VM creation, migrate Class/KClass producers and consumer together.
+
+Framework types: dagger.Module, dagger.Provides, dagger.multibindings.ClassKey, dagger.multibindings.IntoMap, javax.inject.Provider
+
+```text
+10: @Module
+12: @Provides
+13: @IntoMap
+14: @ClassKey(SettingsViewModel::class)
+```
+
+### D074 — [feature/topic/impl/src/main/kotlin/com/google/samples/apps/nowinandroid/feature/topic/impl/TopicViewModel.kt](../../feature/topic/impl/src/main/kotlin/com/google/samples/apps/nowinandroid/feature/topic/impl/TopicViewModel.kt)
+
+Phase: 3/5. Native Inject or AssistedInject/AssistedFactory; preserve arguments and store/worker ownership.
+
+Framework types: dagger.assisted.Assisted, dagger.assisted.AssistedFactory, dagger.assisted.AssistedInject
+
+```text
+41: class TopicViewModel @AssistedInject constructor(
+45: @Assisted val topicId: String,
+87: @AssistedFactory
+```
+
+### D075 — [feature/topic/impl/src/main/kotlin/com/google/samples/apps/nowinandroid/feature/topic/impl/TopicViewModelModule.kt](../../feature/topic/impl/src/main/kotlin/com/google/samples/apps/nowinandroid/feature/topic/impl/TopicViewModelModule.kt)
+
+Phase: 3/5. Native binding container/map key; defer VM creation, migrate Class/KClass producers and consumer together.
+
+Framework types: dagger.Module, dagger.Provides, dagger.multibindings.ClassKey, dagger.multibindings.IntoMap
+
+```text
+10: @Module
+12: @Provides
+13: @IntoMap
+14: @ClassKey(TopicViewModel::class)
+```
+
+### D076 — [sync/sync-test/src/main/kotlin/com/google/samples/apps/nowinandroid/core/sync/test/NeverSyncingSyncManager.kt](../../sync/sync-test/src/main/kotlin/com/google/samples/apps/nowinandroid/core/sync/test/NeverSyncingSyncManager.kt)
+
+Phase: 4. Native injection/qualifier/scope/provider types; preserve construction and lifetime.
+
+Framework types: javax.inject.Inject
+
+```text
+24: internal class NeverSyncingSyncManager @Inject constructor() : SyncManager {
+```
+
+### D077 — [sync/sync-test/src/main/kotlin/com/google/samples/apps/nowinandroid/core/sync/test/TestSyncModule.kt](../../sync/sync-test/src/main/kotlin/com/google/samples/apps/nowinandroid/core/sync/test/TestSyncModule.kt)
+
+Phase: 4. Native BindingContainer/Binds receiver declaration/Provides; preserve visibility, flavor selection and scope.
+
+Framework types: dagger.Binds, dagger.Module
+
+```text
+25: @Module
+27: @Binds
+32: @Binds
+38: @Module(includes = [TestSyncModule::class])
+```
+
+### D078 — [sync/work/src/androidTest/kotlin/com/google/samples/apps/nowinandroid/sync/workers/SyncWorkerTest.kt](../../sync/work/src/androidTest/kotlin/com/google/samples/apps/nowinandroid/sync/workers/SyncWorkerTest.kt)
+
+Phase: 3/5. Native graph bootstrap in existing assertions; preserve test behavior.
+
+Framework types: Build/generated-code consumer; see sites.
+
+```text
+40: application.syncGraph = DaggerTestSyncComponent.factory().create(application)
+```
+
+### D079 — [sync/work/src/androidTest/kotlin/com/google/samples/apps/nowinandroid/sync/workers/TestSyncComponent.kt](../../sync/work/src/androidTest/kotlin/com/google/samples/apps/nowinandroid/sync/workers/TestSyncComponent.kt)
+
+Phase: 3/5. DependencyGraph/GraphExtension and native factory/bootstrap; retain graph inputs, modules and test isolation.
+
+Framework types: dagger.BindsInstance, dagger.Component, javax.inject.Singleton
+
+```text
+18: @Singleton
+19: @Component(
+32: @Component.Factory
+```
+
+### D080 — [sync/work/src/demo/kotlin/com/google/samples/apps/nowinandroid/sync/di/SyncModule.kt](../../sync/work/src/demo/kotlin/com/google/samples/apps/nowinandroid/sync/di/SyncModule.kt)
+
+Phase: 3/5. Native BindingContainer/Binds receiver declaration/Provides; preserve visibility, flavor selection and scope.
+
+Framework types: dagger.Binds, dagger.Module
+
+```text
+26: @Module
+28: @Binds
+33: @Binds
+```
+
+### D081 — [sync/work/src/main/kotlin/com/google/samples/apps/nowinandroid/sync/di/SyncWorkerModule.kt](../../sync/work/src/main/kotlin/com/google/samples/apps/nowinandroid/sync/di/SyncWorkerModule.kt)
+
+Phase: 3/5. Native BindingContainer/Binds receiver declaration/Provides; preserve visibility, flavor selection and scope.
+
+Framework types: dagger.Binds, dagger.Module
+
+```text
+8: @Module
+10: @Binds
+```
+
+### D082 — [sync/work/src/main/kotlin/com/google/samples/apps/nowinandroid/sync/status/StubSyncSubscriber.kt](../../sync/work/src/main/kotlin/com/google/samples/apps/nowinandroid/sync/status/StubSyncSubscriber.kt)
+
+Phase: 3/5. Native injection/qualifier/scope/provider types; preserve construction and lifetime.
+
+Framework types: javax.inject.Inject
+
+```text
+27: class StubSyncSubscriber @Inject constructor() : SyncSubscriber {
+```
+
+### D083 — [sync/work/src/main/kotlin/com/google/samples/apps/nowinandroid/sync/status/WorkManagerSyncManager.kt](../../sync/work/src/main/kotlin/com/google/samples/apps/nowinandroid/sync/status/WorkManagerSyncManager.kt)
+
+Phase: 3/5. Native injection/qualifier/scope/provider types; preserve construction and lifetime.
+
+Framework types: javax.inject.Inject
+
+```text
+36: internal class WorkManagerSyncManager @Inject constructor(
+```
+
+### D084 — [sync/work/src/main/kotlin/com/google/samples/apps/nowinandroid/sync/workers/NiaWorkerFactory.kt](../../sync/work/src/main/kotlin/com/google/samples/apps/nowinandroid/sync/workers/NiaWorkerFactory.kt)
+
+Phase: 3/5. Native injection/qualifier/scope/provider types; preserve construction and lifetime.
+
+Framework types: javax.inject.Inject
+
+```text
+9: class NiaWorkerFactory @Inject internal constructor(
+```
+
+### D085 — [sync/work/src/main/kotlin/com/google/samples/apps/nowinandroid/sync/workers/SyncWorker.kt](../../sync/work/src/main/kotlin/com/google/samples/apps/nowinandroid/sync/workers/SyncWorker.kt)
+
+Phase: 3/5. Native Inject or AssistedInject/AssistedFactory; preserve arguments and store/worker ownership.
+
+Framework types: dagger.assisted.Assisted, dagger.assisted.AssistedFactory, dagger.assisted.AssistedInject
+
+```text
+50: internal class SyncWorker @AssistedInject constructor(
+51: @Assisted private val appContext: Context,
+52: @Assisted workerParams: WorkerParameters,
+95: @AssistedFactory
+```
+
+### D086 — [sync/work/src/prod/kotlin/com/google/samples/apps/nowinandroid/sync/di/SyncModule.kt](../../sync/work/src/prod/kotlin/com/google/samples/apps/nowinandroid/sync/di/SyncModule.kt)
+
+Phase: 3/5. Native BindingContainer/Binds receiver declaration/Provides; preserve visibility, flavor selection and scope.
+
+Framework types: dagger.Binds, dagger.Module, dagger.Provides, javax.inject.Singleton
+
+```text
+31: @Module
+33: @Binds
+38: @Binds
+44: @Provides
+45: @Singleton
+```
+
+### D087 — [sync/work/src/prod/kotlin/com/google/samples/apps/nowinandroid/sync/status/FirebaseSyncSubscriber.kt](../../sync/work/src/prod/kotlin/com/google/samples/apps/nowinandroid/sync/status/FirebaseSyncSubscriber.kt)
+
+Phase: 3/5. Native injection/qualifier/scope/provider types; preserve construction and lifetime.
+
+Framework types: javax.inject.Inject
+
+```text
+27: internal class FirebaseSyncSubscriber @Inject constructor(
+```
+
+## Additional integration sites without Dagger imports
+
+ApplicationGraph/Owner and SyncGraph/Owner: retain typed contracts through cutover. NiaViewModelFactory and owner/saved-state tests: preserve Class-key lookup until coordinated KClass change. TestAppGraphRule: graph installed before Activity and scope cancelled last. SyncInitializer/WorkHelpers/DelegatingWorker: preserve SyncWorkName, KEEP, connected constraint, expedited fallback and RouterWorkerDelegateClassName. SyncNotificationsService: graph lookup before superclass onCreate, sender filter and requestSync. AppTestRunner/SyncTestRunner and test applications: install test graphs before launch. Manifests keep framework class names and initialization. These are required cross-file integration, not extra annotation matches.
+
+Build integration is enumerated separately in dependency-audit.md and the module matrix, including the 38 fully read Gradle scripts and catalog. Two Gradle files using javax injection (RootPlugin and Badging) remain legitimate Gradle API consumers.

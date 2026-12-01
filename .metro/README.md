@@ -1,11 +1,11 @@
 # Dagger to Metro migration records
 
-Status: planning only. No implementation phase has started.
+Status: Phase 1 complete within the agreed verification scope. Live messaging, backend retry, full process-death and performance checks are excluded by user direction. [Phase 1 report](reports/Phase1_migration.report.md). No implementation phase has started.
 
-The target is native Metro dependency injection with complete Dagger removal. Metro Dagger interop is a temporary migration mechanism. The reusable AI skill will be created only after the migration and final verification are complete.
+The target is native Metro for all project-owned dependency injection, removing project Dagger use and compiler/build integration. Firebase Performance 21.0.3 and required SDK dependencies, including transitive Dagger runtime, remain unchanged. Metro Dagger interop is a temporary migration mechanism. The reusable AI skill will be created only after the migration and final verification are complete.
 
 - [Plan](PLAN.md): authorization boundaries, phases, acceptance and reporting.
-- [Discovery index](discovered_artifacts/README.md): inspected evidence and discovery still required.
+- [Discovery index](discovered_artifacts/README.md): completed technical discovery and acceptance status.
 - [Findings](discovered_artifacts/findings.md): baseline, risks and decisions.
 - [Dagger usage inventory](discovered_artifacts/dagger-usage-inventory.md).
 - [Metro alternatives](discovered_artifacts/metro-alternatives.md).

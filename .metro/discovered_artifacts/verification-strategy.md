@@ -1,6 +1,6 @@
 # Verification strategy
 
-Status: proposed matrix; exact tasks, available devices and manual scope must be established in Phase 1. No Metro checks have run.
+Status: Phase 1 representative baseline and both-app launch smoke finished. Metro implementation checks have not run. Manual scope is agreed: the six standard journeys below. Live messaging, backend retry, full process-death and performance checks are excluded by explicit user direction.
 
 ## Mandatory runnable-app gate after every phase
 
@@ -24,11 +24,21 @@ For discovery, review and documentation-only phases with unchanged application/b
 | Build hygiene       | Relevant dependency guards and formatting checks; no screenshot baselines generated locally                                          |
 | Removal             | Source/build audit plus resolved production/test/processor/included-build classpath checks                                           |
 
-Use actual discovered Gradle task names. Candidate commands include ./gradlew :app:assembleDemoDebug :app:assembleProdDebug and ./gradlew :app:verifyRoborazziDemoDebug; confirm availability and add exact module test tasks in Phase 1. Run build/test commands sequentially. Use the Android tooling skill only if its device/CLI workflow is actually needed later.
+## Confirmed baseline task names and results
+
+- `./gradlew :app:assembleDemoDebug :app:assembleProdDebug :app-nia-catalog:assembleDebug :core:common:test :core:navigation:testDemoDebugUnitTest :app:testDemoDebugUnitTest --console=plain` passed; 23s; 1,100 tasks (25 executed, 91 cached, 984 up-to-date).
+- `./gradlew :app:assembleDemoDebugAndroidTest :sync:work:assembleDemoDebugAndroidTest :app:verifyRoborazziDemoDebug :app:dependencyGuard :app-nia-catalog:dependencyGuard --console=plain` passed; 4s; 673 tasks (4 executed, 1 cached, 668 up-to-date). Screenshot task up-to-date, not a fresh pixel comparison.
+- Common is JVM: use `:core:common:test`, not a flavored Android test task. Initial wrong selection is recorded in the report.
+- Runtime smoke passed for demo app and Catalog debug on emulator-5554/API 37 using Android CLI. Documentation-only continuation carries this evidence; no changed application/build inputs.
+- No instrumented test execution or assertion-level XML count is claimed. Build/test output directories are AI-excluded. Prod app device-test dependency report has pre-existing unresolved futures constraints, recorded separately from passing demo APK checks.
+- Before changing device suites, confirm their actual tasks/device availability. Old API 31 navigation/worker results remain historical, and API 37 CLI input success does not prove Compose instrumentation input compatibility.
+- Phase 2 checks the common pilot plus both apps and existing common test graph. Phase 3 adds all root/test compilations and graph identity/isolation. Phases 4/5 add affected shared/feature tests and owner/saved-state/worker checks. Phase 6/7 repeat removal reports and final agreed matrix. Do not run unrelated full suites merely because a phase ended.
+
+Run build/test and device commands sequentially. Detailed commands/logs and configuration coverage are in the Phase 1 report and dependency-audit.md.
 
 Run baseline before edits, focused checks per phase and a final post-cleanup matrix. Record executed/cached/up-to-date counts where meaningful. A cached task is not a fresh execution claim.
 
-## Proposed manual journeys — confirm scope in Phase 1
+## Agreed manual journeys
 
 1. Existing-data launch: follows, bookmarks, preferences and feed persist after upgrade.
 2. Navigation/features: For You, Interests, Topic, Search, Bookmarks and Settings work; back-stack behavior remains.
@@ -36,7 +46,7 @@ Run baseline before edits, focused checks per phase and a final post-cleanup mat
 4. Sync/offline recovery: refresh, offline display, reconnection and worker completion.
 5. Fresh startup/onboarding: initial graph and first sync work on separate test data/device without destroying existing-data evidence.
 6. Catalog: launch and sample components behave as before.
-7. Production messaging, real backend retry, process death and performance: discuss feasibility and required scope; do not presume previous skips apply.
+Excluded by explicit user direction: live messaging, backend retry, full process-death and performance checks. Do not run or request these checks, or claim their behavior verified. Activity recreation and targeted saved-state/owner checks remain in scope; they do not establish full process-death equivalence.
 
 At each applicable phase, provide concrete paths and expected behavior, then record individual results and observations. If user feedback is required but missing, acceptance is pending.
 
@@ -45,3 +55,18 @@ At each applicable phase, provide concrete paths and expected behavior, then rec
 Separate migration regressions from reproducible baseline failures. Do not weaken assertions, ignore new failures, reset storage or rewrite visual baselines to pass. An unavailable device/backend remains a limitation requiring an explicit acceptance decision.
 
 Maintain exact command, checkout, variant, device/API, exit code, result counts, log path, warnings and cache state. Audit exclusions must be named. Historical reports are prior evidence and never a substitute for claimed Metro execution.
+
+## Concrete acceptance routes
+
+| Journey | Route and expected behavior | Evidence required later |
+|---|---|---|
+| 1 Existing data | Upgrade/relaunch existing demo install; previously followed topics, bookmarks and Settings survive | Record original values before phase; compare without clearing storage |
+| 2 Features/navigation | For you → Interests → topic detail → back; Search → result; Saved; Settings | Correct destinations/data, back stack and no crash |
+| 3 Lifecycle/deep link | Open a topic, recreate Activity, reopen supported topic link; return to Search | Topic ID/key and restored query/state consistent; no wrong-owner VM |
+| 4 Sync/offline recovery | Launch/refresh online, inspect populated data; disconnect/reconnect and request sync | Cached content usable and sync completes; no duplicate work |
+| 5 Fresh start | Separate fresh test install/profile, onboarding selection → feed | Initial bindings/storage/sync work; preserve existing-data evidence separately |
+| 6 Catalog | Launch Catalog, toggle a chip and scroll components | Visible state responds, no crash |
+
+Each implementation phase requires both-app startup/core smoke and its changed DI path; broader journeys are applied according to changed behavior and the final accepted scope. Provide expected results before requesting user feedback.
+
+Scope confirmed by the user after Phase 1 discovery: use the six journeys above and targeted owner/saved-state/worker checks. Exclude live messaging, backend retry, full process-death and performance checks throughout the migration. This is scope agreement, not a claim that future journeys have already passed. Firebase Performance 21.0.3 and its required dependencies remain unchanged.

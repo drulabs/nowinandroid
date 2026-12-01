@@ -1,40 +1,62 @@
-# Dependency audit — initial evidence
+# Dependency audit — Phase 1
 
-## Observed direct integration
+## Scope agreed with user
 
-- Catalog version dagger = 2.59; libraries com.google.dagger:dagger and dagger-compiler.
-- Catalog project plugin nowinandroid.dagger.
-- DaggerConventionPlugin applies KSP and adds implementation runtime plus ksp compiler.
-- Convention build registers DaggerConventionPlugin.
-- App adds kspTest and kspAndroidTest compiler inputs.
-- core/common adds kspTest compiler input.
-- sync/work adds kspAndroidTest compiler input.
-- Multiple shared modules apply the Dagger convention; feature conventions must be inspected for inherited consumers.
-- core/domain directly declares javax.inject.
-- No Metro runtime/plugin has been added.
+Firebase Performance 21.0.3 and its required dependencies stay unchanged. Project-owned Dagger DI/runtime API use, processors and Metro Dagger interop must disappear; third-party Dagger runtime may remain. Do not exclude it or seek alternative Firebase SDKs. Recheck retained paths after removal because Gradle may choose a different transitive Dagger version when the project's 2.59 declaration is removed.
 
-## Phase 1 work
+## Direct and inherited consumers
 
-For every alias/version/plugin, record all direct and inherited consumers, source-set/variant configurations and exact deletion condition. Inspect root/included-build plugin classpaths and Room/KSP ownership separately.
+| Declaration | Consumers | Retirement |
+|---|---|---|
+| dagger 2.59 version + runtime/compiler aliases | Dagger convention plus explicit compiler declarations | Phase 6 once no project graph/factory needs Dagger |
+| nowinandroid.dagger convention | app; analytics, common, data, data-test, database, datastore, datastore-test, domain, network, notifications, testing; sync/work, sync-test | Replace per module; delete implementation/registration/alias last |
+| AndroidFeatureImplConventionPlugin → Dagger | bookmarks/foryou/interests/search/settings/topic impl | Apply Metro consistently before native feature conversion |
+| kspTest compiler | app and common | Root/test cutover and last generated consumer |
+| kspAndroidTest compiler | app and sync/work | Test root cutover and last generated consumer |
+| javax-inject direct alias | core/domain | Native app injection conversion; Gradle service imports stay separate |
+| KSP plugin/classpath | Dagger convention AND AndroidRoomConventionPlugin | Keep Room processor, root KSP declaration and required build-logic classpath |
+| Firebase Performance | app Firebase convention applies to all app variants; firebase-perf resolved 21.0.3 | Keep SDK and required transitives permanently |
 
-Select and pin Metro runtime/plugin consistently, including convention-build classpath needs. Inventory actual configurations with Gradle tooling; do not invent configuration names.
+Fourteen direct module convention applications plus six inherited feature applications = 20 DI modules. Gradle convention module registers the plugin but is not an application-DI consumer.
 
-## Resolved audit matrix
+## Resolved configuration evidence
 
-Before migration, after root cutover and after final removal, capture relevant resolved runtime/compile/test/processor/build classpaths for:
-- app demo/prod production variants, including prod release guard scope;
-- app local/shared/device test compositions;
-- Catalog and its release dependency guard;
-- common local graph test and sync device graph test;
-- representative feature/shared modules;
-- included build and any remaining KSP/KAPT consumers.
+Commands use `./gradlew <module>:dependencies --configuration <name> --console=plain`; distinct modules were sometimes bundled in one invocation. Every listed report task exited 0, but that does not imply every dependency resolved.
 
-Record exact commands, configurations, versions, transitive paths, exit status, logs and cache/freshness. Query com.google.dagger, Hilt groups and dev.zacsweers.metro:interop-dagger explicitly.
+| Module | Configuration | Tool log / outcome |
+|---|---|---|
+| :app | demoDebugRuntimeClasspath | [shell-25](/Users/dru/.android/studio/agent/conversations/nowinandroid-9862ed5c402d093ac1b679a25301e9/c507a750-1da7-4ed9-852b-a28683855c5d/session/agent/shell-logs/shell-25.log); report completed |
+| :app | prodDebugRuntimeClasspath | [shell-31](/Users/dru/.android/studio/agent/conversations/nowinandroid-9862ed5c402d093ac1b679a25301e9/c507a750-1da7-4ed9-852b-a28683855c5d/session/agent/shell-logs/shell-31.log); report completed |
+| :app | demoDebugUnitTestRuntimeClasspath | [shell-32](/Users/dru/.android/studio/agent/conversations/nowinandroid-9862ed5c402d093ac1b679a25301e9/c507a750-1da7-4ed9-852b-a28683855c5d/session/agent/shell-logs/shell-32.log); report completed |
+| :sync:work | demoDebugAndroidTestRuntimeClasspath | [shell-32](/Users/dru/.android/studio/agent/conversations/nowinandroid-9862ed5c402d093ac1b679a25301e9/c507a750-1da7-4ed9-852b-a28683855c5d/session/agent/shell-logs/shell-32.log); report completed |
+| :core:common | testRuntimeClasspath | [shell-32](/Users/dru/.android/studio/agent/conversations/nowinandroid-9862ed5c402d093ac1b679a25301e9/c507a750-1da7-4ed9-852b-a28683855c5d/session/agent/shell-logs/shell-32.log); report completed |
+| :app-nia-catalog | releaseRuntimeClasspath | [shell-32](/Users/dru/.android/studio/agent/conversations/nowinandroid-9862ed5c402d093ac1b679a25301e9/c507a750-1da7-4ed9-852b-a28683855c5d/session/agent/shell-logs/shell-32.log); report completed |
+| :app | demoDebugAndroidTestRuntimeClasspath | [shell-33](/Users/dru/.android/studio/agent/conversations/nowinandroid-9862ed5c402d093ac1b679a25301e9/c507a750-1da7-4ed9-852b-a28683855c5d/session/agent/shell-logs/shell-33.log); report completed |
+| :sync:work | prodDebugAndroidTestRuntimeClasspath | [shell-33](/Users/dru/.android/studio/agent/conversations/nowinandroid-9862ed5c402d093ac1b679a25301e9/c507a750-1da7-4ed9-852b-a28683855c5d/session/agent/shell-logs/shell-33.log); report completed |
+| :core:common | kspTestKotlinProcessorClasspath | [shell-33](/Users/dru/.android/studio/agent/conversations/nowinandroid-9862ed5c402d093ac1b679a25301e9/c507a750-1da7-4ed9-852b-a28683855c5d/session/agent/shell-logs/shell-33.log); report completed |
+| :core:database | kspDemoDebugKotlinProcessorClasspath | [shell-33](/Users/dru/.android/studio/agent/conversations/nowinandroid-9862ed5c402d093ac1b679a25301e9/c507a750-1da7-4ed9-852b-a28683855c5d/session/agent/shell-logs/shell-33.log); report completed |
+| :app | prodDebugUnitTestRuntimeClasspath | [shell-34](/Users/dru/.android/studio/agent/conversations/nowinandroid-9862ed5c402d093ac1b679a25301e9/c507a750-1da7-4ed9-852b-a28683855c5d/session/agent/shell-logs/shell-34.log); report completed |
+| :sync:work | kspDemoDebugAndroidTestKotlinProcessorClasspath | [shell-34](/Users/dru/.android/studio/agent/conversations/nowinandroid-9862ed5c402d093ac1b679a25301e9/c507a750-1da7-4ed9-852b-a28683855c5d/session/agent/shell-logs/shell-34.log); report completed |
+| :app | prodDebugAndroidTestRuntimeClasspath | [shell-35](/Users/dru/.android/studio/agent/conversations/nowinandroid-9862ed5c402d093ac1b679a25301e9/c507a750-1da7-4ed9-852b-a28683855c5d/session/agent/shell-logs/shell-35.log); contains unresolved futures constraints; NOT a fully resolved classpath |
+| :app | prodReleaseRuntimeClasspath | [shell-36](/Users/dru/.android/studio/agent/conversations/nowinandroid-9862ed5c402d093ac1b679a25301e9/c507a750-1da7-4ed9-852b-a28683855c5d/session/agent/shell-logs/shell-36.log); report completed |
+| :app | kspDemoDebugKotlinProcessorClasspath | [shell-37](/Users/dru/.android/studio/agent/conversations/nowinandroid-9862ed5c402d093ac1b679a25301e9/c507a750-1da7-4ed9-852b-a28683855c5d/session/agent/shell-logs/shell-37.log); report completed |
+| :app | kspProdDebugKotlinProcessorClasspath | [shell-38](/Users/dru/.android/studio/agent/conversations/nowinandroid-9862ed5c402d093ac1b679a25301e9/c507a750-1da7-4ed9-852b-a28683855c5d/session/agent/shell-logs/shell-38.log); report completed |
+| :app | kspDemoDebugUnitTestKotlinProcessorClasspath | [shell-39](/Users/dru/.android/studio/agent/conversations/nowinandroid-9862ed5c402d093ac1b679a25301e9/c507a750-1da7-4ed9-852b-a28683855c5d/session/agent/shell-logs/shell-39.log); exit 0; full log could not be read through IDE, task result retained |
+| :app | kspDemoDebugAndroidTestKotlinProcessorClasspath | [shell-40](/Users/dru/.android/studio/agent/conversations/nowinandroid-9862ed5c402d093ac1b679a25301e9/c507a750-1da7-4ed9-852b-a28683855c5d/session/agent/shell-logs/shell-40.log); report completed |
+| :convention (build-logic) | compileClasspath | [shell-41](/Users/dru/.android/studio/agent/conversations/nowinandroid-9862ed5c402d093ac1b679a25301e9/c507a750-1da7-4ed9-852b-a28683855c5d/session/agent/shell-logs/shell-41.log); report completed |
 
-## Final deletion gate
+Across fully read app/common/sync/Room report logs, Dagger 2.59 is present as expected. The four app processor configurations and common/sync test processors identify the removable compiler boundary; Room's processor configuration contains both Room and Dagger today. No Hilt or Metro interop coordinate was found in the fully read report outputs. This is representative configuration coverage, not every release/flavor/processor configuration in every module.
 
-Remove Dagger runtime/compiler aliases and version, convention/registration/plugin consumers and processor options after their last consumer. Remove includeDagger and the extra runtime. Verify resolved absence, not only absent catalog text.
+Firebase path independently confirmed with dependencyInsight: `firebase-perf:21.0.3 → dagger:2.43.2 → selected 2.59`. [Evidence](/Users/dru/.android/studio/agent/conversations/nowinandroid-9862ed5c402d093ac1b679a25301e9/c507a750-1da7-4ed9-852b-a28683855c5d/session/agent/shell-logs/shell-26.log). Preserve this external dependency; no override/exclusion added.
 
-Do not remove KSP globally: Room remains an independent consumer. Do not remove javax.inject blindly from Gradle plugin implementations; classify required non-app use. If a transitive library forces Dagger, stop for a user decision rather than weaken complete-removal acceptance.
+## Baseline exceptions and audit limitations
 
-Guard/lock updates must reflect reviewed resolved changes. Historical migration documentation may retain Dagger text.
+- app prodDebugAndroidTestRuntimeClasspath reports FAILED for androidx.concurrent futures/futures-ktx. dependencyInsight confirms conflicting strict version constraints before any implementation change. [Report](/Users/dru/.android/studio/agent/conversations/nowinandroid-9862ed5c402d093ac1b679a25301e9/c507a750-1da7-4ed9-852b-a28683855c5d/session/agent/shell-logs/shell-35.log), [insight](/Users/dru/.android/studio/agent/conversations/nowinandroid-9862ed5c402d093ac1b679a25301e9/c507a750-1da7-4ed9-852b-a28683855c5d/session/agent/shell-logs/shell-42.log). Do not claim a fully resolved prod device-test classpath.
+- resolvableConfigurations failed with ConcurrentModificationException. [Log](/Users/dru/.android/studio/agent/conversations/nowinandroid-9862ed5c402d093ac1b679a25301e9/c507a750-1da7-4ed9-852b-a28683855c5d/session/agent/shell-logs/shell-30.log). Explicit reports above succeeded as reporting tasks.
+- shell-39 task exited 0 but its saved log was unavailable to IDE read; do not infer a full-log audit for it.
+- Generated/build output is AI-excluded; report logs and tracked guard baselines were used. No artifact-bytecode or complete transitive all-configuration audit is claimed.
+- Included build compile classpath report completed; preserve its independent plugin dependencies and Gradle javax injection.
+
+## Final deletion proof
+
+Remove direct app DI declarations/aliases/compiler options/conventions/generated references. Re-run source and relevant dependencyInsight/processor reports. Remaining Dagger runtime must trace to required SDKs; no project DI or Metro interop consumer may hide behind that exception. Update dependency guards only after reviewing actual resolved changes. Do not require an empty Dagger dependency search or delete KSP globally.

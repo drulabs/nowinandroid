@@ -1,47 +1,45 @@
-# Findings and pending decisions
+# Findings — Phase 1
 
-## Observed baseline
+## Baseline and scope
 
-- Branch experiment/metro; HEAD 4cfa68daade91195af31791fb0a17cb1666b1865; clean before planning files.
-- Catalog: Dagger 2.59, Kotlin 2.3.0, KSP 2.3.4, AGP 9.3.2.
-- DaggerConventionPlugin applies KSP and adds Dagger runtime/compiler.
-- AppComponent has explicit modules, singleton scope and qualified Context factory input.
-- ActivityComponent is an Activity-scoped child with an Activity input and MainActivity member injection.
-- TestAppComponent explicitly selects fake binding modules and exposes graph-local repositories.
-- NiaViewModelFactory already delegates ownership/reuse to AndroidX and passes CreationExtras.
-- Current settings/source use Navigation3. Earlier generic project instructions mentioning Navigation2 must not drive an unrelated navigation change.
-- NiaWorkerFactory delegates SyncWorker creation to an assisted factory.
-- IDE searches found additional roots in CommonGraphTest and TestSyncComponent; full inspection pending.
-- Gradle plugin implementation code also imports javax.inject; classify this separately from app DI.
+Branch experiment/metro, HEAD d9af375c07ee2124c33c13a3f0a13f5b33ea8233; clean at initial execution, documentation-only edits carried on continuation. No application/build implementation changed.
 
-## User decisions
+User resolved the Firebase question: keep Firebase Performance 21.0.3 and any dependencies it needs. The target is native Metro for project-owned DI, removing project Dagger runtime API usage, processors, direct DI wiring and all temporary Metro Dagger interop. Third-party SDK transitives remain allowed. No Firebase replacement or dependency exclusion is authorized or needed.
 
-- Complete Dagger removal is the final target.
-- Metro Dagger interop is temporary.
-- Temporary solutions require a removal ledger.
-- Each phase and the overall migration require reports.
-- Skill creation is last, after migration completion. No skill created during planning.
-- Stop and ask if questions arise; do not make unstated assumptions.
-- This turn authorizes planning records only.
+## Completed technical discovery
 
-## Pending Phase 1 investigations
+- 87 matching Kotlin files fully read and assigned stable D001–D087 IDs; 183 search lines are not annotation counts.
+- 38 Gradle scripts read; 34 main modules plus included convention module individually assigned.
+- Five Component roots plus one Activity Subcomponent; seven ViewModel map entries; five assisted factories; four dagger.Lazy type sites.
+- Fourteen direct Dagger convention applications and six inherited feature consumers; app/common/sync explicit test processors identified.
+- Three custom qualifiers: NiaApplicationContext, Dispatcher, ApplicationScope. ApplicationScope qualifies a CoroutineScope, while Singleton and ActivityScope describe DI lifetimes.
+- Production and fake bindings are explicitly selected; preserve this composition instead of adding broad auto aggregation.
+- Plain Gradle javax injection in RootPlugin/Badging stays; Room KSP/protobuf/serialization remain independent.
+- App startup, Activity child and JankStats, graph-local test storage, deferred networking/ImageLoader and typed worker owner contracts are behavior obligations.
+- Navigation3 is the current implementation. Do not change it based on older generic instructions.
 
-| ID | Investigation | Resolution required before |
-|---|---|---|
-| D01 | Exact published Metro version compatible with current Kotlin/AGP and test compilation | Build changes |
-| D02 | Native binding-container composition and Activity graph-extension route in that release | Graph changes |
-| D03 | Real interop pilot boundary with shared instance ownership | Phase 2 |
-| D04 | Class versus KClass map keys and deferred provider representation | Factory changes |
-| D05 | Native assisted parameter matching and framework member injection details | Factory/root changes |
-| D06 | Full Gradle/source-set graph and processor consumer inventory | Processor removal |
-| D07 | Baseline commands, available devices and manual acceptance scope | Phase acceptance |
+## Decisions and implementation handoff
 
-These are technical discovery tasks, not selected implementation decisions. If evidence leaves multiple materially different choices or requires a toolchain/behavior change, stop and ask.
+| ID | Resolution |
+|---|---|
+| D01 | Metro 1.6.0 selected from published/tagged evidence; current JDK 21 meets plugin target, Kotlin 2.3.0 listed; actual AGP 9.3.2 compile is Phase 2 gate |
+| D02 | Explicit DependencyGraph/GraphExtension and BindingContainer composition; preserve facade/module boundaries |
+| D03 | common dispatcher pilot with legacy providers consumed by Metro and temporary Dagger-facing adapter; no scoped application service in pilot graph |
+| D04 | Preserve existing Class map under temporary compatibility only if needed; coordinated native KClass conversion in Phase 5; keep creators deferred |
+| D05 | Five assisted factories already have matching constructor/factory names; keep handwritten factories and AndroidX owner/extras contract |
+| D06 | Direct/inherited conventions and test processors enumerated; source/read/dependency audit limitations disclosed |
+| D07 | Representative automated baseline and both-app runtime smoke passed; manual scope agreed: six standard journeys; four extended checks excluded |
 
-## Risks and historical evidence
+## Verification and limits
 
-The prior migration reports record three ForYou baseline failures, an ignored navigation test, Android 17 input incompatibility and accepted limitations around production messaging, backend retry, full process death and performance. These are historical observations only. Reproduce or explicitly carry forward credible evidence; agree current skips with the user instead of inheriting them silently.
+Prior baseline: app demo/prod + Catalog debug and common/navigation/app local tasks passed (23s; 1,100 tasks, 25 executed/91 cached/984 up-to-date). App/sync demo device-test APK, app screenshot and both guards passed (4s; 673 tasks, 4 executed/1 cached/668 up-to-date). App screenshot task was up-to-date; no fresh visual comparison claimed.
 
-Primary risks: duplicate singleton ownership across an interop boundary; premature processor removal; unsupported module inclusion assumptions; eager ViewModel creation; scope leakage into Activity dependencies; mismatched map keys/assisted inputs; accidental production/fake aggregation; persisted worker incompatibility; untested source sets.
+Both applications deployed/launched and responded to smoke interaction on Pixel_10_Pro_XL/API 37. This continuation changed docs only, so that runtime evidence remains applicable. Prod app compiled but was not runtime/backend-tested.
 
-No implementation builds or tests have been run for Metro.
+Representative resolved reports include production, test and processor configurations; prod app device-test futures constraints are unresolved BEFORE migration. No new code introduced the conflict. Report command exit 0 is not dependency resolution success. Full detail in dependency-audit.md.
+
+Historical ForYou failures, ignored navigation test and prior Android 17 test-input reflection issue are carried historical evidence only, not independently reproduced here. API 37 CLI smoke worked; that does not prove Compose test-input compatibility. No SDK delivery, actual retry, full process death, performance or coverage-percentage claim.
+
+## Phase 1 acceptance and exclusions
+
+The user explicitly directed: “NO live messaging, NO backend retry, NO full process-death, and NO performance checks.” The six standard journeys in verification-strategy.md remain the manual scope for subsequent phases. Phase 1 is complete within this scope; excluded behavior remains unverified. The user also instructed not to start the next phase. No Phase 2 work or skill creation started.

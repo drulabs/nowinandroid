@@ -16,9 +16,9 @@ Confirm both applications remained runnable after every phase, linking each phas
 
 ## Dagger and temporary-solution removal
 
-Link exact source/configuration and resolved dependency evidence, including processor/test/build classpaths. Confirm Dagger runtime/compiler/generated bootstraps, includeDagger, interop-dagger and compatibility adapters are gone. Account separately for legitimate Gradle/third-party javax.inject usage and historical documentation text.
+Link exact source/configuration and resolved dependency evidence, including processor/test/build classpaths. Confirm project-owned Dagger DI/compiler/generated bootstraps, includeDagger, interop-dagger and compatibility adapters are gone. Preserve Firebase Performance 21.0.3 and its required dependencies; explain retained third-party Dagger runtime paths with dependencyInsight instead of requiring zero Dagger artifacts. Account separately for legitimate Gradle/third-party javax.inject usage and historical documentation text.
 
-Reconcile every temporary register entry with removal or permanent native replacement evidence. Complete Dagger removal cannot retain an active Dagger exception.
+Reconcile every temporary register entry with removal or permanent native replacement evidence. Complete project DI migration cannot retain an active Dagger bridge. Required Firebase/SDK transitives are an accepted permanent boundary, not a temporary bridge.
 
 ## Automated and manual evidence
 
