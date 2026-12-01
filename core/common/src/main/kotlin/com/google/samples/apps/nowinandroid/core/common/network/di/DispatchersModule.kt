@@ -21,16 +21,19 @@ import com.google.samples.apps.nowinandroid.core.common.network.NiaDispatchers.D
 import com.google.samples.apps.nowinandroid.core.common.network.NiaDispatchers.IO
 import dagger.Module
 import dagger.Provides
+import dev.zacsweers.metro.createGraph
 import kotlinx.coroutines.CoroutineDispatcher
-import kotlinx.coroutines.Dispatchers
 
 @Module
 object DispatchersModule {
+    // T06: forward existing Dagger consumers through the Metro pilot until root cutover.
+    private val graph = createGraph<MetroDispatchersGraph>()
+
     @Provides
     @Dispatcher(IO)
-    fun providesIODispatcher(): CoroutineDispatcher = Dispatchers.IO
+    fun providesIODispatcher(): CoroutineDispatcher = graph.ioDispatcher()
 
     @Provides
     @Dispatcher(Default)
-    fun providesDefaultDispatcher(): CoroutineDispatcher = Dispatchers.Default
+    fun providesDefaultDispatcher(): CoroutineDispatcher = graph.defaultDispatcher()
 }

@@ -60,3 +60,9 @@ Firebase path independently confirmed with dependencyInsight: `firebase-perf:21.
 ## Final deletion proof
 
 Remove direct app DI declarations/aliases/compiler options/conventions/generated references. Re-run source and relevant dependencyInsight/processor reports. Remaining Dagger runtime must trace to required SDKs; no project DI or Metro interop consumer may hide behind that exception. Update dependency guards only after reviewing actual resolved changes. Do not require an empty Dagger dependency search or delete KSP globally.
+
+## Phase 2 update
+
+Phase 2: common runtime resolves Metro runtime/runtime-jvm, interop-dagger, interop-javax and interop-jakarta 1.6.0; interop selects Dagger runtime 2.60.1 and Kotlin stdlib/common 2.4.20. Declared compilers remain Dagger 2.59/Kotlin 2.3.0; no toolchain changes or forced overrides. App guard reviewed/updated; Catalog actual guard unchanged. T08 tracks re-audit at interop removal. Both guards passed. Firebase 21.0.3 unchanged.
+
+See [Phase 2 report](../reports/Phase2_migration.report.md) for commands, evidence and remaining acceptance.

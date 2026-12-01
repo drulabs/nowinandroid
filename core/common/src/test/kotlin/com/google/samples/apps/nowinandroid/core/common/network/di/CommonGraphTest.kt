@@ -21,6 +21,7 @@ import com.google.samples.apps.nowinandroid.core.common.network.NiaDispatchers.D
 import com.google.samples.apps.nowinandroid.core.common.network.NiaDispatchers.IO
 import dagger.BindsInstance
 import dagger.Component
+import dev.zacsweers.metro.createGraph
 import kotlinx.coroutines.CoroutineDispatcher
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
@@ -33,6 +34,30 @@ import kotlin.test.assertNotSame
 import kotlin.test.assertSame
 
 class CommonGraphTest {
+    @Test
+    fun metroGraph_resolvesLegacyQualifiedDispatchers() {
+        val graph = createGraph<MetroDispatchersGraph>()
+        assertSame(Dispatchers.IO, graph.ioDispatcher())
+        assertSame(Dispatchers.Default, graph.defaultDispatcher())
+    }
+
+    @Test
+    fun productionGraphs_shareDispatcherValuesButIsolateApplicationScopes() {
+        val first = DaggerProductionCommonComponent.create()
+        val second = DaggerProductionCommonComponent.create()
+        val firstScope = first.applicationScope()
+        val secondScope = second.applicationScope()
+        try {
+            assertSame(first.ioDispatcher(), second.ioDispatcher())
+            assertSame(first.defaultDispatcher(), second.defaultDispatcher())
+            assertSame(first.defaultDispatcher(), firstScope.coroutineContext[ContinuationInterceptor])
+            assertNotSame(firstScope, secondScope)
+        } finally {
+            firstScope.cancel()
+            secondScope.cancel()
+        }
+    }
+
     @Test
     fun productionGraph_providesQualifiedDispatchersAndApplicationScope() {
         val graph = DaggerProductionCommonComponent.create()

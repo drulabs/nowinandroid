@@ -70,3 +70,9 @@ Maintain exact command, checkout, variant, device/API, exit code, result counts,
 Each implementation phase requires both-app startup/core smoke and its changed DI path; broader journeys are applied according to changed behavior and the final accepted scope. Provide expected results before requesting user feedback.
 
 Scope confirmed by the user after Phase 1 discovery: use the six journeys above and targeted owner/saved-state/worker checks. Exclude live messaging, backend retry, full process-death and performance checks throughout the migration. This is scope agreement, not a claim that future journeys have already passed. Firebase Performance 21.0.3 and its required dependencies remain unchanged.
+
+## Phase 2 update
+
+Common pilot tests, app demo/prod and Catalog builds, app unit tests, plugin validation, both dependency guards and root formatting passed. Both apps installed/launched and responded to core interaction on API 37 without clearing data. The user reported all six journeys PASS: 0 failed, 0 pending, 0 skipped. Phase 2 acceptance is complete. Qualitative observations of no lag/jank are not performance checks. Prod runtime, excluded checks and unchanged historical instrumentation limitations are not claimed verified.
+
+See [Phase 2 report](../reports/Phase2_migration.report.md) for commands, evidence and remaining acceptance.

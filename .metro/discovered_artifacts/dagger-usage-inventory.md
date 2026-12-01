@@ -1028,3 +1028,15 @@ Framework types: javax.inject.Inject
 ApplicationGraph/Owner and SyncGraph/Owner: retain typed contracts through cutover. NiaViewModelFactory and owner/saved-state tests: preserve Class-key lookup until coordinated KClass change. TestAppGraphRule: graph installed before Activity and scope cancelled last. SyncInitializer/WorkHelpers/DelegatingWorker: preserve SyncWorkName, KEEP, connected constraint, expedited fallback and RouterWorkerDelegateClassName. SyncNotificationsService: graph lookup before superclass onCreate, sender filter and requestSync. AppTestRunner/SyncTestRunner and test applications: install test graphs before launch. Manifests keep framework class names and initialization. These are required cross-file integration, not extra annotation matches.
 
 Build integration is enumerated separately in dependency-audit.md and the module matrix, including the 38 fully read Gradle scripts and catalog. Two Gradle files using javax injection (RootPlugin and Badging) remain legitimate Gradle API consumers.
+
+## Phase 2 inventory additions
+
+Phase 1 IDs/counts above are preserved as the baseline. New files:
+
+| ID | File | Ownership / cleanup |
+|---|---|---|
+| D088 | build-logic/convention/src/main/kotlin/MetroConventionPlugin.kt | Permanent plugin-ID convention; root apply-false supplies classpath |
+| D089 | core/common/src/main/kotlin/com/google/samples/apps/nowinandroid/core/common/network/di/MetroDispatchersGraph.kt | T06 unscoped Metro dispatcher pilot; retire standalone bridge in Phase 3/4 |
+| D090 | core/common/src/main/kotlin/com/google/samples/apps/nowinandroid/core/common/network/di/LegacyDispatchersModule.kt | T03/T06 legacy Dagger providers; native replacement Phase 4 |
+
+Existing DispatchersModule now forwards into the Metro pilot; CommonGraphTest adds direct Metro qualifier and Dagger graph scope-isolation checks. Existing roots/factories remain Dagger-owned. Build integration and resolved runtime deltas are in the dependency audit and [Phase 2 report](../reports/Phase2_migration.report.md).

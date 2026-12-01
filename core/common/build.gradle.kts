@@ -13,9 +13,17 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
+import dev.zacsweers.metro.gradle.MetroPluginExtension
+
 plugins {
     alias(libs.plugins.nowinandroid.jvm.library)
     alias(libs.plugins.nowinandroid.dagger)
+    alias(libs.plugins.nowinandroid.metro)
+}
+
+// Temporary Dagger annotation/runtime bridge; retired after native binding conversion.
+extensions.configure<MetroPluginExtension> {
+    interop { includeDagger() }
 }
 
 dependencies {

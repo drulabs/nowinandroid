@@ -1,6 +1,6 @@
 # Discovery index — Phase 1
 
-Technical discovery and representative baseline work finished on 2026-12-01 at experiment/metro, d9af375c07ee2124c33c13a3f0a13f5b33ea8233. Phase 1 is complete with the six standard journeys as the later manual scope. The user excludes live messaging, backend retry, full process-death and performance checks. No Phase 2 implementation or reusable skill creation.
+Technical discovery and representative baseline work finished on 2026-12-01 at experiment/metro, d9af375c07ee2124c33c13a3f0a13f5b33ea8233. Phase 1 is complete with the six standard journeys as the later manual scope. The user excludes live messaging, backend retry, full process-death and performance checks. Phase 2 complete: implementation, automated checks, both-app smoke and 6/6 user manual journeys passed. See [Phase 2 report](../reports/Phase2_migration.report.md). No Phase 3 or reusable skill creation.
 
 | Record | Outcome |
 |---|---|
@@ -16,4 +16,4 @@ Technical discovery and representative baseline work finished on 2026-12-01 at e
 
 Firebase Performance 21.0.3 and any required transitives stay unchanged as explicitly directed by the user. Complete project-owned Dagger DI and Metro interop removal remains the target; zero Dagger bytes/artifacts across SDKs is not a goal.
 
-87 matching Kotlin files and 38 Gradle scripts were fully read; related owner/factory/framework/test/CI/configuration records inspected. Search lines, files, annotation declarations and executed test counts are separate measures. No coverage percentage, complete every-file byte audit or Metro compilation result is claimed. Build-output/test-result directories remain AI-excluded; no bypass attempted.
+87 matching Kotlin files and 38 Gradle scripts were fully read; related owner/factory/framework/test/CI/configuration records inspected. Search lines, files, annotation declarations and executed test counts are separate measures. These are Phase 1 counts. Phase 2 additions and actual Metro compilation evidence are recorded in the inventory and Phase 2 report. No coverage percentage or complete every-file byte audit is claimed. Build-output/test-result directories remain AI-excluded; no bypass attempted.

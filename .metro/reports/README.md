@@ -1,6 +1,6 @@
 # Phase and final reports
 
-Phase 1 discovery and representative baseline work is recorded in [Phase1_migration.report.md](Phase1_migration.report.md). Phase 1 is complete within the user-agreed scope; the four extended checks are explicitly excluded. No implementation phase has executed; templates support future reports.
+Phase 1 discovery and representative baseline work is recorded in [Phase1_migration.report.md](Phase1_migration.report.md). Phase 1 is complete within the user-agreed scope; the four extended checks are explicitly excluded. [Phase 2 implementation report](Phase2_migration.report.md) records the dispatcher interop pilot, passing automated checks and both-app runnable smoke. Its user manual acceptance passed (6/6 journeys); Phase 2 complete; Phase 3 has not started.
 
 Create Phase1_migration.report.md through Phase8_migration.report.md as the corresponding phase executes. If phases are revised, keep historical identifiers and explain the change. Discovery receives its own report.
 

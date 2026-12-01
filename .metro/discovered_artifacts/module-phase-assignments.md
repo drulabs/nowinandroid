@@ -48,6 +48,12 @@
 - Phase 5: six feature modules + app creator map + core:navigation Class/KClass lookup/test changes + sync factories. Module owner remains Phase 5 even when root wiring was done in Phase 3.
 - Phase 6: app and Catalog dependency guard baselines, all direct/inherited convention consumers, root plugin classpath, catalog declarations. Keep Firebase Performance and required transitives. Catalog depends on core:ui → core:analytics; no direct DI convention is needed for Catalog itself.
 - Verification-only feature APIs may have transitive data/domain dependencies; no need to apply Metro merely because a dependency uses it. Graph/annotation-declaring compilations require the plugin; plain consumers do not necessarily do so.
-- Included-build plugin source compiles for JVM 17, while the current Gradle daemon runs JDK 21. Metro plugin is on build logic's compile classpath; do not apply Metro to Gradle service-injection classes.
+- Included-build plugin source compiles for JVM 17, while the current Gradle daemon runs JDK 21. Phase 2 corrected the proposed compile-classpath route: root apply-false supplies Metro at runtime; the convention references only its plugin ID. Do not apply Metro to Gradle service-injection classes.
 
 Baseline commands and per-phase checks: verification-strategy.md. All phase boundaries must leave both applications runnable. This assignment is the discovered execution route; implementation results may refine it with recorded reasons.
+
+## Phase 2 update
+
+Build logic and core:common dispatcher pilot implemented. Common keeps Dagger processors for existing roots; Metro owns only the new graph. Shared native conversion remains Phase 4, root conversion Phase 3. Both apps build and run; user manual acceptance passed (6/6 journeys); Phase 2 complete.
+
+See [Phase 2 report](../reports/Phase2_migration.report.md) for commands, evidence and remaining acceptance.

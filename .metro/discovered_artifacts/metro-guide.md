@@ -28,9 +28,13 @@ The current JDK meets the selected plugin's JVM target. Tagged docs support the 
 
 **This is a source/documentation compatibility decision, not a compiled Metro/AGP compatibility claim.** Upstream uses a different AGP version. Phase 2 must first resolve the plugin and compile the common JVM pilot plus Android consumers/tests on the unchanged toolchain. Stop on incompatibility; do not upgrade Kotlin/AGP silently or disable checks.
 
-Use the same version for plugin/compiler/runtime. Add dev.zacsweers.metro:gradle-plugin to convention build's compile classpath and the plugin alias at the root; apply the convention only to relevant modules. Keep handwritten assisted factories and intrinsic graph creation calls; no IDE registry changes or optional feature adoption required.
+Use the same version for plugin/compiler/runtime. Phase 2 correction: use the plugin alias apply-false at the root and a plugin-ID-only convention. A direct Metro plugin compile dependency fails Java-21 versus Java-17 variant selection in the convention build. Apply the convention only to relevant modules. Keep handwritten assisted factories and intrinsic graph creation calls; no IDE registry changes or optional feature adoption required.
 
 Tagged interop/adoption documentation URLs and guessed standalone InteropHandler source paths were unavailable through browsing; the actual nested implementation in MetroPluginExtension was successfully inspected. Native graphs/containers and interop flags have tagged evidence; actual cross-module behavior is the Phase 2 pilot gate. A terminal source-fetch attempt did not return evidence and was abandoned; no local source was changed.
+
+## Phase 2 compiled evidence
+
+The common JVM main/test pilot compiled on the unchanged compiler/toolchain; Dagger roots and Metro coexist without competing ownership. App demo/prod and Catalog builds and both-app runtime smoke passed. Native Android Metro roots remain a Phase 3 gate. See [Phase 2 report](../reports/Phase2_migration.report.md); user manual acceptance passed (6/6 journeys); Phase 2 complete.
 
 ## Chosen route
 

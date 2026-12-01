@@ -43,3 +43,9 @@ Historical ForYou failures, ignored navigation test and prior Android 17 test-in
 ## Phase 1 acceptance and exclusions
 
 The user explicitly directed: “NO live messaging, NO backend retry, NO full process-death, and NO performance checks.” The six standard journeys in verification-strategy.md remain the manual scope for subsequent phases. Phase 1 is complete within this scope; excluded behavior remains unverified. The user also instructed not to start the next phase. No Phase 2 work or skill creation started.
+
+## Phase 2 update
+
+The user subsequently authorized Phase 2 from committed HEAD 57f59137ce8f60df2b002d57a85b72b93b889d39. The dispatcher pilot now exercises actual Metro Dagger interop without a second scoped service graph. Common tests, app demo/prod and Catalog builds, app unit tests, plugin validation, formatting and both guards passed. Both apps passed API 37 runtime smoke. Initial Java variant failure was corrected with root apply-false/plugin-ID-only convention; D8 OOM was resolved by command-only --max-workers=1 --no-parallel, without changing project memory settings. Interop runtime version selections are T08. The user reported all six manual journeys PASS, with no noticeable change, lag, jank or crashes. Phase 2 complete; no Phase 3 or skill work. These are qualitative user observations, not performance measurements.
+
+See [Phase 2 report](../reports/Phase2_migration.report.md) for commands, evidence and remaining acceptance.

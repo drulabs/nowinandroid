@@ -1,15 +1,15 @@
-# Temporary solution register — Phase 1
+# Temporary solution register — Phase 2
 
-No migration adapter is implemented yet. Both apps must remain runnable after every phase; see verification-strategy.md.
+Phase 2 is complete; starting HEAD 57f59137ce8f60df2b002d57a85b72b93b889d39. Metro build wiring, dispatcher interop and automated checks passed; both apps passed runnable smoke. User manual acceptance passed: 6/6 journeys, no failures or skips. Both apps must remain runnable after every phase; see verification-strategy.md.
 
 | ID | Planned sites / mechanism | Reason and lifetime rule | Owner / removal condition | Status |
 |---|---|---|---|---|
-| T01 | Metro convention includeDagger; automatic interop-dagger | Annotation/runtime compatibility; no independent singleton owner | Phase 6: last app foreign annotation/type/generated consumer gone; no Metro interop config/artifact | Planned |
-| T02 | DaggerConventionPlugin; module KSP and test processor inputs | Only compilations still requiring Dagger-generated factories/roots | Phase 3–6: exact last consumer removed; native compilation passes | Planned |
-| T03 | Existing Module/facade binding containers and graph composition | Keep explicit assembly across module boundaries | Phase 4/5: native containers replace every legacy include | Planned |
-| T04 | App DI javax qualifiers/scopes/providers; four dagger.Lazy type sites | Preserve qualifiers, graph caching and deferred initialization | Phase 4/5: native consumers and graph scope checks pass | Planned |
+| T01 | Metro convention includeDagger; automatic interop-dagger | Annotation/runtime compatibility; no independent singleton owner | Phase 6: last app foreign annotation/type/generated consumer gone; no Metro interop config/artifact | Active |
+| T02 | DaggerConventionPlugin; module KSP and test processor inputs | Only compilations still requiring Dagger-generated factories/roots | Phase 3–6: exact last consumer removed; native compilation passes | Active |
+| T03 | Existing Module/facade binding containers and graph composition | Keep explicit assembly across module boundaries | Phase 4/5: native containers replace every legacy include | Active |
+| T04 | App DI javax qualifiers/scopes/providers; four dagger.Lazy type sites | Preserve qualifiers, graph caching and deferred initialization | Phase 4/5: native consumers and graph scope checks pass | Active |
 | T05 | Optional Class/KClass interop flag at root compilation | Existing seven ClassKey entries use Class keys | Phase 5: native map producers/consumer/tests agree | Conditional |
-| T06 | core:common dispatcher legacy module + Metro graph + public Dagger-facing DispatchersModule adapter | Phase 2 real-path pilot; only static dispatcher values, no scoped service duplication | Phase 3/4: root includes native dispatcher providers, delete forwarding adapter/standalone pilot graph | Planned pilot |
+| T06 | core:common dispatcher legacy module + Metro graph + public Dagger-facing DispatchersModule adapter | Phase 2 real-path pilot; only static dispatcher values, no scoped service duplication | Phase 3/4: root includes native dispatcher providers, delete forwarding adapter/standalone pilot graph | Active |
 | T07 | Any additional root/test/source-set adapter | Add only when needed; log exact site and graph ownership | Named owner phase and consumer-based removal condition required | Reserved; not active |
 
 For each introduced entry add exact file/declaration, phase/commit, mechanism, scope owners, alternatives, runtime smoke evidence, blockers, deletion test and final status. Planned → active → removed/native replacement. Report every carried entry after each phase. Never close solely because a phase ended.
@@ -19,3 +19,17 @@ For each introduced entry add exact file/declaration, phase/commit, mechanism, s
 E01: Firebase Performance 21.0.3 remains unchanged, including Dagger/Javax/Jakarta dependencies it requires. The user explicitly confirmed this. Remove project-owned Dagger DI/compilers/interop while preserving required third-party transitives. E01 is a permanent accepted dependency boundary, not migration debt to remove later. Do not investigate replacement SDKs or exclude dependencies to achieve a zero-artifact claim.
 
 E02: RootPlugin/Badging javax injection is Gradle service injection, not application DI. Keep it and classify it in the final audit.
+
+## Phase 2 active implementation record
+
+- T01: core/common/build.gradle.kts enables includeDagger via MetroPluginExtension; root plugin alias and MetroConventionPlugin load Metro 1.6.0. Remove interop after last foreign consumer in Phase 6.
+- T02: existing Dagger convention/main/test processors remain authoritative for all existing components, including common test roots. Metro generates only the new dispatcher pilot graph; no competing component generation.
+- T03/T04: LegacyDispatchersModule retains dagger.Module/Provides and existing javax Dispatcher qualifier. Scope-free IO/Default values only; no app singleton duplication. Native replacement in Phase 4.
+- T06: DispatchersModule forwards to MetroDispatchersGraph, which consumes only LegacyDispatchersModule. Delete forwarding adapter/legacy module/standalone graph in Phase 3/4 after native graph assembly. CommonGraphTest passed boundary identity and existing graph-local scope checks.
+- Build integration correction: Metro 1.6.0 plugin artifacts target Java 21 and cannot be placed on convention compileClasspath targeting Java 17. The convention references only the plugin ID; root apply-false plugin classpath supplies it at runtime. No Java/Kotlin target change or compatibility suppression. Initial compile failure retained in Phase 2 report.
+
+Both apps passed API 37 startup/core interaction smoke. See [Phase 2 report](../reports/Phase2_migration.report.md) for exact files, tests, dependency reports and runtime evidence. User manual acceptance passed: 6/6 journeys, no failures or skips. Phase 2 complete.
+
+## T08 — interop-selected runtime versions
+
+Active in Phase 2: Metro interop 1.6.0 selects Dagger runtime 2.60.1 and Kotlin stdlib/common 2.4.20. Declared Dagger compiler 2.59 and Kotlin compiler 2.3.0 remain unchanged. App prodReleaseRuntimeClasspath guard records the reviewed changes; Catalog guard remains unchanged. No forced versions/exclusions. Phase 6 owns re-audit when interop is removed: retire this selection as migration debt, distinguish remaining SDK-required Dagger paths, and review actual resolved guards. E01 Firebase Performance 21.0.3 remains unchanged.
