@@ -1,5 +1,9 @@
 # Module phase assignments — Phase 1
 
+## Phase 6 — complete within the agreed scope
+
+Authorized on 2026-12-03 from clean HEAD 7fe4a7caf2d5e96248ae5661eb33ca95fa9a6ab3. Unused Dagger convention/registration/catalog aliases removed; README/AGENTS DI metadata reconciled. Fresh metadata audit covers 628 compile/runtime/processor classpaths, including the convention build. No Dagger compiler/Hilt/Metro interop match; app SDK-owned Dagger runtime remains, Room KSP and Gradle javax service injection remain. The known app prod Android-test futures limitation persists. Normal builds, app/navigation tests, both guards/formatting, selected real-device recreation/delegated sync and fresh both-app runnable smoke passed. Common tests were up-to-date, not freshly executed. All temporary DI entries are closed with removal/native or never-activated evidence. The user explicitly reported all six Phase 6 manual journeys PASS: 6 passed, 0 failed, 0 pending, 0 skipped. Phase 6 is complete within the agreed scope. Results are specific to Phase 6; Phase 5 acceptance is not inherited. Historical ForYou failures and excluded checks retain their status. Phase 7 and skill creation are not started. See [Phase 6 report](../reports/Phase6_migration.report.md). Earlier phase entries below are historical.
+
 ## Phase 5 — complete within the agreed scope
 
 Actual Phase 5 owners: six feature implementation modules (bookmarks, foryou, interests, search, settings, topic), app and sync:work. Integration: core:navigation factory/tests, Interests list/detail test map literals and build-logic AndroidFeatureImplConventionPlugin. Feature convention now supplies Metro; app/sync no longer apply Dagger or enable interop. Catalog remains a downstream runnable/guard check. No reassignment of Phase 6's unused convention/registration/catalog deletion, included-build audit or final dependency review; no toolchain/storage/navigation redesign.

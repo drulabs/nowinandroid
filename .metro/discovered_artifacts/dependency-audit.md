@@ -1,4 +1,8 @@
-# Dependency audit — Phase 1
+# Dependency audit — Phase 6
+
+## Phase 6 fresh audit
+
+[Full scope and results](phase6-classpath-audit.md): 624 classpaths across all 34 main modules plus four convention classpaths, 628 total. No Dagger compiler, Hilt or Metro interop coordinate in inspected metadata. Eight Room KSP classpaths retain compiler 2.8.3; convention compile/runtime/test classpaths have no matching DI artifact. App runtime configurations retain Dagger 2.43.2 through SDK dependencies; shell-181 fresh dependencyInsight confirms firebase-perf:21.0.3 → dagger:2.43.2. No version/exclusion/forced constraint changes. The only unresolved metadata is the known app prodDebugAndroidTestRuntimeClasspath futures constraint conflict; do not claim absence within unresolved branches. This is metadata inspection, not APK bytecode analysis. Normal demo/prod/Catalog builds, app/navigation tests, both guards/formatting, selected real-device recreation/delegated sync and fresh both-app runnable smoke passed. Common test task was up-to-date. Guard baselines unchanged. All temporary DI entries are closed; The user explicitly reported all six Phase 6 manual journeys PASS: 6 passed, 0 failed, 0 pending, 0 skipped. Phase 6 is complete within the agreed scope. Results are specific to Phase 6; Phase 5 acceptance is not inherited. Earlier phase entries below are historical.
 
 ## Phase 5 — complete within the agreed scope
 

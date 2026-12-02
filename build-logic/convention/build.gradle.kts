@@ -95,10 +95,6 @@ gradlePlugin {
             id = libs.plugins.nowinandroid.android.test.get().pluginId
             implementationClass = "AndroidTestConventionPlugin"
         }
-        register("dagger") {
-            id = libs.plugins.nowinandroid.dagger.get().pluginId
-            implementationClass = "DaggerConventionPlugin"
-        }
         register("metro") {
             id = libs.plugins.nowinandroid.metro.get().pluginId
             implementationClass = "MetroConventionPlugin"
