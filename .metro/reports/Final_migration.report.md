@@ -2,7 +2,7 @@
 
 ## Completion status and scope
 
-**Code migration accepted — Phase 7 complete within the agreed scope.** The user explicitly passed all six final journeys (6 passed, 0 failed, 0 pending, 0 skipped), without inheriting Phase 6 acceptance. The final automated matrix retains three historical ForYou screenshot failures and is not fully green; exclusions and audit limitations remain intact. Phase 8/reusable skill work has not started and requires separate explicit user authorization.
+**Code migration accepted — Phase 7 complete within the agreed scope.** The user explicitly passed all six final journeys (6 passed, 0 failed, 0 pending, 0 skipped), without inheriting Phase 6 acceptance. The final automated matrix retains three historical ForYou screenshot failures and is not fully green; exclusions and audit limitations remain intact. Phase 8 was subsequently explicitly authorized and completed as documentation-only work; see the reusable skill addendum below.
 
 Final verification checkout: experiment/metro, clean starting HEAD **ad47764a15f2ab5887ebed89f6c8197719dd3093**, 2026-12-03. Planning began 2026-12-01; implementation/acceptance history spans 2026-12-01–03. Metro **1.6.0**, Kotlin compiler **2.3.0**, AGP **9.3.2**, KSP **2.3.4**; existing Gradle/JDK targets retained.
 
@@ -111,7 +111,7 @@ These results are specific to Phase 7; Phase 6 acceptance is not inherited. Only
 
 Manual acceptance completes the agreed behavioral gate alongside the recorded automated/device/runnable evidence. It does not resolve the three historical ForYou screenshot failures, the prod Android-test futures constraint conflict, ignored/navigation-input limits or unresolved metadata branches, and does not change test freshness or temporary-register closure evidence. Phase 6's non-reproducible launch-lag observation remains historical with cause unconfirmed; it is not a Phase 7 observation or performance result.
 
-**Phase 7 and the code migration are complete within the agreed scope. Phase 8 is not started and requires explicit user authorization.** No build, device or performance checks were rerun for this documentation update.
+**Phase 7 and the code migration are complete within the agreed scope.** Phase 8 was subsequently explicitly authorized and completed; its addendum preserves these original application-check results. No build, device or performance checks were rerun for this documentation update.
 
 ## Remaining concerns and acceptance
 
@@ -119,8 +119,12 @@ Manual acceptance completes the agreed behavioral gate alongside the recorded au
 - Existing prod Android-test futures constraint conflict and ignored navigation/API 37 Compose-input reflection limitation remain unclaimed/unfixed. Selected non-Compose-input device tests do not prove broad instrumentation compatibility.
 - Phase 6 user observed one minor fresh-launch lag, not reproducible, considered isolated/unrelated to DI. Cause/emulator involvement/DI relationship are unconfirmed; no performance measurement.
 - Generated/build outputs are AI-excluded. No XML count/bytecode absence claim or storage-clear workaround.
-- Code removal, technical verification within the documented limits and **6/6 explicit Phase 7 manual passes** justify code-migration completion within the agreed scope. Historical failures and excluded/unverified behavior remain as recorded; skill creation remains a separate unstarted Phase 8.
+- Code removal, technical verification within the documented limits and **6/6 explicit Phase 7 manual passes** justify code-migration completion within the agreed scope. Historical failures and excluded/unverified behavior remain as recorded; skill creation was subsequently completed as a separate authorized Phase 8, documented below.
 
-## Reusable skill addendum — deferred
+## Reusable skill addendum — Phase 8 complete
 
-Phase 7 is accepted. Create skills/dagger-to-metro-migration only after separate explicit user authorization for Phase 8, using actual migration lessons and applicable authoring instructions then. No skill-creator workflow or skill creation has started. The future addendum must link the skill and its validation without rewriting earlier application-check dates/results.
+Explicitly authorized 2026-12-03 from clean HEAD `ec0204ea948b288d27def2a49c327fe31196b681`, after Phase 7 acceptance/commit/push. Created [dagger-to-metro-migration](../skills/dagger-to-metro-migration/SKILL.md): portable workflow, two references and four adaptable templates. No repository-specific paths, versions, module identities, exceptions or fixed phase count are embedded.
+
+The skill-creator structural validator passed with its missing PyYAML dependency supplied under `/private/tmp`; all bundled relative links and the generic-content check passed. Local scenario review covered authorization, graph ownership, deferred/assisted creation, retained dependencies and honest verification. This is not independent agent testing or a trial migration. See [Phase 8 report](Phase8_migration.report.md) for evidence and limits.
+
+Only migration documentation/skill files changed. Phase 7 runnable evidence and Phase 6 audit/temporary closure are carried from unchanged application/build inputs, not rerun. No new manual app passes, performance result or dependency audit is claimed. All historical failures, unresolved audit branches and exclusions above remain unchanged. Phase 8 is complete; the skill was not installed globally and no commit/push was performed.
