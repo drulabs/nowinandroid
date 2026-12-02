@@ -28,7 +28,6 @@ extensions.configure<MetroPluginExtension> {
 
 dependencies {
     implementation(libs.kotlinx.coroutines.core)
-    kspTest(libs.dagger.compiler)
     testImplementation(libs.kotlinx.coroutines.test)
     testImplementation(libs.turbine)
 }

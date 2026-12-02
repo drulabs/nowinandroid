@@ -57,3 +57,9 @@ Baseline commands and per-phase checks: verification-strategy.md. All phase boun
 Build logic and core:common dispatcher pilot implemented. Common keeps Dagger processors for existing roots; Metro owns only the new graph. Shared native conversion remains Phase 4, root conversion Phase 3. Both apps build and run; user manual acceptance passed (6/6 journeys); Phase 2 complete.
 
 See [Phase 2 report](../reports/Phase2_migration.report.md) for commands, evidence and remaining acceptance.
+
+## Phase 3 update
+
+Root cutover spans app, common test roots and sync device-test root. Early integration applies Metro/interop to core:database, core:datastore, core:network, core:analytics, core:datastore-test and core:testing to preserve upstream provider metadata/ownership. Their native binding conversion remains Phase 4. Existing explicit module/fake selections and parent/child contracts are preserved. Class map conversion stays Phase 5; T05 is active until then. Catalog remains a consumer, with runtime guard changes inherited from analytics.
+
+See [Phase 3 report](../reports/Phase3_migration.report.md).

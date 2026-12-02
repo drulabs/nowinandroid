@@ -18,6 +18,5 @@ import dagger.Module
         NotificationsBindingsModule::class,
         AppViewModelsModule::class,
     ],
-    subcomponents = [ActivityComponent::class],
 )
 interface AppInfrastructureModule

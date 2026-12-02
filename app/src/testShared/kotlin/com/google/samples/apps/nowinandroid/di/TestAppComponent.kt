@@ -14,14 +14,15 @@ import com.google.samples.apps.nowinandroid.core.datastore.test.TestDataStoreBin
 import com.google.samples.apps.nowinandroid.core.sync.test.TestSyncBindingsModule
 import com.google.samples.apps.nowinandroid.core.testing.di.TestDispatcherBindingsModule
 import com.google.samples.apps.nowinandroid.sync.di.SyncWorkerModule
-import dagger.BindsInstance
-import dagger.Component
+import dev.zacsweers.metro.DependencyGraph
+import dev.zacsweers.metro.Provides
 import kotlinx.coroutines.CoroutineScope
 import javax.inject.Singleton
 
 @Singleton
-@Component(
-    modules = [
+@DependencyGraph(
+    Singleton::class,
+    bindingContainers = [
         AppInfrastructureModule::class,
         TestDataBindingsModule::class,
         TestDataStoreBindingsModule::class,
@@ -40,8 +41,8 @@ interface TestAppComponent : ApplicationGraph {
 
     @ApplicationScope fun applicationScope(): CoroutineScope
 
-    @Component.Factory
+    @DependencyGraph.Factory
     interface Factory {
-        fun create(@BindsInstance @NiaApplicationContext context: Context): TestAppComponent
+        fun create(@Provides @NiaApplicationContext context: Context): TestAppComponent
     }
 }

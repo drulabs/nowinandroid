@@ -19,9 +19,10 @@ package com.google.samples.apps.nowinandroid.core.common.network.di
 import com.google.samples.apps.nowinandroid.core.common.network.Dispatcher
 import com.google.samples.apps.nowinandroid.core.common.network.NiaDispatchers.Default
 import com.google.samples.apps.nowinandroid.core.common.network.NiaDispatchers.IO
-import dagger.BindsInstance
-import dagger.Component
+import dev.zacsweers.metro.DependencyGraph
+import dev.zacsweers.metro.Provides
 import dev.zacsweers.metro.createGraph
+import dev.zacsweers.metro.createGraphFactory
 import kotlinx.coroutines.CoroutineDispatcher
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
@@ -43,8 +44,8 @@ class CommonGraphTest {
 
     @Test
     fun productionGraphs_shareDispatcherValuesButIsolateApplicationScopes() {
-        val first = DaggerProductionCommonComponent.create()
-        val second = DaggerProductionCommonComponent.create()
+        val first = createGraph<ProductionCommonComponent>()
+        val second = createGraph<ProductionCommonComponent>()
         val firstScope = first.applicationScope()
         val secondScope = second.applicationScope()
         try {
@@ -60,7 +61,7 @@ class CommonGraphTest {
 
     @Test
     fun productionGraph_providesQualifiedDispatchersAndApplicationScope() {
-        val graph = DaggerProductionCommonComponent.create()
+        val graph = createGraph<ProductionCommonComponent>()
         val scope = graph.applicationScope()
         try {
             assertSame(Dispatchers.IO, graph.ioDispatcher())
@@ -75,8 +76,8 @@ class CommonGraphTest {
     @Test
     fun testGraph_replacesDispatcherAndIsolatesApplicationScopes() {
         val dispatcher = StandardTestDispatcher()
-        val first = DaggerTestCommonComponent.factory().create(dispatcher)
-        val second = DaggerTestCommonComponent.factory().create(dispatcher)
+        val first = createGraphFactory<TestCommonComponent.Factory>().create(dispatcher)
+        val second = createGraphFactory<TestCommonComponent.Factory>().create(dispatcher)
         val firstScope = first.applicationScope()
         val secondScope = second.applicationScope()
         try {
@@ -91,7 +92,7 @@ class CommonGraphTest {
 }
 
 @Singleton
-@Component(modules = [DispatchersModule::class, CoroutineScopesModule::class])
+@DependencyGraph(Singleton::class, bindingContainers = [DispatchersModule::class, CoroutineScopesModule::class])
 internal interface ProductionCommonComponent {
     @Dispatcher(IO)
     fun ioDispatcher(): CoroutineDispatcher
@@ -104,15 +105,15 @@ internal interface ProductionCommonComponent {
 }
 
 @Singleton
-@Component(modules = [CoroutineScopesModule::class])
+@DependencyGraph(Singleton::class, bindingContainers = [CoroutineScopesModule::class])
 internal interface TestCommonComponent {
     @ApplicationScope
     fun applicationScope(): CoroutineScope
 
-    @Component.Factory
+    @DependencyGraph.Factory
     interface Factory {
         fun create(
-            @BindsInstance @Dispatcher(Default) dispatcher: CoroutineDispatcher,
+            @Provides @Dispatcher(Default) dispatcher: CoroutineDispatcher,
         ): TestCommonComponent
     }
 }

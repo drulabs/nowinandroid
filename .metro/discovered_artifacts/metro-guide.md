@@ -39,3 +39,11 @@ The common JVM main/test pilot compiled on the unchanged compiler/toolchain; Dag
 ## Chosen route
 
 Use explicit binding-container composition, graph-owned lifetime annotations and existing AndroidX factory contracts. Avoid adding aggregation/dynamic-graph/MetroX APIs merely for migration. Preserve Kotlin 2.3.0, AGP 9.3.2, KSP/Room, navigation, storage and Firebase versions.
+
+## Phase 3 update
+
+Native graph roots use existing javax Singleton/ActivityScope through interop, explicit bindingContainers, Provides factory inputs and GraphExtension.Factory accessors. All six root/child declarations are cut over together. Initial Dagger factory lookup and Provider<Context> code-generation errors were resolved by processing upstream Database/DataStore/Network modules with Metro. Test storage sharing required Metro processing of datastore-test; analytics/testing also process provider metadata. Do not use an unqualified Context alias or broaden provider visibility to hide this issue. No Kotlin/AGP/JDK change.
+
+[Tagged graph API](https://github.com/ZacSweers/metro/blob/1.6.0/docs/dependency-graphs.md), [interop](https://zacsweers.github.io/metro/latest/interop/) and [compiler factory qualifier handling](https://github.com/ZacSweers/metro/blob/1.6.0/compiler/src/main/kotlin/dev/zacsweers/metro/compiler/ir/IrMetroFactory.kt) informed the investigation. The precise compiler defect is not proven by a standalone upstream reproducer; report observed failures and passing integration rather than claiming an upstream fix.
+
+See [Phase 3 report](../reports/Phase3_migration.report.md).

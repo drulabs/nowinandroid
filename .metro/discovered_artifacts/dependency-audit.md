@@ -66,3 +66,11 @@ Remove direct app DI declarations/aliases/compiler options/conventions/generated
 Phase 2: common runtime resolves Metro runtime/runtime-jvm, interop-dagger, interop-javax and interop-jakarta 1.6.0; interop selects Dagger runtime 2.60.1 and Kotlin stdlib/common 2.4.20. Declared compilers remain Dagger 2.59/Kotlin 2.3.0; no toolchain changes or forced overrides. App guard reviewed/updated; Catalog actual guard unchanged. T08 tracks re-audit at interop removal. Both guards passed. Firebase 21.0.3 unchanged.
 
 See [Phase 2 report](../reports/Phase2_migration.report.md) for commands, evidence and remaining acceptance.
+
+## Phase 3 update
+
+Metro/interop added to app, sync:work, core:database, core:datastore, core:network, core:analytics, core:datastore-test and core:testing; main Dagger convention still processes legacy factories. Explicit test compiler declarations removed from common/app/sync were redundant: shell-104 confirms Dagger compiler 2.59 still inherited in kspTestKotlinProcessorClasspath, kspDemoDebugUnitTestKotlinProcessorClasspath and kspDemoDebugAndroidTestKotlinProcessorClasspath respectively. All reports fully read with no FAILED dependencies; T02 stays active. Room processing remains.
+
+Catalog release guard now gains Metro runtime/runtime-jvm and interop-dagger/javax/jakarta 1.6.0 through analytics; runtime Dagger 2.59 → 2.60.1 and stdlib/common 2.3.0 → 2.4.20. App guard unchanged from Phase 2. Both guards passed (shell-91). No source/compiler/toolchain/Firebase version changes or forced overrides. E01 and T08 remain in effect.
+
+See [Phase 3 report](../reports/Phase3_migration.report.md).

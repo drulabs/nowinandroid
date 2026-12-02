@@ -76,3 +76,11 @@ Scope confirmed by the user after Phase 1 discovery: use the six journeys above 
 Common pilot tests, app demo/prod and Catalog builds, app unit tests, plugin validation, both dependency guards and root formatting passed. Both apps installed/launched and responded to core interaction on API 37 without clearing data. The user reported all six journeys PASS: 0 failed, 0 pending, 0 skipped. Phase 2 acceptance is complete. Qualitative observations of no lag/jank are not performance checks. Prod runtime, excluded checks and unchanged historical instrumentation limitations are not claimed verified.
 
 See [Phase 2 report](../reports/Phase2_migration.report.md) for commands, evidence and remaining acceptance.
+
+## Phase 3 update
+
+Both app flavors and Catalog built; common/navigation/storage/app local checks and screenshots passed. Both demo device-test APKs and prod local test graph compile passed. Final app tests/test APK, both guards and root formatting passed in shell-91. Real Android Activity recreation (1 test, shell-93) and delegated SyncWorker completion (1 test, shell-94) passed on API 37. Full-Activity Robolectric recreation stalled and was moved to real-device instrumentation; no local recreation pass claimed.
+
+Both apps passed Phase 3 deployment/core interaction without clearing storage: demo feed/followed topics/Saved content and Catalog chip toggle. Catalog interaction completed on 2026-12-02 after tool-limit interruption; its expired deployment session metadata is disclosed. The user explicitly reported all six Phase 3 journeys PASS on 2026-12-02: 0 failed, 0 pending, 0 skipped. Manual acceptance PASSED; Phase 3 complete within the agreed scope. Forced backend retry remains explicitly excluded. No broader navigation-instrumentation/input compatibility, prod backend, excluded behavior or screenshot-baseline update claimed.
+
+See [Phase 3 report](../reports/Phase3_migration.report.md).

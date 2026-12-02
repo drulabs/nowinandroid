@@ -13,9 +13,17 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
+import dev.zacsweers.metro.gradle.MetroPluginExtension
+
 plugins {
     alias(libs.plugins.nowinandroid.android.library)
     alias(libs.plugins.nowinandroid.dagger)
+    alias(libs.plugins.nowinandroid.metro)
+}
+
+// T01: retain explicit foreign provider scope/qualifier metadata during root cutover.
+extensions.configure<MetroPluginExtension> {
+    interop { includeDagger() }
 }
 
 android {

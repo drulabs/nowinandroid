@@ -1040,3 +1040,11 @@ Phase 1 IDs/counts above are preserved as the baseline. New files:
 | D090 | core/common/src/main/kotlin/com/google/samples/apps/nowinandroid/core/common/network/di/LegacyDispatchersModule.kt | T03/T06 legacy Dagger providers; native replacement Phase 4 |
 
 Existing DispatchersModule now forwards into the Metro pilot; CommonGraphTest adds direct Metro qualifier and Dagger graph scope-isolation checks. Existing roots/factories remain Dagger-owned. Build integration and resolved runtime deltas are in the dependency audit and [Phase 2 report](../reports/Phase2_migration.report.md).
+
+## Phase 3 update
+
+Existing IDs retained; no new production Kotlin files. AppComponent, ActivityComponent, TestAppComponent, ProductionCommonComponent, TestCommonComponent and TestSyncComponent now use DependencyGraph/GraphExtension factories. NiaApplication, TestNiaApplication, AppGraphTest, CommonGraphTest and SyncWorkerTest use createGraph/createGraphFactory. AppInfrastructureModule no longer declares a Dagger subcomponent. Source audit finds no Component/Subcomponent declarations or generated Dagger bootstrap calls. DaggerConventionPlugin remains intentionally.
+
+Metro/interop is newly applied to app, sync:work, core:database, core:datastore, core:network, core:analytics, core:datastore-test and core:testing. Legacy providers/constructors/assisted types remain foreign; plugin application is not native annotation conversion. No T09 JVM-name bridge remains. AppGraphTest adds real Activity child construction. New D091: app/src/androidTest/kotlin/com/google/samples/apps/nowinandroid/di/ActivityGraphTest.kt verifies real Activity recreation retains the application graph and ViewModelStore. The full-Activity Robolectric recreation attempt stalled and was moved to instrumentation; it is not claimed as a local pass.
+
+See [Phase 3 report](../reports/Phase3_migration.report.md).

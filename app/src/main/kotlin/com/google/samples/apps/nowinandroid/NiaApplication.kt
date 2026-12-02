@@ -24,16 +24,16 @@ import coil.ImageLoader
 import coil.ImageLoaderFactory
 import com.google.samples.apps.nowinandroid.di.AppComponent
 import com.google.samples.apps.nowinandroid.di.ApplicationGraphOwner
-import com.google.samples.apps.nowinandroid.di.DaggerAppComponent
 import com.google.samples.apps.nowinandroid.sync.initializers.Sync
 import com.google.samples.apps.nowinandroid.util.ProfileVerifierLogger
+import dev.zacsweers.metro.createGraphFactory
 import javax.inject.Inject
 
 /**
  * [Application] class for NiA
  */
 class NiaApplication : Application(), ImageLoaderFactory, ApplicationGraphOwner {
-    override val appGraph: AppComponent by lazy { DaggerAppComponent.factory().create(this) }
+    override val appGraph: AppComponent by lazy { createGraphFactory<AppComponent.Factory>().create(this) }
 
     @Inject
     lateinit var imageLoader: dagger.Lazy<ImageLoader>

@@ -23,6 +23,7 @@ import androidx.work.WorkInfo
 import androidx.work.WorkManager
 import androidx.work.testing.SynchronousExecutor
 import androidx.work.testing.WorkManagerTestInitHelper
+import dev.zacsweers.metro.createGraphFactory
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.runBlocking
 import kotlinx.coroutines.withTimeout
@@ -37,7 +38,7 @@ class SyncWorkerTest {
     @Before
     fun setup() {
         val application = context.applicationContext as SyncTestApplication
-        application.syncGraph = DaggerTestSyncComponent.factory().create(application)
+        application.syncGraph = createGraphFactory<TestSyncComponent.Factory>().create(application)
         val config = Configuration.Builder()
             .setMinimumLoggingLevel(Log.DEBUG)
             .setExecutor(SynchronousExecutor())
