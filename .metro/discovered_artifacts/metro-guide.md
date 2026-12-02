@@ -1,5 +1,12 @@
 # Metro guide — Phase 1 selection
 
+## Phase 5 — complete within the agreed scope
+
+Native feature/framework route: BindingContainer + Provides/IntoMap/ClassKey; Map<KClass<*>, NiaViewModelCreator> consumed with modelClass.kotlin at the AndroidX factory boundary. Ordinary ViewModels use deferred () -> ViewModel provider parameters invoked only within creator callbacks. Existing assisted factory interfaces retain exact constructor/factory parameter names with native Assisted/AssistedInject/AssistedFactory; no optional generated-factory feature enabled. Framework properties use native Inject; image loader/JankStats use Kotlin Lazy.value. ActivityScope is a lifetime marker used by GraphExtension, with the same child ownership. SyncWorkerModule uses native receiver-based Binds. App/sync includeDagger and map compatibility flags are removed; feature convention applies Metro. Initial compilation/navigation tests passed; later evidence belongs to the Phase 5 report.
+
+Authorized from clean committed HEAD bc878f55d61fdedccd2f0b9bf496d972ea3b5660. Native feature/framework/worker conversion and coordinated KClass creator-map changes are implemented. App demo/prod and Catalog builds, selected tests, both guards and formatting passed; real-device recreation/delegated sync and both-app runnable smoke passed. Three historical ForYou screenshot failures remain failures. The user explicitly reported all six Phase 5 manual journeys PASS: 0 failed, 0 pending, 0 skipped. Phase 5 is complete within the agreed scope; excluded checks and historical screenshot failures remain unverified/failed respectively. Phase 6 deletion/audit and reusable skill creation are not started. See [Phase 5 report](../reports/Phase5_migration.report.md). Earlier phase descriptions below are historical.
+
+
 Selected release for implementation: **Metro 1.6.0**, published release reviewed on 2026-12-01. No dependency added during discovery.
 
 Current environment: Kotlin compiler 2.3.0; AGP 9.3.2; KSP 2.3.4; Gradle 9.7.1; Gradle daemon JDK 21.0.1. Gradle's embedded Kotlin is 2.4.0, distinct from the application compiler.

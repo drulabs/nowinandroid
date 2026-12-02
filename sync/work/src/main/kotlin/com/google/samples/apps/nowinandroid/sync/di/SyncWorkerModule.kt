@@ -2,11 +2,11 @@ package com.google.samples.apps.nowinandroid.sync.di
 
 import androidx.work.WorkerFactory
 import com.google.samples.apps.nowinandroid.sync.workers.NiaWorkerFactory
-import dagger.Binds
-import dagger.Module
+import dev.zacsweers.metro.BindingContainer
+import dev.zacsweers.metro.Binds
 
-@Module
+@BindingContainer
 interface SyncWorkerModule {
     @Binds
-    fun workerFactory(factory: NiaWorkerFactory): WorkerFactory
+    fun NiaWorkerFactory.workerFactory(): WorkerFactory
 }

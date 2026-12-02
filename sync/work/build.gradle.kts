@@ -13,18 +13,10 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-import dev.zacsweers.metro.gradle.MetroPluginExtension
-
 plugins {
     alias(libs.plugins.nowinandroid.android.library)
     alias(libs.plugins.nowinandroid.android.library.jacoco)
-    alias(libs.plugins.nowinandroid.dagger)
     alias(libs.plugins.nowinandroid.metro)
-}
-
-// T01: retain foreign bindings until the native conversion in Phases 4/5.
-extensions.configure<MetroPluginExtension> {
-    interop { includeDagger() }
 }
 
 android {

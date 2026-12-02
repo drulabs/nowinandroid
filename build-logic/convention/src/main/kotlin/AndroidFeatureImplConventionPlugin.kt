@@ -27,7 +27,7 @@ class AndroidFeatureImplConventionPlugin : Plugin<Project> {
     override fun apply(target: Project) {
         with(target) {
             apply(plugin = "nowinandroid.android.library")
-            apply(plugin = "nowinandroid.dagger")
+            apply(plugin = "nowinandroid.metro")
 
             extensions.configure<LibraryExtension> {
                 testOptions.animationsDisabled = true

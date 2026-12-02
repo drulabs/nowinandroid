@@ -1,6 +1,11 @@
 # Verification strategy
 
-Status: Phase 1 representative baseline and both-app launch smoke finished. Metro implementation checks have not run. Manual scope is agreed: the six standard journeys below. Live messaging, backend retry, full process-death and performance checks are excluded by explicit user direction.
+## Phase 5 — complete within the agreed scope
+
+Authorized from clean committed HEAD bc878f55d61fdedccd2f0b9bf496d972ea3b5660. Native feature/framework/worker conversion and coordinated KClass creator-map changes are implemented. App demo/prod and Catalog builds, selected tests, both guards and formatting passed; real-device recreation/delegated sync and both-app runnable smoke passed. Three historical ForYou screenshot failures remain failures. The user explicitly reported all six Phase 5 manual journeys PASS: 0 failed, 0 pending, 0 skipped. Phase 5 is complete within the agreed scope; excluded checks and historical screenshot failures remain unverified/failed respectively. Phase 6 deletion/audit and reusable skill creation are not started. See [Phase 5 report](../reports/Phase5_migration.report.md). Earlier phase descriptions below are historical.
+
+
+Historical Phase 1 baseline and current Phase 5 evidence are recorded separately. Metro implementation, selected automated/device checks and both-app runnable smoke have run through Phase 5; all six Phase 5 user journeys explicitly passed (0 failed, 0 pending, 0 skipped); excluded checks and existing automated failures retain their status. Manual scope is agreed: the six standard journeys below. Live messaging, backend retry, full process-death and performance checks are excluded by explicit user direction.
 
 ## Mandatory runnable-app gate after every phase
 

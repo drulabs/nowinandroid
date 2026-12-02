@@ -12,6 +12,7 @@ import androidx.lifecycle.viewmodel.CreationExtras
 import androidx.lifecycle.viewmodel.MutableCreationExtras
 import androidx.lifecycle.viewmodel.compose.LocalViewModelStoreOwner
 import androidx.lifecycle.viewmodel.compose.viewModel
+import kotlin.reflect.KClass
 
 fun interface NiaViewModelCreator {
     fun create(extras: CreationExtras): ViewModel
@@ -21,10 +22,10 @@ fun interface NiaViewModelCreator {
 object NiaViewModelArguments : CreationExtras.Key<Any>
 
 class NiaViewModelFactory(
-    private val creators: Map<Class<*>, NiaViewModelCreator>,
+    private val creators: Map<KClass<*>, NiaViewModelCreator>,
 ) : ViewModelProvider.Factory {
     override fun <T : ViewModel> create(modelClass: Class<T>, extras: CreationExtras): T {
-        val creator = requireNotNull(creators[modelClass]) {
+        val creator = requireNotNull(creators[modelClass.kotlin]) {
             "No ViewModel creator registered for ${modelClass.name}"
         }
         return modelClass.cast(creator.create(extras))!!

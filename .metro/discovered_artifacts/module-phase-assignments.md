@@ -1,5 +1,12 @@
 # Module phase assignments — Phase 1
 
+## Phase 5 — complete within the agreed scope
+
+Actual Phase 5 owners: six feature implementation modules (bookmarks, foryou, interests, search, settings, topic), app and sync:work. Integration: core:navigation factory/tests, Interests list/detail test map literals and build-logic AndroidFeatureImplConventionPlugin. Feature convention now supplies Metro; app/sync no longer apply Dagger or enable interop. Catalog remains a downstream runnable/guard check. No reassignment of Phase 6's unused convention/registration/catalog deletion, included-build audit or final dependency review; no toolchain/storage/navigation redesign.
+
+Authorized from clean committed HEAD bc878f55d61fdedccd2f0b9bf496d972ea3b5660. Native feature/framework/worker conversion and coordinated KClass creator-map changes are implemented. App demo/prod and Catalog builds, selected tests, both guards and formatting passed; real-device recreation/delegated sync and both-app runnable smoke passed. Three historical ForYou screenshot failures remain failures. The user explicitly reported all six Phase 5 manual journeys PASS: 0 failed, 0 pending, 0 skipped. Phase 5 is complete within the agreed scope; excluded checks and historical screenshot failures remain unverified/failed respectively. Phase 6 deletion/audit and reusable skill creation are not started. See [Phase 5 report](../reports/Phase5_migration.report.md). Earlier phase descriptions below are historical.
+
+
 34 main Gradle modules plus :build-logic:convention = 35. All 38 Gradle scripts (including settings and root) were read. Every module participates in discovery and final verification. One primary phase per row; cross-phase integration is explicitly listed. Counts below refer to the 87 matching Kotlin files, not entire module source counts.
 
 | Module | Primary phase | DI integration / work | Direct project edges from build script |

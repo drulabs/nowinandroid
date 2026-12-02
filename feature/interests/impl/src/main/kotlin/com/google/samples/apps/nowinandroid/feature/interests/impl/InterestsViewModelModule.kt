@@ -4,12 +4,12 @@ import androidx.lifecycle.createSavedStateHandle
 import com.google.samples.apps.nowinandroid.core.navigation.NiaViewModelArguments
 import com.google.samples.apps.nowinandroid.core.navigation.NiaViewModelCreator
 import com.google.samples.apps.nowinandroid.feature.interests.api.navigation.InterestsNavKey
-import dagger.Module
-import dagger.Provides
-import dagger.multibindings.ClassKey
-import dagger.multibindings.IntoMap
+import dev.zacsweers.metro.BindingContainer
+import dev.zacsweers.metro.ClassKey
+import dev.zacsweers.metro.IntoMap
+import dev.zacsweers.metro.Provides
 
-@Module
+@BindingContainer
 object InterestsViewModelModule {
     @Provides
     @IntoMap

@@ -1,5 +1,12 @@
 # Dependency audit — Phase 1
 
+## Phase 5 — complete within the agreed scope
+
+App/sync interop blocks and active Dagger convention applications, including feature convention inheritance, are removed with native source conversion. Reviewed app prodReleaseRuntimeClasspath guard delta: remove interop-dagger/interop-jakarta/interop-javax 1.6.0 and jakarta.inject-api 2.0.1; stdlib/common 2.4.20 → 2.3.0; Dagger runtime 2.60.1 → 2.43.2. Native Metro runtime/runtime-jvm 1.6.0 and javax.inject:1 remain. shell-142 dependencyInsight confirms the retained Dagger path is firebase-perf:21.0.3 → dagger:2.43.2, matching E01. Firebase versions/exclusions/constraints are unchanged. Catalog guard has no delta. Unused Dagger convention/registration/catalog aliases remain Phase 6; no claim of completed comprehensive processor/included-build audit.
+
+Authorized from clean committed HEAD bc878f55d61fdedccd2f0b9bf496d972ea3b5660. Native feature/framework/worker conversion and coordinated KClass creator-map changes are implemented. App demo/prod and Catalog builds, selected tests, both guards and formatting passed; real-device recreation/delegated sync and both-app runnable smoke passed. Three historical ForYou screenshot failures remain failures. The user explicitly reported all six Phase 5 manual journeys PASS: 0 failed, 0 pending, 0 skipped. Phase 5 is complete within the agreed scope; excluded checks and historical screenshot failures remain unverified/failed respectively. Phase 6 deletion/audit and reusable skill creation are not started. See [Phase 5 report](../reports/Phase5_migration.report.md). Earlier phase descriptions below are historical.
+
+
 ## Scope agreed with user
 
 Firebase Performance 21.0.3 and its required dependencies stay unchanged. Project-owned Dagger DI/runtime API use, processors and Metro Dagger interop must disappear; third-party Dagger runtime may remain. Do not exclude it or seek alternative Firebase SDKs. Recheck retained paths after removal because Gradle may choose a different transitive Dagger version when the project's 2.59 declaration is removed.

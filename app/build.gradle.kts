@@ -15,27 +15,17 @@
  */
 import com.google.samples.apps.nowinandroid.NiaBuildType
 
-import dev.zacsweers.metro.gradle.MetroPluginExtension
-
 plugins {
     alias(libs.plugins.nowinandroid.android.application)
     alias(libs.plugins.nowinandroid.android.application.compose)
     alias(libs.plugins.nowinandroid.android.application.flavors)
     alias(libs.plugins.nowinandroid.android.application.jacoco)
     alias(libs.plugins.nowinandroid.android.application.firebase)
-    alias(libs.plugins.nowinandroid.dagger)
     alias(libs.plugins.nowinandroid.metro)
     alias(libs.plugins.google.osslicenses)
     alias(libs.plugins.baselineprofile)
     alias(libs.plugins.roborazzi)
     alias(libs.plugins.kotlin.serialization)
-}
-
-// T01: retain foreign bindings until the native conversion in Phases 4/5.
-extensions.configure<MetroPluginExtension> {
-    interop { includeDagger() }
-    // T05: preserve the existing deferred ViewModel creator map until Phase 5.
-    enableKClassToClassMapKeyInterop.set(true)
 }
 
 android {

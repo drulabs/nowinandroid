@@ -4,7 +4,7 @@ import android.content.Context
 import androidx.work.ListenableWorker
 import androidx.work.WorkerFactory
 import androidx.work.WorkerParameters
-import javax.inject.Inject
+import dev.zacsweers.metro.Inject
 
 class NiaWorkerFactory @Inject internal constructor(
     private val syncWorkerFactory: SyncWorker.Factory,

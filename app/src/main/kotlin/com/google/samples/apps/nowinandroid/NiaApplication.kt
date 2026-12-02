@@ -26,8 +26,8 @@ import com.google.samples.apps.nowinandroid.di.AppComponent
 import com.google.samples.apps.nowinandroid.di.ApplicationGraphOwner
 import com.google.samples.apps.nowinandroid.sync.initializers.Sync
 import com.google.samples.apps.nowinandroid.util.ProfileVerifierLogger
+import dev.zacsweers.metro.Inject
 import dev.zacsweers.metro.createGraphFactory
-import javax.inject.Inject
 
 /**
  * [Application] class for NiA
@@ -36,7 +36,7 @@ class NiaApplication : Application(), ImageLoaderFactory, ApplicationGraphOwner 
     override val appGraph: AppComponent by lazy { createGraphFactory<AppComponent.Factory>().create(this) }
 
     @Inject
-    lateinit var imageLoader: dagger.Lazy<ImageLoader>
+    lateinit var imageLoader: Lazy<ImageLoader>
 
     @Inject
     lateinit var profileVerifierLogger: ProfileVerifierLogger
@@ -52,7 +52,7 @@ class NiaApplication : Application(), ImageLoaderFactory, ApplicationGraphOwner 
         profileVerifierLogger()
     }
 
-    override fun newImageLoader(): ImageLoader = imageLoader.get()
+    override fun newImageLoader(): ImageLoader = imageLoader.value
 
     /**
      * Return true if the application is debuggable.
