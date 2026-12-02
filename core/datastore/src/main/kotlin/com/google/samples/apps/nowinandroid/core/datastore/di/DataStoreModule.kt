@@ -27,17 +27,18 @@ import com.google.samples.apps.nowinandroid.core.common.network.di.ApplicationSc
 import com.google.samples.apps.nowinandroid.core.datastore.IntToStringIdsMigration
 import com.google.samples.apps.nowinandroid.core.datastore.UserPreferences
 import com.google.samples.apps.nowinandroid.core.datastore.UserPreferencesSerializer
-import dagger.Module
-import dagger.Provides
+import dev.zacsweers.metro.AppScope
+import dev.zacsweers.metro.BindingContainer
+import dev.zacsweers.metro.Provides
+import dev.zacsweers.metro.SingleIn
 import kotlinx.coroutines.CoroutineDispatcher
 import kotlinx.coroutines.CoroutineScope
-import javax.inject.Singleton
 
-@Module
+@BindingContainer
 object DataStoreModule {
 
     @Provides
-    @Singleton
+    @SingleIn(AppScope::class)
     internal fun providesUserPreferencesDataStore(
         @NiaApplicationContext context: Context,
         @Dispatcher(IO) ioDispatcher: CoroutineDispatcher,

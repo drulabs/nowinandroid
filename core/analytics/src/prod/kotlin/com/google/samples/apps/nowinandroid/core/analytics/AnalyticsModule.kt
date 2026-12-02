@@ -19,22 +19,23 @@ package com.google.samples.apps.nowinandroid.core.analytics
 import com.google.firebase.Firebase
 import com.google.firebase.analytics.FirebaseAnalytics
 import com.google.firebase.analytics.analytics
-import dagger.Binds
-import dagger.Module
-import dagger.Provides
-import javax.inject.Singleton
+import dev.zacsweers.metro.AppScope
+import dev.zacsweers.metro.BindingContainer
+import dev.zacsweers.metro.Binds
+import dev.zacsweers.metro.Provides
+import dev.zacsweers.metro.SingleIn
 
-@Module
+@BindingContainer
 internal abstract class AnalyticsModule {
     @Binds
-    abstract fun bindsAnalyticsHelper(analyticsHelperImpl: FirebaseAnalyticsHelper): AnalyticsHelper
+    abstract fun FirebaseAnalyticsHelper.bindsAnalyticsHelper(): AnalyticsHelper
 
     companion object {
         @Provides
-        @Singleton
+        @SingleIn(AppScope::class)
         fun provideFirebaseAnalytics(): FirebaseAnalytics = Firebase.analytics
     }
 }
 
-@Module(includes = [AnalyticsModule::class])
+@BindingContainer(includes = [AnalyticsModule::class])
 interface AnalyticsBindingsModule

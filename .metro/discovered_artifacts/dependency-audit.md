@@ -74,3 +74,13 @@ Metro/interop added to app, sync:work, core:database, core:datastore, core:netwo
 Catalog release guard now gains Metro runtime/runtime-jvm and interop-dagger/javax/jakarta 1.6.0 through analytics; runtime Dagger 2.59 → 2.60.1 and stdlib/common 2.3.0 → 2.4.20. App guard unchanged from Phase 2. Both guards passed (shell-91). No source/compiler/toolchain/Firebase version changes or forced overrides. E01 and T08 remain in effect.
 
 See [Phase 3 report](../reports/Phase3_migration.report.md).
+
+## Phase 4 update
+
+Removed Dagger convention and includeDagger from 12 shared modules (common, analytics, data/data-test, database, datastore/datastore-test, domain, network, notifications, testing, sync-test); domain direct javax.inject declaration removed. Native Metro processing replaces their generated factory requirement. Room convention/KSP preserved.
+
+Full shell-129 reports: common runtimeClasspath and network demoDebugRuntimeClasspath have no Dagger/interop; database kspDemoDebugKotlinProcessorClasspath has Room compiler 2.8.3 and no Dagger compiler; Catalog release dagger insight reports no matching dependency. App prodDebug interop-dagger still enters directly and through sync:work. No FAILED entries. This is representative coverage, not final all-configuration deletion proof.
+
+Catalog guard reviewed/updated: remove Dagger, interop-dagger/javax/jakarta and javax/jakarta injection APIs; stdlib/common returns to 2.3.0. Native runtime/runtime-jvm 1.6.0 stays. App guard and its temporary runtime selections unchanged. Both guards passed in shell-118. No Firebase/version declaration/exclusion/forced pin change. Retire app/sync/feature processors and compatibility according to Phases 5/6.
+
+See [Phase 4 report](../reports/Phase4_migration.report.md) for exact commands, logs, cache state and scope.

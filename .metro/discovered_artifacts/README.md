@@ -1,6 +1,6 @@
 # Discovery index — Phase 1
 
-Technical discovery and representative baseline work finished on 2026-12-01 at experiment/metro, d9af375c07ee2124c33c13a3f0a13f5b33ea8233. Phase 1 is complete with the six standard journeys as the later manual scope. The user excludes live messaging, backend retry, full process-death and performance checks. Phase 2 complete: implementation, automated checks, both-app smoke and 6/6 user manual journeys passed. See [Phase 2 report](../reports/Phase2_migration.report.md). Phase 3 complete: root cutover, automated/runnable gates and all six user manual journeys passed. See [Phase 3 report](../reports/Phase3_migration.report.md). No Phase 4 or reusable skill creation.
+Technical discovery and representative baseline work finished on 2026-12-01 at experiment/metro, d9af375c07ee2124c33c13a3f0a13f5b33ea8233. Phase 1 is complete with the six standard journeys as the later manual scope. The user excludes live messaging, backend retry, full process-death and performance checks. Phase 2 complete: implementation, automated checks, both-app smoke and 6/6 user manual journeys passed. See [Phase 2 report](../reports/Phase2_migration.report.md). Phase 3 complete: root cutover, automated/runnable gates and all six user manual journeys passed. See [Phase 3 report](../reports/Phase3_migration.report.md). Phase 4 complete: shared native conversion, automated/runnable gates and all six explicit user manual passes. See [Phase 4 report](../reports/Phase4_migration.report.md). No Phase 5 or reusable skill creation.
 
 | Record | Outcome |
 |---|---|

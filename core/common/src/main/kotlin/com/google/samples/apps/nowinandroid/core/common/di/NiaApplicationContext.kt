@@ -1,6 +1,6 @@
 package com.google.samples.apps.nowinandroid.core.common.di
 
-import javax.inject.Qualifier
+import dev.zacsweers.metro.Qualifier
 
 @Qualifier
 @Retention(AnnotationRetention.RUNTIME)

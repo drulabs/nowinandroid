@@ -18,12 +18,12 @@ package com.google.samples.apps.nowinandroid.core.network.di
 
 import com.google.samples.apps.nowinandroid.core.network.NiaNetworkDataSource
 import com.google.samples.apps.nowinandroid.core.network.retrofit.RetrofitNiaNetwork
-import dagger.Binds
-import dagger.Module
+import dev.zacsweers.metro.BindingContainer
+import dev.zacsweers.metro.Binds
 
-@Module
+@BindingContainer
 internal interface FlavoredNetworkModule {
 
     @Binds
-    fun binds(impl: RetrofitNiaNetwork): NiaNetworkDataSource
+    fun RetrofitNiaNetwork.binds(): NiaNetworkDataSource
 }

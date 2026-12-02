@@ -18,16 +18,14 @@ package com.google.samples.apps.nowinandroid.core.data.di
 
 import com.google.samples.apps.nowinandroid.core.data.repository.CompositeUserNewsResourceRepository
 import com.google.samples.apps.nowinandroid.core.data.repository.UserNewsResourceRepository
-import dagger.Binds
-import dagger.Module
+import dev.zacsweers.metro.BindingContainer
+import dev.zacsweers.metro.Binds
 
-@Module
+@BindingContainer
 internal interface UserNewsResourceRepositoryModule {
     @Binds
-    fun bindsUserNewsResourceRepository(
-        userDataRepository: CompositeUserNewsResourceRepository,
-    ): UserNewsResourceRepository
+    fun CompositeUserNewsResourceRepository.bindsUserNewsResourceRepository(): UserNewsResourceRepository
 }
 
-@Module(includes = [UserNewsResourceRepositoryModule::class])
+@BindingContainer(includes = [UserNewsResourceRepositoryModule::class])
 interface UserNewsResourceBindingsModule

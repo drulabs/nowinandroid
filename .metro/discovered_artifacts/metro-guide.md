@@ -47,3 +47,9 @@ Native graph roots use existing javax Singleton/ActivityScope through interop, e
 [Tagged graph API](https://github.com/ZacSweers/metro/blob/1.6.0/docs/dependency-graphs.md), [interop](https://zacsweers.github.io/metro/latest/interop/) and [compiler factory qualifier handling](https://github.com/ZacSweers/metro/blob/1.6.0/compiler/src/main/kotlin/dev/zacsweers/metro/compiler/ir/IrMetroFactory.kt) informed the investigation. The precise compiler defect is not proven by a standalone upstream reproducer; report observed failures and passing integration rather than claiming an upstream fix.
 
 See [Phase 3 report](../reports/Phase3_migration.report.md).
+
+## Phase 4 update
+
+Shared bindings now use BindingContainer/includes, receiver-based Binds functions, native Inject/Provides/Qualifier and SingleIn(AppScope::class). Roots use DependencyGraph(AppScope::class); graph-local scope caches replace former javax Singleton caches. ApplicationScope remains a qualifier for CoroutineScope, not a lifetime token. Explicit production/fake facade composition and all visibility boundaries are retained. Network ImageLoader/Retrofit use Kotlin Lazy.value inside the existing call-factory lambdas; no early HTTP-client construction. No aggregation/MetroX/toolchain change. Native compile gate passed in shell-115; later runtime/acceptance evidence belongs to the Phase 4 report.
+
+See [Phase 4 report](../reports/Phase4_migration.report.md).

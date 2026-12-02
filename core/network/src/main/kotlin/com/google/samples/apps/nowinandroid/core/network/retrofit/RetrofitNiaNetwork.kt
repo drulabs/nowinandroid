@@ -22,6 +22,9 @@ import com.google.samples.apps.nowinandroid.core.network.NiaNetworkDataSource
 import com.google.samples.apps.nowinandroid.core.network.model.NetworkChangeList
 import com.google.samples.apps.nowinandroid.core.network.model.NetworkNewsResource
 import com.google.samples.apps.nowinandroid.core.network.model.NetworkTopic
+import dev.zacsweers.metro.AppScope
+import dev.zacsweers.metro.Inject
+import dev.zacsweers.metro.SingleIn
 import kotlinx.serialization.Serializable
 import kotlinx.serialization.json.Json
 import okhttp3.Call
@@ -30,8 +33,6 @@ import retrofit2.Retrofit
 import retrofit2.converter.kotlinx.serialization.asConverterFactory
 import retrofit2.http.GET
 import retrofit2.http.Query
-import javax.inject.Inject
-import javax.inject.Singleton
 
 /**
  * Retrofit API declaration for NIA Network API
@@ -71,18 +72,18 @@ private data class NetworkResponse<T>(
 /**
  * [Retrofit] backed [NiaNetworkDataSource]
  */
-@Singleton
+@SingleIn(AppScope::class)
 internal class RetrofitNiaNetwork @Inject constructor(
     networkJson: Json,
-    okhttpCallFactory: dagger.Lazy<Call.Factory>,
+    okhttpCallFactory: Lazy<Call.Factory>,
 ) : NiaNetworkDataSource {
 
     private val networkApi = trace("RetrofitNiaNetwork") {
         Retrofit.Builder()
             .baseUrl(NIA_BASE_URL)
-            // We use callFactory lambda here with dagger.Lazy<Call.Factory>
+            // Keep the call factory lazy
             // to prevent initializing OkHttp on the main thread.
-            .callFactory { okhttpCallFactory.get().newCall(it) }
+            .callFactory { okhttpCallFactory.value.newCall(it) }
             .addConverterFactory(
                 networkJson.asConverterFactory("application/json".toMediaType()),
             )

@@ -20,14 +20,15 @@ import android.content.Context
 import androidx.room.Room
 import com.google.samples.apps.nowinandroid.core.common.di.NiaApplicationContext
 import com.google.samples.apps.nowinandroid.core.database.NiaDatabase
-import dagger.Module
-import dagger.Provides
-import javax.inject.Singleton
+import dev.zacsweers.metro.AppScope
+import dev.zacsweers.metro.BindingContainer
+import dev.zacsweers.metro.Provides
+import dev.zacsweers.metro.SingleIn
 
-@Module
+@BindingContainer
 internal object DatabaseModule {
     @Provides
-    @Singleton
+    @SingleIn(AppScope::class)
     fun providesNiaDatabase(
         @NiaApplicationContext context: Context,
     ): NiaDatabase = Room.databaseBuilder(
@@ -37,5 +38,5 @@ internal object DatabaseModule {
     ).build()
 }
 
-@Module(includes = [DatabaseModule::class, DaosModule::class])
+@BindingContainer(includes = [DatabaseModule::class, DaosModule::class])
 interface DatabaseBindingsModule

@@ -19,6 +19,7 @@ package com.google.samples.apps.nowinandroid.core.common.network.di
 import com.google.samples.apps.nowinandroid.core.common.network.Dispatcher
 import com.google.samples.apps.nowinandroid.core.common.network.NiaDispatchers.Default
 import com.google.samples.apps.nowinandroid.core.common.network.NiaDispatchers.IO
+import dev.zacsweers.metro.AppScope
 import dev.zacsweers.metro.DependencyGraph
 import dev.zacsweers.metro.Provides
 import dev.zacsweers.metro.createGraph
@@ -29,15 +30,14 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.cancel
 import kotlinx.coroutines.test.StandardTestDispatcher
 import org.junit.Test
-import javax.inject.Singleton
 import kotlin.coroutines.ContinuationInterceptor
 import kotlin.test.assertNotSame
 import kotlin.test.assertSame
 
 class CommonGraphTest {
     @Test
-    fun metroGraph_resolvesLegacyQualifiedDispatchers() {
-        val graph = createGraph<MetroDispatchersGraph>()
+    fun productionGraph_resolvesNativeQualifiedDispatchers() {
+        val graph = createGraph<ProductionCommonComponent>()
         assertSame(Dispatchers.IO, graph.ioDispatcher())
         assertSame(Dispatchers.Default, graph.defaultDispatcher())
     }
@@ -91,8 +91,7 @@ class CommonGraphTest {
     }
 }
 
-@Singleton
-@DependencyGraph(Singleton::class, bindingContainers = [DispatchersModule::class, CoroutineScopesModule::class])
+@DependencyGraph(AppScope::class, bindingContainers = [DispatchersModule::class, CoroutineScopesModule::class])
 internal interface ProductionCommonComponent {
     @Dispatcher(IO)
     fun ioDispatcher(): CoroutineDispatcher
@@ -104,8 +103,7 @@ internal interface ProductionCommonComponent {
     fun applicationScope(): CoroutineScope
 }
 
-@Singleton
-@DependencyGraph(Singleton::class, bindingContainers = [CoroutineScopesModule::class])
+@DependencyGraph(AppScope::class, bindingContainers = [CoroutineScopesModule::class])
 internal interface TestCommonComponent {
     @ApplicationScope
     fun applicationScope(): CoroutineScope

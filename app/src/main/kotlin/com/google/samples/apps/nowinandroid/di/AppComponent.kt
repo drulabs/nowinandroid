@@ -8,13 +8,12 @@ import com.google.samples.apps.nowinandroid.core.data.di.DataModule
 import com.google.samples.apps.nowinandroid.core.datastore.di.DataStoreModule
 import com.google.samples.apps.nowinandroid.sync.di.SyncModule
 import com.google.samples.apps.nowinandroid.sync.di.SyncWorkerModule
+import dev.zacsweers.metro.AppScope
 import dev.zacsweers.metro.DependencyGraph
 import dev.zacsweers.metro.Provides
-import javax.inject.Singleton
 
-@Singleton
 @DependencyGraph(
-    Singleton::class,
+    AppScope::class,
     bindingContainers = [
         AppInfrastructureModule::class,
         DispatchersModule::class,

@@ -16,7 +16,7 @@
 
 package com.google.samples.apps.nowinandroid.core.common.network
 
-import javax.inject.Qualifier
+import dev.zacsweers.metro.Qualifier
 import kotlin.annotation.AnnotationRetention.RUNTIME
 
 @Qualifier

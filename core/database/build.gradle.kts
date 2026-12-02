@@ -14,19 +14,12 @@
  * limitations under the License.
  */
 
-import dev.zacsweers.metro.gradle.MetroPluginExtension
 
 plugins {
     alias(libs.plugins.nowinandroid.android.library)
     alias(libs.plugins.nowinandroid.android.library.jacoco)
     alias(libs.plugins.nowinandroid.android.room)
-    alias(libs.plugins.nowinandroid.dagger)
     alias(libs.plugins.nowinandroid.metro)
-}
-
-// T01: process upstream foreign bindings for the Metro root cutover.
-extensions.configure<MetroPluginExtension> {
-    interop { includeDagger() }
 }
 
 android {

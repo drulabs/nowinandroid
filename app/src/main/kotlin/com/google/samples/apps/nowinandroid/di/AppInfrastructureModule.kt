@@ -6,9 +6,9 @@ import com.google.samples.apps.nowinandroid.core.data.di.UserNewsResourceBinding
 import com.google.samples.apps.nowinandroid.core.database.di.DatabaseBindingsModule
 import com.google.samples.apps.nowinandroid.core.network.di.NetworkBindingsModule
 import com.google.samples.apps.nowinandroid.core.notifications.NotificationsBindingsModule
-import dagger.Module
+import dev.zacsweers.metro.BindingContainer
 
-@Module(
+@BindingContainer(
     includes = [
         AnalyticsBindingsModule::class,
         CoroutineScopesModule::class,

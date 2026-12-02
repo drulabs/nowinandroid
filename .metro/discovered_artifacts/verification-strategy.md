@@ -84,3 +84,11 @@ Both app flavors and Catalog built; common/navigation/storage/app local checks a
 Both apps passed Phase 3 deployment/core interaction without clearing storage: demo feed/followed topics/Saved content and Catalog chip toggle. Catalog interaction completed on 2026-12-02 after tool-limit interruption; its expired deployment session metadata is disclosed. The user explicitly reported all six Phase 3 journeys PASS on 2026-12-02: 0 failed, 0 pending, 0 skipped. Manual acceptance PASSED; Phase 3 complete within the agreed scope. Forced backend retry remains explicitly excluded. No broader navigation-instrumentation/input compatibility, prod backend, excluded behavior or screenshot-baseline update claimed.
 
 See [Phase 3 report](../reports/Phase3_migration.report.md).
+
+## Phase 4 update
+
+shell-115 native common graph tests and demo root/test Kotlin compilation passed. shell-116 executed shared data/datastore/network/domain and app suites/screenshots; common/navigation were up-to-date, database local task NO-SOURCE. App demo/prod, Catalog, both demo test APKs, prod app local graph compile and formatting passed; only Catalog guard initially differed. Reviewed guard update plus both guards and real Activity recreation passed shell-118. Delegated sync passed shell-119. Existing in-memory Room DAO device suite passed shell-120: 12 tests, no installed-data reset.
+
+Fresh demo/Catalog deployment and layout/input observations on API 37 passed: populated followed-topic feed, Saved checked bookmark content and responsive Catalog chip. No prod deployment/backend or broad instrumentation navigation/input compatibility claim. No live messaging, forced backend retry, full process-death or performance checks. The user explicitly reported all six Phase 4 manual journeys PASS on 2026-12-02: 0 failed, 0 pending, 0 skipped. Overall manual acceptance PASSED; Phase 4 complete within the agreed scope. These are Phase 4 results, not inherited Phase 3 passes. Forced backend retry remains explicitly excluded.
+
+See [Phase 4 report](../reports/Phase4_migration.report.md) for exact commands, logs, cache state and scope.

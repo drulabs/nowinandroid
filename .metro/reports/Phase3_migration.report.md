@@ -110,14 +110,14 @@ The Catalog session's expired exit metadata is not inferred; installation log pl
 
 Results explicitly supplied by the user on 2026-12-02.
 
-| Journey | Expected result | User result | Observations |
-|---|---|---|---|
-| Existing data | Upgrade/relaunch retains follows, bookmarks and Settings without storage clear. | PASS | — |
-| Features/navigation | For you, Interests/Topic/back, Search/result, Saved and Settings work. | PASS | — |
-| Lifecycle/deep link | Activity recreation and supported Topic link retain correct ownership, arguments and state. | PASS | — |
-| Sync/offline recovery | Normal sync/cache/offline/reconnection work; no forced backend retry. | PASS | — |
-| Fresh startup | Separate fresh test profile/install completes onboarding/feed; preserve existing-data evidence. | PASS | — |
-| Catalog | Launch, toggle chip and scroll components without crash. | PASS | — |
+| Journey               | Expected result                                                                                 | User result | Observations |
+|-----------------------|-------------------------------------------------------------------------------------------------|-------------|--------------|
+| Existing data         | Upgrade/relaunch retains follows, bookmarks and Settings without storage clear.                 | PASS        | —            |
+| Features/navigation   | For you, Interests/Topic/back, Search/result, Saved and Settings work.                          | PASS        | —            |
+| Lifecycle/deep link   | Activity recreation and supported Topic link retain correct ownership, arguments and state.     | PASS        | —            |
+| Sync/offline recovery | Normal sync/cache/offline/reconnection work; no forced backend retry.                           | PASS        | —            |
+| Fresh startup         | Separate fresh test profile/install completes onboarding/feed; preserve existing-data evidence. | PASS        | —            |
+| Catalog               | Launch, toggle chip and scroll components without crash.                                        | PASS        | —            |
 
 Summary: **6/6 passed, 0 failed, 0 pending, 0 skipped. Overall manual acceptance: PASSED.**
 

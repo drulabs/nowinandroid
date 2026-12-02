@@ -55,3 +55,11 @@ See [Phase 2 report](../reports/Phase2_migration.report.md) for commands, eviden
 Phase 3 authorized from clean HEAD 733dc4ae5869ae2241f576578549161816f9a14d. Production/test roots and Activity child are Metro-generated; existing application/worker/Activity ownership contracts remain. New active Class/KClass compatibility flag T05 preserves existing deferred creator semantics. Temporary T09 stable JVM name was attempted and removed; upstream plugin integration resolves the compile boundary. A genuine fake-storage sharing regression was caught by the existing graph test and resolved by Metro processing of the test provider module. Automated/runnable gates passed, and the user explicitly reported 6/6 manual journeys PASS on 2026-12-02 (0 failed, pending or skipped). Phase 3 complete within the agreed scope. Forced backend retry and all other previously excluded checks remain unverified. Detailed evidence is in the Phase 3 report; Phase 4 has not started.
 
 See [Phase 3 report](../reports/Phase3_migration.report.md).
+
+## Phase 4 update
+
+Shared native conversion and root AppScope reconciliation passed automated/runnable gates. T06 dispatcher graph/legacy module removed; direct native dispatchers and graph scope/isolation tests pass. Core Kotlin source contains no Dagger/javax injection references. Native shared modules no longer apply Dagger or Metro interop; Room processor remains and 12 real-device in-memory DAO tests passed.
+
+Both app variants/Catalog/test APKs and shared/app suites/screenshots passed; final guard delta is native Catalog cleanup. Activity recreation and delegated sync passed on API 37. Both apps passed fresh startup/core interaction without clearing data. All six Phase 4 user journeys explicitly passed on 2026-12-02 (0 failed, 0 pending, 0 skipped); Phase 4 is complete within the agreed scope. Excluded checks remain unverified. Automatic review rejected worker-area NiaWorkerFactory/SyncWorkerModule edits as Phase 5 scope; retaining those unchanged avoids crossing the boundary. Phase 5 has not started; temporary app/sync/feature compatibility still active. User feedback: insert new imports directly in correct alphabetical order; record this as an execution preference for subsequent work.
+
+See [Phase 4 report](../reports/Phase4_migration.report.md) for exact commands, logs, cache state and scope.

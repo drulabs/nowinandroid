@@ -16,15 +16,16 @@
 
 package com.google.samples.apps.nowinandroid.core.testing.di
 
-import dagger.Module
-import dagger.Provides
+import dev.zacsweers.metro.AppScope
+import dev.zacsweers.metro.BindingContainer
+import dev.zacsweers.metro.Provides
+import dev.zacsweers.metro.SingleIn
 import kotlinx.coroutines.test.TestDispatcher
 import kotlinx.coroutines.test.UnconfinedTestDispatcher
-import javax.inject.Singleton
 
-@Module
+@BindingContainer
 internal object TestDispatcherModule {
     @Provides
-    @Singleton
+    @SingleIn(AppScope::class)
     fun providesTestDispatcher(): TestDispatcher = UnconfinedTestDispatcher()
 }

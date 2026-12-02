@@ -1048,3 +1048,9 @@ Existing IDs retained; no new production Kotlin files. AppComponent, ActivityCom
 Metro/interop is newly applied to app, sync:work, core:database, core:datastore, core:network, core:analytics, core:datastore-test and core:testing. Legacy providers/constructors/assisted types remain foreign; plugin application is not native annotation conversion. No T09 JVM-name bridge remains. AppGraphTest adds real Activity child construction. New D091: app/src/androidTest/kotlin/com/google/samples/apps/nowinandroid/di/ActivityGraphTest.kt verifies real Activity recreation retains the application graph and ViewModelStore. The full-Activity Robolectric recreation attempt stalled and was moved to instrumentation; it is not claimed as a local pass.
 
 See [Phase 3 report](../reports/Phase3_migration.report.md).
+
+## Phase 4 update
+
+Stable baseline IDs retained. D089 MetroDispatchersGraph.kt and D090 LegacyDispatchersModule.kt deleted; public DispatchersModule now provides Dispatchers.IO/Default directly as a native BindingContainer. CommonGraphTest checks native qualified outputs and graph-local scopes. Shared Module/Includes/Binds/Provides/Inject/qualifier/scope sites and two shared dagger.Lazy sites converted; no new production Kotlin files. Core Kotlin source search now has no dagger.* or javax.inject references. AppInfrastructureModule and application/test roots receive necessary native-container/AppScope integration edits. SyncWorkerModule, NiaWorkerFactory and SyncWorker remain foreign Phase 5 sites; native shared conversion is not complete project-wide Dagger removal.
+
+See [Phase 4 report](../reports/Phase4_migration.report.md).

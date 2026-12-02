@@ -63,3 +63,9 @@ See [Phase 2 report](../reports/Phase2_migration.report.md) for commands, eviden
 Root cutover spans app, common test roots and sync device-test root. Early integration applies Metro/interop to core:database, core:datastore, core:network, core:analytics, core:datastore-test and core:testing to preserve upstream provider metadata/ownership. Their native binding conversion remains Phase 4. Existing explicit module/fake selections and parent/child contracts are preserved. Class map conversion stays Phase 5; T05 is active until then. Catalog remains a consumer, with runtime guard changes inherited from analytics.
 
 See [Phase 3 report](../reports/Phase3_migration.report.md).
+
+## Phase 4 update
+
+Native conversion implemented for core:common, analytics, data, data-test, database, datastore, datastore-test, domain, network, notifications, testing and sync:sync-test. These modules now apply Metro without the Dagger convention or includeDagger; Room processing remains in database. Sync work service dependencies/containers and TestSyncComponent's scope are native, while NiaWorkerFactory/SyncWorkerModule/SyncWorker assisted work remains Phase 5 with sync interop intact. Necessary integration edits convert AppInfrastructureModule and production/test root scope to native AppScope. Existing primary phase assignments remain; no Phase 5 execution.
+
+See [Phase 4 report](../reports/Phase4_migration.report.md).
