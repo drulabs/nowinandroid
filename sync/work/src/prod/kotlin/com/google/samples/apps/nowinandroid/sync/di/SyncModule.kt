@@ -23,26 +23,23 @@ import com.google.samples.apps.nowinandroid.core.data.util.SyncManager
 import com.google.samples.apps.nowinandroid.sync.status.FirebaseSyncSubscriber
 import com.google.samples.apps.nowinandroid.sync.status.SyncSubscriber
 import com.google.samples.apps.nowinandroid.sync.status.WorkManagerSyncManager
-import dagger.Binds
-import dagger.Module
-import dagger.Provides
-import javax.inject.Singleton
+import dev.zacsweers.metro.AppScope
+import dev.zacsweers.metro.BindingContainer
+import dev.zacsweers.metro.Binds
+import dev.zacsweers.metro.Provides
+import dev.zacsweers.metro.SingleIn
 
-@Module
+@BindingContainer
 abstract class SyncModule {
     @Binds
-    internal abstract fun bindsSyncStatusMonitor(
-        syncStatusMonitor: WorkManagerSyncManager,
-    ): SyncManager
+    internal abstract fun WorkManagerSyncManager.bindsSyncStatusMonitor(): SyncManager
 
     @Binds
-    internal abstract fun bindsSyncSubscriber(
-        syncSubscriber: FirebaseSyncSubscriber,
-    ): SyncSubscriber
+    internal abstract fun FirebaseSyncSubscriber.bindsSyncSubscriber(): SyncSubscriber
 
     companion object {
         @Provides
-        @Singleton
+        @SingleIn(AppScope::class)
         internal fun provideFirebaseMessaging(): FirebaseMessaging = Firebase.messaging
     }
 }

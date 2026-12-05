@@ -27,6 +27,9 @@ import com.google.samples.apps.nowinandroid.core.common.di.NiaApplicationContext
 import com.google.samples.apps.nowinandroid.core.common.network.Dispatcher
 import com.google.samples.apps.nowinandroid.core.common.network.NiaDispatchers.IO
 import com.google.samples.apps.nowinandroid.core.common.network.di.ApplicationScope
+import dev.zacsweers.metro.AppScope
+import dev.zacsweers.metro.Inject
+import dev.zacsweers.metro.SingleIn
 import kotlinx.coroutines.CoroutineDispatcher
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.channels.awaitClose
@@ -41,8 +44,6 @@ import kotlinx.coroutines.flow.shareIn
 import kotlinx.datetime.TimeZone
 import kotlinx.datetime.toKotlinTimeZone
 import java.time.ZoneId
-import javax.inject.Inject
-import javax.inject.Singleton
 
 /**
  * Utility for reporting current timezone the device has set.
@@ -52,7 +53,7 @@ interface TimeZoneMonitor {
     val currentTimeZone: Flow<TimeZone>
 }
 
-@Singleton
+@SingleIn(AppScope::class)
 internal class TimeZoneBroadcastMonitor @Inject constructor(
     @NiaApplicationContext private val context: Context,
     @ApplicationScope appScope: CoroutineScope,

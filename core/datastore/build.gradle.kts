@@ -14,10 +14,11 @@
  * limitations under the License.
  */
 
+
 plugins {
     alias(libs.plugins.nowinandroid.android.library)
     alias(libs.plugins.nowinandroid.android.library.jacoco)
-    alias(libs.plugins.nowinandroid.dagger)
+    alias(libs.plugins.nowinandroid.metro)
 }
 
 android {

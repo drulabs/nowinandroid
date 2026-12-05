@@ -9,13 +9,13 @@ import com.google.samples.apps.nowinandroid.feature.interests.impl.InterestsView
 import com.google.samples.apps.nowinandroid.feature.search.impl.SearchViewModelModule
 import com.google.samples.apps.nowinandroid.feature.settings.impl.SettingsViewModelModule
 import com.google.samples.apps.nowinandroid.feature.topic.impl.TopicViewModelModule
-import dagger.Module
-import dagger.Provides
-import dagger.multibindings.ClassKey
-import dagger.multibindings.IntoMap
-import javax.inject.Provider
+import dev.zacsweers.metro.BindingContainer
+import dev.zacsweers.metro.ClassKey
+import dev.zacsweers.metro.IntoMap
+import dev.zacsweers.metro.Provides
+import kotlin.reflect.KClass
 
-@Module(
+@BindingContainer(
     includes = [
         BookmarksViewModelModule::class,
         ForYouViewModelModule::class,
@@ -28,12 +28,12 @@ import javax.inject.Provider
 object AppViewModelsModule {
     @Provides
     fun factory(
-        creators: Map<Class<*>, @JvmSuppressWildcards NiaViewModelCreator>,
+        creators: Map<KClass<*>, NiaViewModelCreator>,
     ): NiaViewModelFactory = NiaViewModelFactory(creators)
 
     @Provides
     @IntoMap
     @ClassKey(MainActivityViewModel::class)
-    fun mainActivityCreator(provider: Provider<MainActivityViewModel>): NiaViewModelCreator =
-        NiaViewModelCreator { provider.get() }
+    fun mainActivityCreator(provider: () -> MainActivityViewModel): NiaViewModelCreator =
+        NiaViewModelCreator { provider() }
 }

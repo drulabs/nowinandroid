@@ -16,14 +16,14 @@
 
 package com.google.samples.apps.nowinandroid.core.analytics
 
-import dagger.Binds
-import dagger.Module
+import dev.zacsweers.metro.BindingContainer
+import dev.zacsweers.metro.Binds
 
-@Module
+@BindingContainer
 internal abstract class AnalyticsModule {
     @Binds
-    abstract fun bindsAnalyticsHelper(analyticsHelperImpl: StubAnalyticsHelper): AnalyticsHelper
+    abstract fun StubAnalyticsHelper.bindsAnalyticsHelper(): AnalyticsHelper
 }
 
-@Module(includes = [AnalyticsModule::class])
+@BindingContainer(includes = [AnalyticsModule::class])
 interface AnalyticsBindingsModule

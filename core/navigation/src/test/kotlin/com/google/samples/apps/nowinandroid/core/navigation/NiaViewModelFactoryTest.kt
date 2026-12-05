@@ -16,9 +16,11 @@ import org.robolectric.annotation.Config
 @RunWith(RobolectricTestRunner::class)
 @Config(sdk = [35])
 class NiaViewModelFactoryTest {
+    private var creations = 0
     private val factory = NiaViewModelFactory(
         mapOf(
-            StateViewModel::class.java to NiaViewModelCreator {
+            StateViewModel::class to NiaViewModelCreator {
+                creations++
                 StateViewModel(it.createSavedStateHandle())
             },
         ),
@@ -29,14 +31,17 @@ class NiaViewModelFactoryTest {
         val first = Robolectric.buildActivity(ComponentActivity::class.java).setup()
         val second = Robolectric.buildActivity(ComponentActivity::class.java).setup()
         try {
+            assertThat(creations).isEqualTo(0)
             val firstProvider = ViewModelProvider(first.get(), factory)
             val a = firstProvider.get("a", StateViewModel::class.java)
             val b = firstProvider.get("b", StateViewModel::class.java)
             assertThat(firstProvider.get("a", StateViewModel::class.java)).isSameInstanceAs(a)
             assertThat(b).isNotSameInstanceAs(a)
+            assertThat(creations).isEqualTo(2)
             assertThat(
                 ViewModelProvider(second.get(), factory).get("a", StateViewModel::class.java),
             ).isNotSameInstanceAs(a)
+            assertThat(creations).isEqualTo(3)
             first.get().viewModelStore.clear()
             assertThat(a.cleared).isTrue()
             assertThat(b.cleared).isTrue()

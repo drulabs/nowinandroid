@@ -21,7 +21,7 @@ plugins {
     alias(libs.plugins.nowinandroid.android.application.flavors)
     alias(libs.plugins.nowinandroid.android.application.jacoco)
     alias(libs.plugins.nowinandroid.android.application.firebase)
-    alias(libs.plugins.nowinandroid.dagger)
+    alias(libs.plugins.nowinandroid.metro)
     alias(libs.plugins.google.osslicenses)
     alias(libs.plugins.baselineprofile)
     alias(libs.plugins.roborazzi)
@@ -116,9 +116,6 @@ dependencies {
     implementation(libs.kotlinx.serialization.json)
 
     debugImplementation(libs.androidx.compose.ui.testManifest)
-
-    kspTest(libs.dagger.compiler)
-    kspAndroidTest(libs.dagger.compiler)
 
     testImplementation(projects.core.dataTest)
     testImplementation(projects.core.datastoreTest)

@@ -16,7 +16,7 @@
 plugins {
     alias(libs.plugins.nowinandroid.android.library)
     alias(libs.plugins.nowinandroid.android.library.jacoco)
-    alias(libs.plugins.nowinandroid.dagger)
+    alias(libs.plugins.nowinandroid.metro)
 }
 
 android {
@@ -27,8 +27,6 @@ android {
 }
 
 dependencies {
-    kspAndroidTest(libs.dagger.compiler)
-
     implementation(libs.androidx.tracing.ktx)
     api(libs.androidx.work.ktx)
     implementation(projects.core.analytics)

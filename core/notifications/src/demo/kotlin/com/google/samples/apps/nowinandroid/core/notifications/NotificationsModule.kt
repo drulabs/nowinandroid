@@ -16,16 +16,14 @@
 
 package com.google.samples.apps.nowinandroid.core.notifications
 
-import dagger.Binds
-import dagger.Module
+import dev.zacsweers.metro.BindingContainer
+import dev.zacsweers.metro.Binds
 
-@Module
+@BindingContainer
 internal abstract class NotificationsModule {
     @Binds
-    abstract fun bindNotifier(
-        notifier: NoOpNotifier,
-    ): Notifier
+    abstract fun NoOpNotifier.bindNotifier(): Notifier
 }
 
-@Module(includes = [NotificationsModule::class])
+@BindingContainer(includes = [NotificationsModule::class])
 interface NotificationsBindingsModule

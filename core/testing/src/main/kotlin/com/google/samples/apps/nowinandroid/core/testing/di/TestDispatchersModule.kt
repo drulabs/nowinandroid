@@ -19,12 +19,12 @@ package com.google.samples.apps.nowinandroid.core.testing.di
 import com.google.samples.apps.nowinandroid.core.common.network.Dispatcher
 import com.google.samples.apps.nowinandroid.core.common.network.NiaDispatchers.Default
 import com.google.samples.apps.nowinandroid.core.common.network.NiaDispatchers.IO
-import dagger.Module
-import dagger.Provides
+import dev.zacsweers.metro.BindingContainer
+import dev.zacsweers.metro.Provides
 import kotlinx.coroutines.CoroutineDispatcher
 import kotlinx.coroutines.test.TestDispatcher
 
-@Module
+@BindingContainer
 internal object TestDispatchersModule {
     @Provides
     @Dispatcher(IO)
@@ -37,5 +37,5 @@ internal object TestDispatchersModule {
     ): CoroutineDispatcher = testDispatcher
 }
 
-@Module(includes = [TestDispatchersModule::class, TestDispatcherModule::class])
+@BindingContainer(includes = [TestDispatchersModule::class, TestDispatcherModule::class])
 interface TestDispatcherBindingsModule

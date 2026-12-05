@@ -21,10 +21,10 @@ import android.util.Log
 import android.view.Window
 import androidx.metrics.performance.JankStats
 import androidx.metrics.performance.JankStats.OnFrameListener
-import dagger.Module
-import dagger.Provides
+import dev.zacsweers.metro.BindingContainer
+import dev.zacsweers.metro.Provides
 
-@Module
+@BindingContainer
 object JankStatsModule {
     @Provides
     fun providesOnFrameListener(): OnFrameListener = OnFrameListener { frameData ->

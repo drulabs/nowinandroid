@@ -19,9 +19,9 @@ package com.google.samples.apps.nowinandroid.core.datastore
 import androidx.datastore.core.CorruptionException
 import androidx.datastore.core.Serializer
 import com.google.protobuf.InvalidProtocolBufferException
+import dev.zacsweers.metro.Inject
 import java.io.InputStream
 import java.io.OutputStream
-import javax.inject.Inject
 
 /**
  * An [androidx.datastore.core.Serializer] for the [UserPreferences] proto.

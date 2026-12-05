@@ -1,0 +1,53 @@
+/*
+ * Copyright 2026 The Android Open Source Project
+ *
+ * Licensed under the Apache License, Version 2.0 (the "License");
+ * you may not use this file except in compliance with the License.
+ * You may obtain a copy of the License at
+ *
+ *     https://www.apache.org/licenses/LICENSE-2.0
+ *
+ * Unless required by applicable law or agreed to in writing, software
+ * distributed under the License is distributed on an "AS IS" BASIS,
+ * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+ * See the License for the specific language governing permissions and
+ * limitations under the License.
+ */
+
+// Read-only metadata audit. Apply only with -I; never part of application build wiring.
+// Run with --no-configuration-cache -Dorg.gradle.unsafe.isolated-projects=false:
+// task execution intentionally inspects each project's configuration model.
+gradle.beforeProject { p ->
+    p.tasks.register("metroDiAudit") {
+        group = "verification"
+        description = "Reports DI artifacts and unresolved metadata in resolvable compile/runtime/processor classpaths."
+        doLast {
+            def targets = p.configurations.findAll {
+                it.canBeResolved && it.name.toLowerCase().matches(".*(compile|runtime|processor)classpath")
+            }.sort { it.name }
+            targets.each { configuration ->
+                def result = configuration.incoming.resolutionResult
+                def components = result.allComponents
+                println("DI_AUDIT ${p.path} ${configuration.name} components=${components.size()}")
+                components.findAll { component ->
+                    def module = component.moduleVersion
+                    module != null && (
+                        module.group.startsWith("com.google.dagger") ||
+                        module.name.contains("hilt") ||
+                        (module.group == "dev.zacsweers.metro" && module.name.startsWith("interop-")) ||
+                        module.group == "javax.inject" || module.group == "jakarta.inject" ||
+                        (module.group == "androidx.room" && module.name == "room-compiler")
+                    )
+                }.collect { it.moduleVersion.toString() }.sort().each {
+                    println("DI_ARTIFACT ${p.path} ${configuration.name} ${it}")
+                }
+                result.allDependencies.findAll {
+                    it instanceof org.gradle.api.artifacts.result.UnresolvedDependencyResult
+                }.collect { it.attempted.displayName }.unique().sort().each {
+                    println("DI_UNRESOLVED ${p.path} ${configuration.name} ${it}")
+                }
+            }
+            println("DI_AUDIT_END ${p.path} configurations=${targets.size()}")
+        }
+    }
+}

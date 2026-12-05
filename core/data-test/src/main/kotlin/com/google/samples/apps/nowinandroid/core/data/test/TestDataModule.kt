@@ -28,44 +28,32 @@ import com.google.samples.apps.nowinandroid.core.data.test.repository.FakeTopics
 import com.google.samples.apps.nowinandroid.core.data.test.repository.FakeUserDataRepository
 import com.google.samples.apps.nowinandroid.core.data.util.NetworkMonitor
 import com.google.samples.apps.nowinandroid.core.data.util.TimeZoneMonitor
-import dagger.Binds
-import dagger.Module
+import dev.zacsweers.metro.BindingContainer
+import dev.zacsweers.metro.Binds
 
-@Module
+@BindingContainer
 internal interface TestDataModule {
     @Binds
-    fun bindsTopicRepository(
-        fakeTopicsRepository: FakeTopicsRepository,
-    ): TopicsRepository
+    fun FakeTopicsRepository.bindsTopicRepository(): TopicsRepository
 
     @Binds
-    fun bindsNewsResourceRepository(
-        fakeNewsRepository: FakeNewsRepository,
-    ): NewsRepository
+    fun FakeNewsRepository.bindsNewsResourceRepository(): NewsRepository
 
     @Binds
-    fun bindsUserDataRepository(
-        userDataRepository: FakeUserDataRepository,
-    ): UserDataRepository
+    fun FakeUserDataRepository.bindsUserDataRepository(): UserDataRepository
 
     @Binds
-    fun bindsRecentSearchRepository(
-        recentSearchRepository: FakeRecentSearchRepository,
-    ): RecentSearchRepository
+    fun FakeRecentSearchRepository.bindsRecentSearchRepository(): RecentSearchRepository
 
     @Binds
-    fun bindsSearchContentsRepository(
-        searchContentsRepository: FakeSearchContentsRepository,
-    ): SearchContentsRepository
+    fun FakeSearchContentsRepository.bindsSearchContentsRepository(): SearchContentsRepository
 
     @Binds
-    fun bindsNetworkMonitor(
-        networkMonitor: AlwaysOnlineNetworkMonitor,
-    ): NetworkMonitor
+    fun AlwaysOnlineNetworkMonitor.bindsNetworkMonitor(): NetworkMonitor
 
     @Binds
-    fun binds(impl: DefaultZoneIdTimeZoneMonitor): TimeZoneMonitor
+    fun DefaultZoneIdTimeZoneMonitor.binds(): TimeZoneMonitor
 }
 
-@Module(includes = [TestDataModule::class])
+@BindingContainer(includes = [TestDataModule::class])
 interface TestDataBindingsModule

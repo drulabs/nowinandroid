@@ -24,31 +24,32 @@ import coil.util.DebugLogger
 import com.google.samples.apps.nowinandroid.core.common.di.NiaApplicationContext
 import com.google.samples.apps.nowinandroid.core.network.BuildConfig
 import com.google.samples.apps.nowinandroid.core.network.demo.DemoAssetManager
-import dagger.Module
-import dagger.Provides
+import dev.zacsweers.metro.AppScope
+import dev.zacsweers.metro.BindingContainer
+import dev.zacsweers.metro.Provides
+import dev.zacsweers.metro.SingleIn
 import kotlinx.serialization.json.Json
 import okhttp3.Call
 import okhttp3.OkHttpClient
 import okhttp3.logging.HttpLoggingInterceptor
-import javax.inject.Singleton
 
-@Module
+@BindingContainer
 internal object NetworkModule {
 
     @Provides
-    @Singleton
+    @SingleIn(AppScope::class)
     fun providesNetworkJson(): Json = Json {
         ignoreUnknownKeys = true
     }
 
     @Provides
-    @Singleton
+    @SingleIn(AppScope::class)
     fun providesDemoAssetManager(
         @NiaApplicationContext context: Context,
     ): DemoAssetManager = DemoAssetManager(context.assets::open)
 
     @Provides
-    @Singleton
+    @SingleIn(AppScope::class)
     fun okHttpCallFactory(): Call.Factory = trace("NiaOkHttpClient") {
         OkHttpClient.Builder()
             .addInterceptor(
@@ -70,14 +71,14 @@ internal object NetworkModule {
      * @see <a href="https://github.com/coil-kt/coil/blob/main/coil-singleton/src/main/java/coil/Coil.kt">Coil</a>
      */
     @Provides
-    @Singleton
+    @SingleIn(AppScope::class)
     fun imageLoader(
-        // We specifically request dagger.Lazy here, so that it's not instantiated from Dagger.
-        okHttpCallFactory: dagger.Lazy<Call.Factory>,
+        // Defer the HTTP client until Coil makes its first network call.
+        okHttpCallFactory: Lazy<Call.Factory>,
         @NiaApplicationContext application: Context,
     ): ImageLoader = trace("NiaImageLoader") {
         ImageLoader.Builder(application)
-            .callFactory { okHttpCallFactory.get() }
+            .callFactory { okHttpCallFactory.value }
             .components { add(SvgDecoder.Factory()) }
             // Assume most content images are versioned urls
             // but some problematic images are fetching each time
@@ -91,5 +92,5 @@ internal object NetworkModule {
     }
 }
 
-@Module(includes = [NetworkModule::class, FlavoredNetworkModule::class])
+@BindingContainer(includes = [NetworkModule::class, FlavoredNetworkModule::class])
 interface NetworkBindingsModule

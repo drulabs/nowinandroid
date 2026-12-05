@@ -1,6 +1,7 @@
 package com.google.samples.apps.nowinandroid.di
 
 import android.app.Application
+import dev.zacsweers.metro.createGraphFactory
 
 /** Tests select this application instead of production startup and its scheduled work. */
 class TestNiaApplication : Application(), ApplicationGraphOwner {
@@ -8,5 +9,5 @@ class TestNiaApplication : Application(), ApplicationGraphOwner {
         private set
 
     fun createGraph(): TestAppComponent =
-        DaggerTestAppComponent.factory().create(this).also { appGraph = it }
+        createGraphFactory<TestAppComponent.Factory>().create(this).also { appGraph = it }
 }

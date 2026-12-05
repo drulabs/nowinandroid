@@ -8,13 +8,13 @@ import com.google.samples.apps.nowinandroid.core.data.di.DataModule
 import com.google.samples.apps.nowinandroid.core.datastore.di.DataStoreModule
 import com.google.samples.apps.nowinandroid.sync.di.SyncModule
 import com.google.samples.apps.nowinandroid.sync.di.SyncWorkerModule
-import dagger.BindsInstance
-import dagger.Component
-import javax.inject.Singleton
+import dev.zacsweers.metro.AppScope
+import dev.zacsweers.metro.DependencyGraph
+import dev.zacsweers.metro.Provides
 
-@Singleton
-@Component(
-    modules = [
+@DependencyGraph(
+    AppScope::class,
+    bindingContainers = [
         AppInfrastructureModule::class,
         DispatchersModule::class,
         DataModule::class,
@@ -26,8 +26,8 @@ import javax.inject.Singleton
 interface AppComponent : ApplicationGraph {
     fun inject(application: NiaApplication)
 
-    @Component.Factory
+    @DependencyGraph.Factory
     interface Factory {
-        fun create(@BindsInstance @NiaApplicationContext context: Context): AppComponent
+        fun create(@Provides @NiaApplicationContext context: Context): AppComponent
     }
 }

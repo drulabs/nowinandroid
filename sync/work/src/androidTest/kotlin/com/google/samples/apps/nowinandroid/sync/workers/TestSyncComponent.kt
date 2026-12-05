@@ -11,13 +11,13 @@ import com.google.samples.apps.nowinandroid.core.sync.test.TestSyncBindingsModul
 import com.google.samples.apps.nowinandroid.core.testing.di.TestDispatcherBindingsModule
 import com.google.samples.apps.nowinandroid.sync.di.SyncGraph
 import com.google.samples.apps.nowinandroid.sync.di.SyncWorkerModule
-import dagger.BindsInstance
-import dagger.Component
-import javax.inject.Singleton
+import dev.zacsweers.metro.AppScope
+import dev.zacsweers.metro.DependencyGraph
+import dev.zacsweers.metro.Provides
 
-@Singleton
-@Component(
-    modules = [
+@DependencyGraph(
+    AppScope::class,
+    bindingContainers = [
         AnalyticsBindingsModule::class,
         NetworkBindingsModule::class,
         CoroutineScopesModule::class,
@@ -29,8 +29,8 @@ import javax.inject.Singleton
     ],
 )
 interface TestSyncComponent : SyncGraph {
-    @Component.Factory
+    @DependencyGraph.Factory
     interface Factory {
-        fun create(@BindsInstance @NiaApplicationContext context: Context): TestSyncComponent
+        fun create(@Provides @NiaApplicationContext context: Context): TestSyncComponent
     }
 }

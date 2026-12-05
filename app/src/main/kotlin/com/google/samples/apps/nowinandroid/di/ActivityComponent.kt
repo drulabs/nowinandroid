@@ -2,21 +2,17 @@ package com.google.samples.apps.nowinandroid.di
 
 import android.app.Activity
 import com.google.samples.apps.nowinandroid.MainActivity
-import dagger.BindsInstance
-import dagger.Subcomponent
-import javax.inject.Scope
+import dev.zacsweers.metro.GraphExtension
+import dev.zacsweers.metro.Provides
 
-@Scope
-@Retention(AnnotationRetention.RUNTIME)
-annotation class ActivityScope
+abstract class ActivityScope private constructor()
 
-@ActivityScope
-@Subcomponent(modules = [JankStatsModule::class])
+@GraphExtension(ActivityScope::class, bindingContainers = [JankStatsModule::class])
 interface ActivityComponent {
     fun inject(activity: MainActivity)
 
-    @Subcomponent.Factory
+    @GraphExtension.Factory
     interface Factory {
-        fun create(@BindsInstance activity: Activity): ActivityComponent
+        fun create(@Provides activity: Activity): ActivityComponent
     }
 }

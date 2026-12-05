@@ -93,7 +93,7 @@ class InterestsListDetailScreenTest {
 
     private val factory = NiaViewModelFactory(
         mapOf(
-            InterestsViewModel::class.java to InterestsViewModelModule.creator(
+            InterestsViewModel::class to InterestsViewModelModule.creator(
                 object : InterestsViewModel.Factory {
                     override fun create(
                         savedStateHandle: SavedStateHandle,
@@ -106,7 +106,7 @@ class InterestsListDetailScreenTest {
                     )
                 },
             ),
-            TopicViewModel::class.java to TopicViewModelModule.creator(
+            TopicViewModel::class to TopicViewModelModule.creator(
                 object : TopicViewModel.Factory {
                     override fun create(topicId: String) = TopicViewModel(
                         userDataRepository,

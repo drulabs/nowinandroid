@@ -19,21 +19,17 @@ package com.google.samples.apps.nowinandroid.core.sync.test
 import com.google.samples.apps.nowinandroid.core.data.util.SyncManager
 import com.google.samples.apps.nowinandroid.sync.status.StubSyncSubscriber
 import com.google.samples.apps.nowinandroid.sync.status.SyncSubscriber
-import dagger.Binds
-import dagger.Module
+import dev.zacsweers.metro.BindingContainer
+import dev.zacsweers.metro.Binds
 
-@Module
+@BindingContainer
 internal interface TestSyncModule {
     @Binds
-    fun bindsSyncStatusMonitor(
-        syncStatusMonitor: NeverSyncingSyncManager,
-    ): SyncManager
+    fun NeverSyncingSyncManager.bindsSyncStatusMonitor(): SyncManager
 
     @Binds
-    fun bindsSyncSubscriber(
-        syncSubscriber: StubSyncSubscriber,
-    ): SyncSubscriber
+    fun StubSyncSubscriber.bindsSyncSubscriber(): SyncSubscriber
 }
 
-@Module(includes = [TestSyncModule::class])
+@BindingContainer(includes = [TestSyncModule::class])
 interface TestSyncBindingsModule

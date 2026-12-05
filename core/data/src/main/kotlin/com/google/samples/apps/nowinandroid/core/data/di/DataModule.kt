@@ -30,42 +30,30 @@ import com.google.samples.apps.nowinandroid.core.data.util.ConnectivityManagerNe
 import com.google.samples.apps.nowinandroid.core.data.util.NetworkMonitor
 import com.google.samples.apps.nowinandroid.core.data.util.TimeZoneBroadcastMonitor
 import com.google.samples.apps.nowinandroid.core.data.util.TimeZoneMonitor
-import dagger.Binds
-import dagger.Module
+import dev.zacsweers.metro.BindingContainer
+import dev.zacsweers.metro.Binds
 
-@Module
+@BindingContainer
 abstract class DataModule {
 
     @Binds
-    internal abstract fun bindsTopicRepository(
-        topicsRepository: OfflineFirstTopicsRepository,
-    ): TopicsRepository
+    internal abstract fun OfflineFirstTopicsRepository.bindsTopicRepository(): TopicsRepository
 
     @Binds
-    internal abstract fun bindsNewsResourceRepository(
-        newsRepository: OfflineFirstNewsRepository,
-    ): NewsRepository
+    internal abstract fun OfflineFirstNewsRepository.bindsNewsResourceRepository(): NewsRepository
 
     @Binds
-    internal abstract fun bindsUserDataRepository(
-        userDataRepository: OfflineFirstUserDataRepository,
-    ): UserDataRepository
+    internal abstract fun OfflineFirstUserDataRepository.bindsUserDataRepository(): UserDataRepository
 
     @Binds
-    internal abstract fun bindsRecentSearchRepository(
-        recentSearchRepository: DefaultRecentSearchRepository,
-    ): RecentSearchRepository
+    internal abstract fun DefaultRecentSearchRepository.bindsRecentSearchRepository(): RecentSearchRepository
 
     @Binds
-    internal abstract fun bindsSearchContentsRepository(
-        searchContentsRepository: DefaultSearchContentsRepository,
-    ): SearchContentsRepository
+    internal abstract fun DefaultSearchContentsRepository.bindsSearchContentsRepository(): SearchContentsRepository
 
     @Binds
-    internal abstract fun bindsNetworkMonitor(
-        networkMonitor: ConnectivityManagerNetworkMonitor,
-    ): NetworkMonitor
+    internal abstract fun ConnectivityManagerNetworkMonitor.bindsNetworkMonitor(): NetworkMonitor
 
     @Binds
-    internal abstract fun binds(impl: TimeZoneBroadcastMonitor): TimeZoneMonitor
+    internal abstract fun TimeZoneBroadcastMonitor.binds(): TimeZoneMonitor
 }

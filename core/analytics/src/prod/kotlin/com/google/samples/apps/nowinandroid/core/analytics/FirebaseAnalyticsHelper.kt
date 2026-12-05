@@ -18,7 +18,7 @@ package com.google.samples.apps.nowinandroid.core.analytics
 
 import com.google.firebase.analytics.FirebaseAnalytics
 import com.google.firebase.analytics.logEvent
-import javax.inject.Inject
+import dev.zacsweers.metro.Inject
 
 /**
  * Implementation of `AnalyticsHelper` which logs events to a Firebase backend.

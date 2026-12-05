@@ -83,14 +83,14 @@ For normal development use the `demoDebug` variant. For UI performance testing u
 # Testing
 
 To facilitate testing of components, **Now in Android** uses dependency injection with
-[Dagger](https://dagger.dev/dev-guide/). The application owns an explicit application component;
-Activities use subcomponents, and AndroidX ViewModel factories preserve lifecycle and saved state.
+[Metro](https://zacsweers.github.io/metro/). The application owns an explicit application graph;
+Activities use graph extensions, and AndroidX ViewModel factories preserve lifecycle and saved state.
 
 Most data layer components are defined as interfaces.
 Then, concrete implementations (with various dependencies) are bound to provide those interfaces to
 other components in the app.
 In tests, **Now in Android** notably does _not_ use any mocking libraries.
-Instead, separate Dagger test components select test-double modules in place of production bindings.
+Instead, separate Metro test graphs select test-double binding containers in place of production bindings.
 An outer test rule installs an isolated graph before Activity launch. ViewModel unit tests also use
 manual constructor injection.
 

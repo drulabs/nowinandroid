@@ -18,10 +18,11 @@ import com.android.build.api.variant.BuildConfigField
 import java.io.StringReader
 import java.util.Properties
 
+
 plugins {
     alias(libs.plugins.nowinandroid.android.library)
     alias(libs.plugins.nowinandroid.android.library.jacoco)
-    alias(libs.plugins.nowinandroid.dagger)
+    alias(libs.plugins.nowinandroid.metro)
     id("kotlinx-serialization")
 }
 

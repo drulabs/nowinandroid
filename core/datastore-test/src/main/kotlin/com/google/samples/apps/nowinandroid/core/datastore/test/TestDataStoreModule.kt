@@ -19,18 +19,19 @@ package com.google.samples.apps.nowinandroid.core.datastore.test
 import androidx.datastore.core.DataStore
 import com.google.samples.apps.nowinandroid.core.datastore.UserPreferences
 import com.google.samples.apps.nowinandroid.core.datastore.UserPreferencesSerializer
-import dagger.Module
-import dagger.Provides
-import javax.inject.Singleton
+import dev.zacsweers.metro.AppScope
+import dev.zacsweers.metro.BindingContainer
+import dev.zacsweers.metro.Provides
+import dev.zacsweers.metro.SingleIn
 
-@Module
+@BindingContainer
 internal object TestDataStoreModule {
     @Provides
-    @Singleton
+    @SingleIn(AppScope::class)
     fun providesUserPreferencesDataStore(
         serializer: UserPreferencesSerializer,
     ): DataStore<UserPreferences> = InMemoryDataStore(serializer.defaultValue)
 }
 
-@Module(includes = [TestDataStoreModule::class])
+@BindingContainer(includes = [TestDataStoreModule::class])
 interface TestDataStoreBindingsModule
