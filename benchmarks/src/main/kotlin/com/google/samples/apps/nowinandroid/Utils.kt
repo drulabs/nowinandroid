@@ -34,7 +34,18 @@ val PACKAGE_NAME = buildString {
 
 fun UiDevice.flingElementDownUp(element: UiObject2) {
     // Set some margin from the sides to prevent triggering system navigation
-    element.setGestureMargin(displayWidth / 5)
+    //element.setGestureMargin(displayWidth / 5)
+    val bounds = element.visibleBounds
+
+    val horizontalMargin = bounds.width() / 5
+    val verticalMargin = bounds.height() / 5
+
+    element.setGestureMargins(
+        horizontalMargin,
+        verticalMargin,
+        horizontalMargin,
+        verticalMargin,
+    )
 
     element.fling(Direction.DOWN)
     waitForIdle()
